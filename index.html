@@ -85,7 +85,6 @@ a{color:inherit}
 </section>
 
 <style>
-.moodbtn{display:flex;align-items:center;gap:8px;height:48px;padding:0 14px 0 6px;border-radius:99px;background:#fff;box-shadow:0 4px 0 rgba(43,21,48,.18);font-weight:800;font-size:17px}
 .tile{background:#fff;border-radius:26px;padding:18px;box-shadow:0 6px 0 rgba(43,21,48,.14);display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%}
 .tile .ic{width:44px;height:44px;border-radius:50%;background:var(--accent);display:grid;place-items:center;margin-bottom:4px}
 .tile h2{font-size:26px}.tile p{font-size:15px;line-height:1.35}
@@ -94,9 +93,8 @@ a{color:inherit}
 .tiles2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
 </style>
 <section id="home" class="screen" hidden>
-  <div class="top">
+  <div class="top" style="justify-content:flex-end">
     <button class="round" id="gear" aria-label="Settings"></button>
-    <button class="moodbtn" id="moodbtn" aria-haspopup="dialog"><span id="moodface"></span><span id="moodname"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2B1530" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   </div>
   <div><p class="bold" style="font-size:18px" id="hi"></p><h1 class="title">What's it today?</h1></div>
   <p class="err" id="homeNote" role="status"></p>
@@ -111,23 +109,6 @@ a{color:inherit}
   </div>
 </section>
 
-<style>
-.sheet{position:fixed;inset:0;z-index:20;background:rgba(43,21,48,.5);display:flex;flex-direction:column;justify-content:flex-end}
-.sheet .scrim{flex:1;width:100%}
-.sheetbox{background:#fff;border-radius:30px 30px 0 0;padding:14px 20px calc(26px + var(--sb));display:flex;flex-direction:column;gap:10px;max-width:560px;width:100%;margin:0 auto}
-.grab{width:44px;height:5px;border-radius:9px;background:rgba(43,21,48,.2);align-self:center}
-.mopt{display:flex;align-items:center;gap:14px;text-align:left;padding:12px;border-radius:20px;border:3px solid transparent}
-.mopt[aria-pressed=true]{border-color:var(--ink);background:rgba(43,21,48,.05)}
-.mopt b{display:block;font-size:19px}
-</style>
-<div class="sheet" id="sheet" hidden>
-  <button class="scrim" id="scrim" aria-label="Close"></button>
-  <div class="sheetbox" role="dialog" aria-modal="true" aria-labelledby="sheett">
-    <span class="grab"></span>
-    <h2 id="sheett" style="font-size:26px;margin:6px 0 4px">How do you want to talk?</h2>
-    <div id="moods" class="stack" style="gap:4px"></div>
-  </div>
-</div>
 
 <style>
 .moodseg button{display:flex;align-items:center;justify-content:center;gap:6px}
@@ -142,8 +123,8 @@ a{color:inherit}
   <p class="small bold" id="tmoodnote"></p>
   <div class="own"><input class="field" id="own" maxlength="120" placeholder="Or type your own topic" aria-label="Your own topic" style="height:52px"><button class="btn sm" id="owngo">Go</button></div>
   <p class="err" id="topicNote" role="status"></p>
-  <div class="stack" id="freshbox"><h2 class="h2">Fresh for you</h2><div class="stack" style="gap:10px" id="fresh"></div></div>
-  <div class="stack"><h2 class="h2">More topics</h2><div class="stack" style="gap:10px" id="more"></div></div>
+  <div class="stack" id="freshbox"><h2 class="h2">In the news</h2><div class="stack" style="gap:10px" id="fresh"></div></div>
+  <div class="stack"><h2 class="h2" id="moreh">More topics</h2><div class="stack" style="gap:10px" id="more"></div></div>
 </section>
 
 <style>
@@ -309,7 +290,7 @@ a{color:inherit}
   <div class="stack" style="gap:8px"><p class="lbl">Trainer's voice</p><div class="seg" id="svoice"><button data-v="male">Male</button><button data-v="female">Female</button></div></div>
   <div class="stack" style="gap:8px"><p class="lbl">How long a talk lasts</p><div class="seg" id="stalk"><button data-v="5">5 min</button><button data-v="10">10 min</button><button data-v="15">15 min</button><button data-v="20">20 min</button></div></div>
   <div class="stack" style="gap:8px"><p class="lbl">Trainer replies after a pause of</p><div class="seg" id="spause"><button data-v="3">3 sec</button><button data-v="5">5 sec</button><button data-v="8">8 sec</button></div></div>
-  <div class="stack" style="gap:8px"><p class="lbl">Your interests</p><p class="small soft">Topics and power words lean towards these.</p><div class="chips ints" id="sints"></div></div>
+  <div class="stack" style="gap:8px"><p class="lbl">Your interests</p><p class="small soft">Debate topics and power words lean towards these.</p><div class="chips ints" id="sints"></div></div>
   <h2 class="sect">Voice training</h2>
   <label class="switchrow" for="strain"><span><b style="display:block">Show voice training</b><span class="small soft">Optional. Do it whenever you like.</span></span><input type="checkbox" class="switch" id="strain"></label>
   <div class="stack" style="gap:8px" id="sgoalbox"><p class="lbl">The voice you want</p><div class="seg grid" id="sgoal"><button data-v="deep">Deep and commanding</button><button data-v="warm">Warm and calm</button><button data-v="clear">Clear and crisp</button><button data-v="strong">Strong and loud</button></div></div>
@@ -359,14 +340,14 @@ const IC={close:"M6 6l12 12M18 6L6 18",back:"M15 5l-7 7 7 7",check:"M5 12.5l4.5 
 
 /* ---------- Moods (the mood decides which topics you see) ---------- */
 const MOODS={
- chat:{label:"Chat",color:"#FFC933",desc:"Light, friendly topics",brows:"",mouth:"M10 19 Q16 25 22 19",rule:"MOOD: relaxed chat between friends. Be curious, and share a short view of your own now and then."},
- debate:{label:"Debate",color:"#FF7A5C",desc:"Big questions to argue about",brows:"M8 9 L14 11 M24 9 L18 11",mouth:"M11 21 L21 19.5",rule:"MOOD: friendly but sharp debate. Ask which side the learner takes, then take the other side and defend it with reasons, facts and examples. Concede a point only when their argument is good. Push them to give evidence. Now and then use a natural debate phrase, such as 'I see your point, but' or 'That's only partly true'."},
+ chat:{label:"Chat",color:"#FFC933",desc:"Simple, everyday things",brows:"",mouth:"M10 19 Q16 25 22 19",rule:"MOOD: relaxed chat between friends. Be curious, and share a short view of your own now and then."},
+ debate:{label:"Debate",color:"#FF7A5C",desc:"Hot topics from the news",brows:"M8 9 L14 11 M24 9 L18 11",mouth:"M11 21 L21 19.5",rule:"MOOD: easy, friendly debate, like friends arguing over chai. The learner is not a professional debater, so keep it simple and fun. Ask which side they take, then take the other side with simple reasons and everyday examples. Concede a point when their argument is good. Ask for a reason or an example, never for statistics. Now and then use a natural debate phrase, such as 'I see your point, but' or 'That's only partly true'."},
  story:{label:"Story",color:"#5EC8F2",desc:"Tell your own experiences",brows:"M9 9.5 Q11.5 7.5 14 9.5 M18 9.5 Q20.5 7.5 23 9.5",mouth:"M12.5 19.5 Q16 24.5 19.5 19.5 Z",rule:"MOOD: story practice. First ask for a true story on the topic in about 60 seconds. Then ask one question about the most interesting moment. Then ask them to tell the same story again in 30 seconds, starting closer to that moment. Then say in one sentence what made the second version better or worse, and start a new story round."}};
 const face=(k,size)=>{const m=MOODS[k];return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="${m.color}" stroke="#2B1530" stroke-width="2"/><circle cx="11.5" cy="14" r="1.8" fill="#2B1530"/><circle cx="20.5" cy="14" r="1.8" fill="#2B1530"/><path d="${m.brows}" fill="none" stroke="#2B1530" stroke-width="2" stroke-linecap="round"/><path d="${m.mouth}" fill="none" stroke="#2B1530" stroke-width="2.2" stroke-linecap="round"/></svg>`};
 const BANK={
- debate:["Should India adopt a two-child policy?","Is India's population its biggest strength or its biggest problem?","Will AI create more jobs in India than it destroys?","Should voting be compulsory in India?","Should India hold all its elections at the same time?","Is a government job still better than a private one?","Should cryptocurrency be fully legal in India?","Is a four-day work week right for India?","Should India spend more on defence or on education?","Do free schemes win elections but hurt the economy?","Should social media be banned for children under 16?","Is remote work better for companies or only for employees?","Should more foreign universities open campuses in India?","Is a cashless India a good thing for everyone?","Should petrol and diesel cars be phased out by 2035?","Should India bid to host the Olympics?","Is the startup boom good for young Indians?","Should English be the main language in Indian schools?","Should salaries be public inside a company?","Is moonlighting fair to employers?","Should students be allowed to use AI for assignments?","Is buying a house still a smart investment?","Should India focus on manufacturing or services?","Is a college degree still worth it in the age of AI?","Should big cities charge cars to enter the centre?","Is gig work good for India's young people?","Should India ban single-use plastic completely?","Is inflation a bigger problem than unemployment?","Should coaching centres be regulated?","Should India invest more in space or in hospitals?"],
- chat:["What would your perfect Sunday look like?","Which gadget could you not live without?","Mountains or beaches, and why?","What habit do you want to build this year?","What's the best thing about your hometown?","Which app do you use the most, and is that good?","If you could live in any city for a year, which one?","A movie or show you'd recommend to everyone","Tea or coffee, and what's your routine?","What would you do with an extra hour every day?","A skill you'd learn if time and money didn't matter","The most useful thing you bought this year","Your favourite street food and where to get it","What does a good weekend trip look like for you?","Are you a morning person or a night owl?","Something small that makes your day better","Which festival do you enjoy most these days?","Your dream car or bike, and why","A place in India everyone should visit","What kind of work makes you lose track of time?","If you started a small business, what would it be?","The best advice you've ever been given","What would you change about your daily routine?","A book, podcast or channel that changed how you think","How would your friends describe you?"],
- story:["A trip or a day that didn't go as planned","Your first day at a new job or college","A time you changed your mind about something","A person who taught you something important","A festival you remember from childhood","Something you learned the hard way","The best meal you've ever had","A goal you worked hard for","A time someone helped you, or you helped them","A moment you felt really proud","A time you got lost","An embarrassing moment that's funny now","A decision that changed your life","The scariest thing you've ever done","A teacher you'll never forget","A time you stood up for yourself","Your best memory with a friend","A time technology failed you at the worst moment","The first money you ever earned","A train or bus journey you still remember","A time you had to speak in front of people","A risk that paid off","A time you failed, and what came next","A small act of kindness you still remember"]};
+ debate:["Was removing Article 370 the right decision?", "Is the new delimitation fair to every state?", "Was demonetisation worth all the trouble?", "Are huge-budget films worth the money?", "Are reality show results fixed?", "Is Bigg Boss entertainment or just fake drama?", "Should films be banned for hurting sentiments?", "Are remakes and sequels killing original films?", "Is watching on OTT better than going to the theatre?", "Should OTT shows be censored like films?", "Is AI going to take our jobs?", "Should students be allowed to use ChatGPT for homework?", "Is social media doing more harm than good?", "Are influencers real celebrities?", "Should senior cricketers make way for youngsters?", "Is IPL killing Test cricket?", "Should fantasy and betting apps be banned?", "Is a government job still better than a private job?", "Should India have one nation, one election?", "Should liquor be banned in every state?", "Are traffic fines in India too high?", "Is Kota's coaching culture good for students?", "Should board exam marks decide a student's future?", "Should schools close during heatwaves?", "Is UPI making us spend more money?", "Are free schemes before elections good for people?", "Should voting be compulsory?", "Is arranged marriage better than love marriage?", "Are cricketers paid too much?", "Is work from home better than going to office?", "Should India have a four-day work week?", "Is moving abroad better than building a career in India?", "Should Hindi be taught in schools in every state?", "Are film stars paid too much?", "Should phones be banned in schools and colleges?"],
+ chat:["How was your day today?", "What did you do last weekend?", "Tell me about your first crush", "Your favourite childhood memory", "What are you watching these days?", "What did you eat today, and was it good?", "Tell me about your best friend", "Which song is stuck in your head right now?", "How do you get to work, and what happens on the way?", "The best trip you've ever been on", "Your favourite festival and how you celebrate it", "Something that annoyed you this week", "What makes you laugh the most?", "Tell me about your family", "What do you do to relax after work?", "Your dream holiday", "What's your morning routine like?", "A movie you watched recently", "Your favourite food from home", "What would you do if you won a lottery?", "Tell me about your school days", "Who do you talk to the most every day?", "Do you like rain? What do you do when it rains?", "Summer or winter, and why?", "Your favourite place in your city", "Something new you learned recently", "What are your plans for this weekend?", "What do you actually do all day at work?", "A gift you'll never forget", "Your first phone", "What do you do when you can't sleep?", "A celebrity you'd love to meet", "The last time you cooked something", "Your favourite cricket memory", "A show you watch but don't tell people about", "A pet you had, or want to have", "Tea or coffee, and how you like it", "What's on your to-do list this week?", "The app you use the most", "Tell me about your hometown", "Something that made you happy today", "A habit you're trying to build", "Your idea of a perfect Sunday", "What did you want to become as a child?", "A friend you miss", "Your favourite street food", "Something you're looking forward to", "The best compliment you ever got", "What kind of music do you like?", "Describe your room", "The last thing you ordered online", "What do you usually do on Friday nights?", "If you got a day off tomorrow, what would you do?", "The most fun wedding you've been to", "A YouTuber or creator you watch a lot", "Your favourite time of the year", "Who was your favourite teacher?", "What do you do on long train or bus rides?", "The best birthday you've had", "What would your friends say about you?"],
+ story:["A trip or a day that didn't go as planned", "Your first day at a new job or college", "A time you changed your mind about something", "A person who taught you something important", "A festival you remember from childhood", "Something you learned the hard way", "The best meal you've ever had", "A goal you worked hard for", "A time someone helped you, or you helped them", "A moment you felt really proud", "A time you got lost", "An embarrassing moment that's funny now", "A decision that changed your life", "The scariest thing you've ever done", "A teacher you'll never forget", "A time you stood up for yourself", "Your best memory with a friend", "A time technology failed you at the worst moment", "The first money you ever earned", "A train or bus journey you still remember", "A time you had to speak in front of people", "A risk that paid off", "A time you failed, and what came next", "A small act of kindness you still remember", "How you met your best friend", "Your first crush", "A fight with a sibling or friend you still remember", "A time you got into trouble at school"]};
 const INTERESTS=["Indian politics","Economy","Jobs and careers","AI and tech","World affairs","Personal finance","Startups and business","Cricket and sports","Movies and shows","Travel","Gadgets","Food","Health and fitness","Education","Environment","Science"];
 
 /* ---------- Voice goals: the daily routine for each ---------- */
@@ -460,7 +441,6 @@ const POWER_SHAPE=obj({words:list({word:str,say:str,meaning:str,replaces:str,exa
 const EXPLAIN_SHAPE=obj({word:str,say:str,meaning:str,replaces:str,examples:strs,similar:strs,tip:str});
 const USE_SHAPE=obj({correct:bool,better:str,tip:str});
 const CLEAR_SHAPE=obj({clear:bool,tip:str});
-const TOPIC_SHAPE=obj({topics:list({title:str,tag:str,news:bool})});
 const POWER_RULE=`Power words: strong, precise words an educated speaker uses, each replacing a plain phrase of 3 to 6 words. For example "talks too much and uses too many words" becomes "verbose", "makes the problem worse" becomes "exacerbates", and "very careful about every detail" becomes "meticulous". Never suggest basic words such as stated, uncertain, important or good. They must still sound natural when spoken, not old-fashioned.`;
 const CHUNK_PROMPT=`You are an honest English speaking coach. This audio is one turn from a conversation: only the learner speaking, with long silences cut out. The learner is from India and may mix in Hindi.
 Work only from what you hear. Do not tidy up the speech and do not invent mistakes. An Indian accent and standard Indian English are not mistakes. Use simple words.
@@ -507,7 +487,7 @@ WHEN ${n.toUpperCase()} IS STUCK
 
 ${MOODS[t.mood].rule}
 
-TOPIC: ${t.topic}${t.news?`\nThis topic comes from recent headlines. If you don't know the details, say so and ask ${n} what they know.`:""}
+TOPIC: ${t.topic}${t.news?`\nThis comes from recent news.${t.about?` What happened: ${t.about}`:""} Your own knowledge may be out of date, so trust this over it, don't invent details beyond it, and ask ${n} what they know.`:""}
 ${t.words.length?`Power words ${n} is trying to use today: ${t.words.join(", ")}. Ask questions that make these easy to use, but don't quiz them.`:""}
 ${mem.length?"MEMORY (use it naturally, never list it):\n- "+mem.join("\n- "):""}
 The talk lasts about ${Math.round(t.goal/60)} minutes. Notes in [square brackets] come from the app, not from ${n}. Follow them and never read them out.`}
@@ -591,8 +571,8 @@ function show(id){cur=id;for(const s of SCREENS)$(s).hidden=s!==id;document.body
  if(id!=="home"&&id!=="welcome"&&history.state!=="in")history.pushState("in","");
  if(id==="home")drawHome();if(id==="settings")drawSettings()}
 function setMood(k){S.mood=k;saveS();document.documentElement.style.setProperty("--accent",MOODS[k].color);document.querySelector('meta[name=theme-color]').content=MOODS[k].color}
-function goHome(note){$("sheet").hidden=true;if(T)cleanupTalk();stopDrill();Mic.close();sleep();show("home");$("homeNote").textContent=note||"";if(history.state==="in")history.replaceState("home","")}
-addEventListener("popstate",()=>{if(!$("sheet").hidden){$("sheet").hidden=true;history.pushState("in","");return}if(T){endTalk();return}if(cur==="busy"){history.pushState("in","");return}if(cur==="drill"){history.pushState("in","");closeDrill();return}goHome()});
+function goHome(note){if(T)cleanupTalk();stopDrill();Mic.close();sleep();show("home");$("homeNote").textContent=note||"";if(history.state==="in")history.replaceState("home","")}
+addEventListener("popstate",()=>{if(T){endTalk();return}if(cur==="busy"){history.pushState("in","");return}if(cur==="drill"){history.pushState("in","");closeDrill();return}goHome()});
 document.addEventListener("click",e=>{if(e.target.closest("[data-home]"))goHome();const h=e.target.closest("[data-say]");if(h){e.preventDefault();say(h.dataset.say)}});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(T||cur==="drill")){wake();ctx?.resume().catch(()=>{})}});
 function segs(id,v){for(const b of $(id).children)b.setAttribute("aria-pressed",String(b.dataset.v===String(v)))}
@@ -611,10 +591,9 @@ $("wform").onsubmit=async e=>{e.preventDefault();const n=$("wname").value.trim()
 function drawHome(){
  if(!store.get("key","")||!S.name){show("welcome");drawWelcome();return}
  setMood(S.mood);$("gear").innerHTML=I(IC.gear);
- $("moodface").innerHTML=face(S.mood,36);$("moodname").textContent=MOODS[S.mood].label;$("moodbtn").setAttribute("aria-label","Mood: "+MOODS[S.mood].label+". Change mood");
  $("hi").textContent="Hi "+S.name;
  $("tTalkIc").innerHTML=I(IC.talk);$("tTrainIc").innerHTML=I(IC.wave);$("tWordsIc").innerHTML=I(IC.book);
- $("tTalkSub").textContent=`${MOODS[S.mood].label}: ${MOODS[S.mood].desc.toLowerCase()}. ${S.talk} minutes.`;
+ $("tTalkSub").textContent=`Chat, debate or tell a story. ${S.talk} minutes.`;
  $("tTrain").hidden=!S.train;const af=activeFixes().length,doneR=M.routineDays.includes(today());
  $("tTrainSub").textContent=(doneR?"Routine done today":"Daily routine")+(af?` + ${af} fix${af>1?"es":""}`:"");
  const pw=store.get("power");$("tWordsSub").textContent=(pw?.day===today()?`${pw.items.length} power words today`:"Look up a word, power words")+` · ${learning().length} learning`;
@@ -623,43 +602,59 @@ $("gear").onclick=()=>show("settings");
 $("tTalk").onclick=()=>openTopics();
 $("tTrain").onclick=()=>openTrain();
 $("tWords").onclick=()=>openWords();
-$("moodbtn").onclick=()=>{$("moods").innerHTML=Object.keys(MOODS).map(k=>`<button class="mopt" data-m="${k}" aria-pressed="${k===S.mood}">${face(k,48)}<span style="flex:1"><b>${MOODS[k].label}</b><span>${MOODS[k].desc}</span></span>${k===S.mood?I(IC.check,"#2B1530",3,24):""}</button>`).join("");$("sheet").hidden=false;$("moods").querySelector("[aria-pressed=true]").focus()};
-$("moods").onclick=e=>{const b=e.target.closest("[data-m]");if(b){setMood(b.dataset.m);$("sheet").hidden=true;drawHome();$("moodbtn").focus()}};
-$("scrim").onclick=()=>{$("sheet").hidden=true};
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden)$("sheet").hidden=true});
-
 /* ---------- Topics: the mood is the filter ---------- */
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
-async function headlines(){const c=store.get("news");if(c?.day===today()&&c.items?.length)return c.items;const items=[];
- for(const back of[0,1,2]){if(items.length>=25)break;const d=new Date(Date.now()-back*864e5),page=`Portal:Current_events/${d.getFullYear()}_${MONTHS[d.getMonth()]}_${d.getDate()}`;
-  try{const stop=new AbortController(),t=setTimeout(()=>stop.abort(),8000);const r=await fetch(`https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(page)}&prop=text&format=json&formatversion=2&origin=*`,{signal:stop.signal});clearTimeout(t);
-   const j=await r.json(),doc=new DOMParser().parseFromString(j.parse?.text||"","text/html");
-   for(const li of doc.querySelectorAll("li"))if(!li.querySelector("ul")){const s=li.textContent.replace(/\s+/g," ").trim();if(s.length>50)items.push(s.slice(0,220))}}catch{}}
- const out=items.slice(0,25);if(out.length)store.set("news",{day:today(),items:out});return out}
+const WIKI="https://en.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&";
+async function getJSON(u,ms=8000){const stop=new AbortController(),t=setTimeout(()=>stop.abort(),ms);try{const r=await fetch(u,{signal:stop.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
+const JUNK=/^(Main_Page|Special:|Wikipedia:|Portal:|File:|Help:|Category:|Template:|Lists?_of|Deaths_in|\d{4}_in_)|xxx|porn|sex|blue_film|erotic|nude|matka|satta|gambl|betting|murder|killing|massacre|bombing|crash/i;
+/* What India is reading about: yesterday's most-read Wikipedia pages from India, plus this month's India news. Both free. */
+async function indiaNews(){const c=store.get("news2");if(c?.day===today()&&(c.trend?.length||c.events?.length))return c;
+ const trend=[],seen=new Set();
+ for(const back of[1,2]){const d=new Date(Date.now()-back*864e5),y=d.getUTCFullYear(),m=String(d.getUTCMonth()+1).padStart(2,"0"),dd=String(d.getUTCDate()).padStart(2,"0");
+  try{const j=await getJSON(`https://wikimedia.org/api/rest_v1/metrics/pageviews/top-per-country/IN/all-access/${y}/${m}/${dd}`);
+   for(const x of j.items?.[0]?.articles||[]){const t=x.article;if(seen.has(t)||JUNK.test(t)||/[^\x00-\x7F\u00C0-\u024F\u2013\u2014]/.test(t))continue;seen.add(t);trend.push(t)}}catch{}}
+ let info=[];
+ if(trend.length)try{const j=await getJSON(WIKI+"action=query&prop=extracts&exintro=1&explaintext=1&exsentences=4&exlimit=20&redirects=1&titles="+encodeURIComponent(trend.slice(0,20).map(t=>t.replace(/_/g," ")).join("|")));
+  const order=trend.slice(0,20).map(t=>t.replace(/_/g," "));info=(j.query?.pages||[]).filter(p=>p.extract).sort((p,q)=>order.indexOf(p.title)-order.indexOf(q.title)).map(p=>p.title+": "+p.extract.replace(/\s+/g," ").slice(0,450))}catch{}
+ const events=[];
+ try{const now=new Date(),page=`${now.getFullYear()}_in_India`,sec=(await getJSON(WIKI+"action=parse&prop=sections&page="+page)).parse?.sections||[];
+  for(const mon of[MONTHS[now.getMonth()],MONTHS[(now.getMonth()+11)%12]]){const x=sec.find(z=>z.line===mon);if(!x)continue;
+   const j=await getJSON(WIKI+`action=parse&prop=text&page=${page}&section=${x.index}`),doc=new DOMParser().parseFromString(j.parse?.text||"","text/html");
+   const items=[...doc.querySelectorAll("li")].filter(li=>!li.querySelector("ul")&&!li.closest(".reflist,.references,.mw-references-wrap")).map(li=>li.textContent.replace(/\[\d+\]/g,"").replace(/\s+/g," ").trim()).filter(t=>t.length>40&&!t.startsWith("^"));
+   events.unshift(...items.slice(-20));if(events.length>=15)break}}catch{}
+ const out={day:today(),trend:info,events:events.slice(-25)};if(info.length||events.length)store.set("news2",out);return out}
 let TP=null;
-function bankList(mood){const recent=M.done.slice(-15);const pool=BANK[mood].filter(t=>!recent.includes(t));return shuffle(pool.length>=10?pool:BANK[mood]).slice(0,15).map(t=>({title:t,tag:"",news:false}))}
+function bankList(mood){const recent=M.done.slice(-20);const pool=BANK[mood].filter(t=>!recent.includes(t));return shuffle(pool.length>=15?pool:BANK[mood]).slice(0,15).map(t=>({title:t,tag:"",news:false}))}
 function openTopics(){show("topics");$("topics").querySelector("[data-home]").innerHTML=I(IC.back,"#2B1530",2.6,20);$("refresh").innerHTML=I(IC.refresh,"#2B1530",2.4,20);
  $("tmoodseg").innerHTML=Object.keys(MOODS).map(k=>`<button data-v="${k}">${face(k,24)}${MOODS[k].label}</button>`).join("");loadTopics(false)}
 function loadTopics(force){const mood=S.mood;segs("tmoodseg",mood);$("tmoodnote").textContent=MOODS[mood].desc+".";$("topicNote").textContent="";
- const c=store.get("topics",{})[mood],fresh=!force&&c?.day===today();
- TP={mood,more:fresh?c.more:bankList(mood),fresh:fresh?c.fresh:null};
- drawTopics();if(!TP.fresh)freshTopics()}
-function saveTopics(){const cache=store.get("topics",{});cache[TP.mood]={day:today(),fresh:TP.fresh||[],more:TP.more};store.set("topics",cache)}
-async function freshTopics(){const me=TP,mood=me.mood;$("fresh").innerHTML=`<p class="glass bold">Finding fresh topics for you…</p>`;
- const kind=mood==="debate"?"debate questions with two clear sides, mostly about current affairs, politics, the economy, jobs, technology and society":mood==="chat"?"light, friendly conversation topics, specific and fun":"prompts for telling a true personal story from the learner's own life";
- let heads=[];if(mood==="debate")heads=await headlines();if(TP!==me)return;
- const p=`Suggest 12 ${kind} for an Indian adult practising spoken English.${mood!=="story"&&S.interests.length?` Their interests: ${S.interests.join(", ")}. Lean towards these.`:""} Make each one specific and fresh, under 14 words, and different from these recent ones: ${M.done.slice(-15).join(" | ")||"none"}.${heads.length?`\nAlso turn up to 5 of these recent headlines into debate questions that an Indian could argue either way, and mark those news true. Skip headlines that are only about deaths or violence:\n- ${heads.join("\n- ")}`:""}\nGive each a short tag naming its subject area, such as Economy or AI and tech.`;
- try{const r=await askJSON("lite",[{text:p}],TOPIC_SHAPE,30000);if(TP!==me)return;const got=(r.topics||[]).filter(x=>x?.title).map(x=>({title:String(x.title),tag:String(x.tag||""),news:!!x.news}));
-  TP.fresh=[...got.filter(x=>x.news),...got.filter(x=>!x.news)].slice(0,15);saveTopics();drawTopics()}
- catch(e){if(TP!==me)return;TP.fresh=[];drawTopics();$("topicNote").textContent="Couldn't get fresh topics right now ("+e.message+"). Here are some good ones."}}
-function row(t,i,src){return `<button class="trow" data-src="${src}" data-i="${i}"><span style="flex:1"><b>${esc(t.title)}</b>${t.news?`<span class="tag news">In the news</span> `:""}${t.tag?`<span class="tag">${esc(t.tag)}</span>`:""}</span>${I(IC.arrow,"#2B1530",2.4,20)}</button>`}
+ const c=store.get("topics3",{})[mood],fresh=!force&&c?.day===today();
+ TP={mood,more:fresh?c.more:bankList(mood),fresh:mood!=="debate"?[]:fresh?c.fresh:null,avoid:(c?.fresh||[]).map(x=>x.title)};
+ drawTopics();if(TP.fresh===null)freshTopics();else saveTopics()}
+function saveTopics(){const cache=store.get("topics3",{});cache[TP.mood]={day:today(),fresh:TP.fresh||[],more:TP.more};store.set("topics3",cache)}
+const NEWS_SHAPE=obj({topics:list({title:str,about:str,tag:str})});
+async function freshTopics(){const me=TP;$("fresh").innerHTML=`<p class="glass bold">Checking what's in the news…</p>`;
+ const n=await indiaNews();if(TP!==me)return;
+ if(!n.trend.length&&!n.events.length){TP.fresh=[];drawTopics();$("topicNote").textContent="Couldn't get today's news right now. Here are some good topics.";return}
+ const p=`Make up to 10 easy debate topics from the news below, for a young Indian who follows the news casually and argues about it with friends. He is not a professional debater.
+Each topic must be something an ordinary young Indian already has an opinion on, with no special knowledge needed: a movie or show (is it worth the hype or the budget, was the winner fair), cricket and sports, a new phone, app or AI launch, an Indian government decision, new law, court ruling or election result, a state rule, or a social trend. A foreign movie, show or tech product that is popular in India is fine.
+Skip accidents, deaths, crimes, terror cases, disasters, adult content, betting, foreign politics, other countries' internal news and foreign companies' business news.
+- title: a simple question under 12 words, like "Was the Bigg Boss 20 result fair?" or "Is Ramayana worth its huge budget?"
+- about: one short sentence on what happened, using only facts from the news below. Never invent names, results or numbers.
+- tag: one of Politics, Laws and rules, Movies and shows, Cricket and sports, Tech and AI, Society.
+Put the most talked-about first.${S.interests.length?` He is most interested in: ${S.interests.join(", ")}.`:""}${TP.avoid.length||M.done.length?` Don't repeat these: ${[...TP.avoid,...M.done.slice(-10)].join(" | ")}.`:""}
+${n.trend.length?`\nMOST-READ WIKIPEDIA PAGES IN INDIA YESTERDAY, most-read first:\n- ${n.trend.join("\n- ")}`:""}${n.events.length?`\n\nINDIA NEWS THIS MONTH:\n- ${n.events.join("\n- ")}`:""}`;
+ try{const r=await askJSON("lite",[{text:p}],NEWS_SHAPE,30000);if(TP!==me)return;
+  TP.fresh=(r.topics||[]).filter(x=>x?.title).slice(0,12).map(x=>({title:String(x.title),about:String(x.about||""),tag:String(x.tag||""),news:true}));saveTopics();drawTopics()}
+ catch(e){if(TP!==me)return;TP.fresh=[];drawTopics();$("topicNote").textContent="Couldn't make news topics right now ("+e.message+"). Here are some good ones."}}
+function row(t,i,src){return `<button class="trow" data-src="${src}" data-i="${i}"><span style="flex:1"><b>${esc(t.title)}</b>${t.about?`<span class="small" style="display:block;margin-top:3px;color:var(--soft);font-weight:600;line-height:1.35">${esc(t.about)}</span>`:""}${t.tag?`<span class="tag">${esc(t.tag)}</span>`:""}</span>${I(IC.arrow,"#2B1530",2.4,20)}</button>`}
 function drawTopics(){if(!TP)return;
  if(TP.fresh)$("fresh").innerHTML=TP.fresh.map((t,i)=>row(t,i,"fresh")).join("");
- $("freshbox").hidden=!!TP.fresh&&!TP.fresh.length;
+ $("freshbox").hidden=!!TP.fresh&&!TP.fresh.length;$("moreh").textContent=TP.mood==="debate"?"More topics":"Pick one";
  $("more").innerHTML=TP.more.map((t,i)=>row(t,i,"more")).join("")}
 $("tmoodseg").onclick=e=>{const b=e.target.closest("[data-v]");if(b&&b.dataset.v!==S.mood){setMood(b.dataset.v);loadTopics(false)}};
 $("refresh").onclick=()=>loadTopics(true);
-$("topics").addEventListener("click",e=>{const r=e.target.closest(".trow");if(!r)return;const t=(r.dataset.src==="fresh"?TP.fresh:TP.more)[+r.dataset.i];if(t)startTalk({topic:t.title,news:t.news})});
+$("topics").addEventListener("click",e=>{const r=e.target.closest(".trow");if(!r)return;const t=(r.dataset.src==="fresh"?TP.fresh:TP.more)[+r.dataset.i];if(t)startTalk({topic:t.title,news:t.news,about:t.about||""})});
 $("owngo").onclick=()=>{const t=$("own").value.trim();if(!t){$("topicNote").textContent="Type a topic first.";$("own").focus();return}startTalk({topic:t,news:false})};
 $("own").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("owngo").click()}};
 
@@ -668,7 +663,7 @@ let T=null;
 const LABEL={connecting:"Connecting",listening:"Your turn",you:"Listening",thinking:"Thinking",trainer:"Trainer"};
 async function powerWords(topic){try{const r=await askJSON("lite",[{text:`Suggest 3 power words someone could use when talking about "${topic}". For each give a simple respelling (like ig-ZAW-stid), a meaning under 8 words, the plain phrase it replaces, and a natural spoken example about the topic. ${POWER_RULE}`}],POWER_SHAPE,9000);return(r.words||[]).filter(x=>x?.word).slice(0,3)}catch{return[]}}
 async function startTalk(o){if(T)return;sound();
- const me=T={topic:o.topic,news:o.news,mood:S.mood,wait:S.pause,goal:S.talk*60,words:[],pw:[],turn:"connecting",sec:0,ear:new Ear(),pre:[],buf:[],hold:[],silent:0,idle:0,nudges:0,voiced:0,turnSec:0,trainerSec:0,lines:[],drops:0,tries:0,used:new Set(),tape:new Tape(),lastAi:"",w:{chunks:[],queue:Promise.resolve(),pending:null}};
+ const me=T={topic:o.topic,news:o.news,about:o.about||"",mood:S.mood,wait:S.pause,goal:S.talk*60,words:[],pw:[],turn:"connecting",sec:0,ear:new Ear(),pre:[],buf:[],hold:[],silent:0,idle:0,nudges:0,voiced:0,turnSec:0,trainerSec:0,lines:[],drops:0,tries:0,used:new Set(),tape:new Tape(),lastAi:"",w:{chunks:[],queue:Promise.resolve(),pending:null}};
  show("talk");document.body.className="ink";
  $("tgoal").textContent="of "+S.talk+" min";$("tclock").textContent="0:00";$("ttopic").textContent=o.topic;$("tmood").innerHTML=face(S.mood,22)+esc(MOODS[S.mood].label);$("tchips").innerHTML="";
  $("bars").innerHTML=[24,48,80,56,96,64,40,22].map(h=>`<span style="--h:${h}px"></span>`).join("");$("tface").innerHTML=`<svg width="90" height="90" viewBox="0 0 32 32"><circle cx="11.5" cy="13" r="2" fill="#2B1530"/><circle cx="20.5" cy="13" r="2" fill="#2B1530"/><path d="M11 19 Q16 26 21 19 Z" fill="#2B1530"/></svg>`;
@@ -928,7 +923,7 @@ function drawSettings(){document.body.className="white";$("settings").querySelec
  $("sclear").textContent="Clear my progress";$("sclear").dataset.armed=""}
 $("sname").oninput=()=>{S.name=$("sname").value.trim();saveS()};
 for(const [id,k,num] of[["svoice","voice",false],["stalk","talk",true],["spause","pause",true],["sgoal","goal",false],["srout","routine",true]])$(id).onclick=e=>{const b=e.target.closest("[data-v]");if(b){S[k]=num?+b.dataset.v:b.dataset.v;saveS();segs(id,S[k])}};
-$("sints").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;const i=b.dataset.i;S.interests=S.interests.includes(i)?S.interests.filter(x=>x!==i):[...S.interests,i];saveS();b.setAttribute("aria-pressed",String(S.interests.includes(i)));store.del("topics")};
+$("sints").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;const i=b.dataset.i;S.interests=S.interests.includes(i)?S.interests.filter(x=>x!==i):[...S.interests,i];saveS();b.setAttribute("aria-pressed",String(S.interests.includes(i)));store.del("topics3")};
 $("strain").onchange=()=>{S.train=$("strain").checked;saveS();$("sgoalbox").hidden=$("sroutbox").hidden=!S.train};
 $("skeyb").onclick=async()=>{if(!keyEdit){keyEdit=true;$("skey").readOnly=false;$("skey").value="";$("skey").placeholder="Paste your new key";$("skey").focus();$("skeyb").textContent="Save";return}
  const k=$("skey").value.trim();if(!k){$("skeyn").textContent="Paste a key first.";return}
@@ -937,7 +932,7 @@ $("skeyb").onclick=async()=>{if(!keyEdit){keyEdit=true;$("skey").readOnly=false;
  catch(e){$("skeyn").textContent=e.status===400||e.kind==="key"?"Google didn't accept this key.":e.message;$("skeyn").style.color="var(--red)"}
  $("skeyb").disabled=false};
 $("sclear").onclick=()=>{const b=$("sclear");if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Tap again to clear everything you've learned";return}
- for(const k of Object.keys(M))M[k]=Array.isArray(M[k])?[]:typeof M[k]==="object"?{}:"";saveM();store.del("topics");store.del("power");drawSettings();$("sstats").textContent="Progress cleared."};
+ for(const k of Object.keys(M))M[k]=Array.isArray(M[k])?[]:typeof M[k]==="object"?{}:"";saveM();store.del("topics3");store.del("power");drawSettings();$("sstats").textContent="Progress cleared."};
 
 /* ---------- Start ---------- */
 /* Version 1 kept fewer fields: fill in what's missing so saved progress still loads. */
