@@ -25,7 +25,7 @@ body.ink{background:var(--ink)}body.white{background:#fff}
 h1,h2,h3,p{margin:0}
 h1,h2,h3,.big{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-weight:800;line-height:1.05}
 button,input{font:inherit;color:inherit}
-button{border:0;cursor:pointer;background:none;padding:0;touch-action:manipulation}
+button{border:0;cursor:pointer;background:none;padding:0;touch-action:manipulation;text-align:inherit}
 a{color:inherit}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -33,14 +33,14 @@ a{color:inherit}
 .fixed{height:100vh;height:100dvh;overflow:hidden}
 .top{display:flex;justify-content:space-between;align-items:center;gap:14px}
 .round{width:46px;height:46px;border-radius:50%;background:var(--glass);display:grid;place-items:center;flex:none}
-.round.ink{background:var(--ink)}.round.tint{background:var(--tint)}
-.title{font-size:44px}.title2{font-size:36px}.h2{font-size:24px}
+.round.ink{background:var(--ink)}.round.tint{background:var(--tint)}.round.white{background:#fff}
+.title{font-size:44px}.title2{font-size:34px}.h2{font-size:24px}
 .lbl{font-weight:800;font-size:16px}
 .small{font-size:14px}.soft{color:var(--soft)}.bold{font-weight:800}
 .err{color:var(--red);font-weight:700}.err:empty{display:none}
 .stack{display:flex;flex-direction:column;gap:12px}
-.btn{min-height:64px;width:100%;border-radius:22px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:19px;padding:0 16px;text-align:center}
-.btn.soft{background:var(--glass);color:var(--ink)}.btn.tint{background:var(--tint);color:var(--ink)}
+.btn{min-height:62px;width:100%;border-radius:22px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:19px;padding:0 16px;text-align:center}
+.btn.soft{background:var(--glass);color:var(--ink)}.btn.tint{background:var(--tint);color:var(--ink)}.btn.acc{background:var(--accent);color:var(--ink)}
 .btn.sm{min-height:50px;width:auto;border-radius:16px;font-size:16px}
 .btn:disabled{opacity:.55;cursor:default}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}
@@ -51,32 +51,31 @@ a{color:inherit}
 .chip{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:3px 12px;font-size:15px;font-weight:700;background:var(--tint)}
 .field{width:100%;height:54px;border:2px solid var(--line);border-radius:16px;padding:0 14px;font-size:17px;background:#fff}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;background:var(--tint);padding:5px;border-radius:18px}
-.seg button{min-height:46px;border-radius:14px;font-weight:800}
+.seg button{min-height:46px;border-radius:14px;font-weight:800;text-align:center;padding:4px 6px;line-height:1.2}
 .seg button[aria-pressed=true]{background:var(--accent);box-shadow:0 3px 0 rgba(43,21,48,.15)}
-.prog{flex:1;display:grid;grid-template-columns:2fr 1fr 3fr;gap:6px}
-.prog span{height:8px;border-radius:9px;background:rgba(43,21,48,.2);overflow:hidden}.prog i{display:block;height:100%;background:var(--ink);border-radius:9px}
+.seg.grid{grid-auto-flow:row;grid-template-columns:1fr 1fr}
 .dots{display:flex;justify-content:center;gap:6px}
 .dots span{width:8px;height:8px;border-radius:9px;background:rgba(43,21,48,.3);transition:width .2s}.dots span.on{width:24px;background:var(--ink)}
+.ex{background:#FFF4D1;border-radius:14px;padding:10px 12px;line-height:1.4}
+.w2{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:26px;line-height:1.1}
+.w2 span{font-family:Nunito,sans-serif;font-size:15px;color:var(--soft);font-weight:800}
+.res{font-weight:800}.res.ok{color:var(--green)}.res.no{color:var(--red)}
+.own{display:flex;gap:8px;align-items:center}
 .bottom{margin-top:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<style>
-#welcome .face{align-self:center;margin-top:8px}
-#welcome .card{display:flex;flex-direction:column;gap:10px}
-#welcome .card a{font-weight:700}
-</style>
 <section id="welcome" class="screen" hidden>
-  <div class="face" id="wface"></div>
-  <div style="text-align:center"><h1 class="title2">Your speaking trainer</h1><p style="margin-top:6px">Talk a little every day. It listens, helps when you get stuck, and remembers what to work on.</p></div>
-  <form class="card" id="wform" novalidate>
+  <div id="wface" style="align-self:center;margin-top:8px"></div>
+  <div style="text-align:center"><h1 class="title2">Your speaking trainer</h1><p style="margin-top:6px">Talk, train your voice and grow your words, whenever you feel like it.</p></div>
+  <form class="card stack" id="wform" novalidate style="gap:10px">
     <label class="lbl" for="wname">What should I call you?</label>
     <input class="field" id="wname" maxlength="30" autocomplete="given-name" placeholder="Your name">
     <label class="lbl" for="wkey" style="margin-top:6px">Your free Gemini key</label>
     <input class="field" id="wkey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your key">
-    <p class="small">Get one free at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, signed in with your own Google account.</p>
+    <p class="small">Get one free at <a class="bold" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, signed in with your own Google account.</p>
     <p class="lbl" style="margin-top:6px">Trainer's voice</p>
     <div class="seg" id="wvoice"><button type="button" data-v="male">Male</button><button type="button" data-v="female">Female</button></div>
     <button class="btn" id="wgo" style="margin-top:8px">Let's go</button>
@@ -87,36 +86,28 @@ a{color:inherit}
 
 <style>
 .moodbtn{display:flex;align-items:center;gap:8px;height:48px;padding:0 14px 0 6px;border-radius:99px;background:#fff;box-shadow:0 4px 0 rgba(43,21,48,.18);font-weight:800;font-size:17px}
-.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
-.plan div{background:var(--glass);border-radius:18px;padding:10px 12px}.plan b{display:block;font-size:16px}.plan span{font-size:14px}
-.cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px;scroll-padding-inline:20px;scrollbar-width:none}
-.cards::-webkit-scrollbar{display:none}
-.tcard{flex:none;width:min(292px,80vw);scroll-snap-align:start;background:#fff;border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 0 rgba(43,21,48,.14)}
-.tcard .kind{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800}
-.tcard .ic{width:34px;height:34px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
-.tcard h3{font-size:25px;line-height:1.1;min-height:56px}
-.tcard input{height:48px;font-size:16px}
+.tile{background:#fff;border-radius:26px;padding:18px;box-shadow:0 6px 0 rgba(43,21,48,.14);display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%}
+.tile .ic{width:44px;height:44px;border-radius:50%;background:var(--accent);display:grid;place-items:center;margin-bottom:4px}
+.tile h2{font-size:26px}.tile p{font-size:15px;line-height:1.35}
+.tile.big{padding:22px;gap:8px}.tile.big h2{font-size:34px}
+.tile .go{display:flex;align-items:center;gap:6px;font-weight:800;margin-top:6px}
+.tiles2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
 </style>
 <section id="home" class="screen" hidden>
   <div class="top">
     <button class="round" id="gear" aria-label="Settings"></button>
     <button class="moodbtn" id="moodbtn" aria-haspopup="dialog"><span id="moodface"></span><span id="moodname"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2B1530" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   </div>
-  <div><p class="bold" style="font-size:18px" id="hi"></p><h1 class="title">Ready to talk?</h1></div>
-  <div class="plan" id="plan"></div>
+  <div><p class="bold" style="font-size:18px" id="hi"></p><h1 class="title">What's it today?</h1></div>
   <p class="err" id="homeNote" role="status"></p>
-  <div class="stack">
-    <div class="top"><h2 class="h2">Today's topic</h2><button class="round" id="shuffle" aria-label="Show new topics" style="width:44px;height:44px"></button></div>
-    <div class="cards" id="cards"></div>
-    <div class="dots" id="dots" aria-hidden="true"></div>
+  <button class="tile big" id="tTalk"><span class="ic" id="tTalkIc"></span><h2>Talk</h2><p id="tTalkSub"></p><span class="go">Choose a topic<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B1530" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+  <div class="tiles2">
+    <button class="tile" id="tTrain"><span class="ic" id="tTrainIc"></span><h2>Voice training</h2><p id="tTrainSub"></p></button>
+    <button class="tile" id="tWords"><span class="ic" id="tWordsIc"></span><h2>Words</h2><p id="tWordsSub"></p></button>
   </div>
   <div class="glass" id="focus" hidden style="display:flex;align-items:center;gap:12px">
     <span class="round ink" style="width:42px;height:42px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="#fff"/></svg></span>
-    <div><p class="small bold">Today's focus, from last time</p><p class="bold" id="focustext" style="line-height:1.3"></p></div>
-  </div>
-  <div class="bottom stack" style="gap:4px;align-items:center">
-    <button class="btn" id="start"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Start today's session</button>
-    <button class="link" id="quick">Busy day? Just talk for 10 min</button>
+    <div><p class="small bold">Your focus, from last time</p><p class="bold" id="focustext" style="line-height:1.3"></p></div>
   </div>
 </section>
 
@@ -133,70 +124,26 @@ a{color:inherit}
   <button class="scrim" id="scrim" aria-label="Close"></button>
   <div class="sheetbox" role="dialog" aria-modal="true" aria-labelledby="sheett">
     <span class="grab"></span>
-    <h2 id="sheett" style="font-size:26px;margin:6px 0 4px">How should we talk today?</h2>
+    <h2 id="sheett" style="font-size:26px;margin:6px 0 4px">How do you want to talk?</h2>
     <div id="moods" class="stack" style="gap:4px"></div>
   </div>
 </div>
 
 <style>
-#warm{padding:0;gap:0}
-.wtop{background:var(--accent);padding:calc(16px + var(--st)) 20px 24px;display:flex;flex-direction:column;align-items:center;gap:14px}
-.wtop .top{width:100%}
-.ring{position:relative;width:210px;height:210px}
-.ring svg{transform:rotate(-90deg)}
-.ringin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-#wtime{font-size:46px}
-.breath{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--accent);opacity:.55;transition:transform 4s ease-in-out;z-index:0}
-.ringin>*{position:relative;z-index:1}.ringin>.breath{position:absolute;z-index:0}
-.wbody{flex:1;background:#fff;padding:22px 20px calc(22px + var(--sb));display:flex;flex-direction:column;gap:16px}
-.xtra{background:#FFF4D1;border-radius:22px;padding:14px 16px;display:flex;gap:12px;align-items:center}
-.xtra .txt{font-size:18px;font-weight:700;line-height:1.35}
-.steps span{padding:4px 10px;border-radius:99px;border:2px solid rgba(43,21,48,.15);font-size:14px;font-weight:700}
-.steps .done{border-color:transparent;background:var(--tint);text-decoration:line-through}
-.steps .now{border-color:var(--ink);background:var(--ink);color:#fff}
+.moodseg button{display:flex;align-items:center;justify-content:center;gap:6px}
+.trow{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 4px 0 rgba(43,21,48,.1);text-align:left}
+.trow b{display:block;font-size:18px;line-height:1.3}
+.trow .tag{display:inline-block;margin-top:4px;font-size:13px;font-weight:800;padding:1px 9px;border-radius:99px;background:var(--tint)}
+.trow .tag.news{background:var(--ink);color:#fff}
 </style>
-<section id="warm" class="screen" hidden>
-  <div class="wtop">
-    <div class="top"><button class="round" data-home aria-label="Close"></button><div class="prog" id="wprog"></div></div>
-    <p class="bold" id="wstep"></p>
-    <div class="ring">
-      <svg width="210" height="210" viewBox="0 0 210 210" aria-hidden="true"><circle cx="105" cy="105" r="92" fill="#fff" stroke="rgba(43,21,48,.12)" stroke-width="15"/><circle id="warc" cx="105" cy="105" r="92" fill="none" stroke="#2B1530" stroke-width="15" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="578"/></svg>
-      <div class="ringin"><div id="wicon"></div><p class="big" id="wtime"></p><p class="small bold" id="wphase" role="status"></p></div>
-    </div>
-  </div>
-  <div class="wbody">
-    <div class="stack" style="gap:6px"><h1 style="font-size:34px" id="wname2"></h1><p id="whow" style="font-size:18px"></p></div>
-    <div class="xtra" id="wx" hidden><div style="flex:1"><p class="small bold" id="wxl"></p><p class="txt" id="wxt"></p></div><button class="round ink" id="wxhear" aria-label="Hear it"></button></div>
-    <div class="chips steps" id="wsteps"></div>
-    <div class="row2 bottom"><button class="btn tint" id="wskip">Skip</button><button class="btn" id="wnext">Next</button></div>
-  </div>
-</section>
-
-<style>
-.wrow{display:flex;align-items:center;gap:12px}
-.wrow .mark{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center}
-.wrow b{font-size:19px;display:block}
-.wcur{display:flex;flex-direction:column;gap:10px}
-.wcur h2{font-size:38px}
-.wcur .say{font-size:18px;font-weight:800;color:var(--soft)}
-.ex{background:#FFF4D1;border-radius:14px;padding:10px 12px;line-height:1.4}
-.res{font-weight:800}
-.res.ok{color:var(--green)}.res.no{color:var(--red)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.two .btn{min-height:54px;border-radius:18px;font-size:17px}
-.look{display:flex;gap:8px}
-</style>
-<section id="words" class="screen" hidden>
-  <div class="top"><button class="round" data-home aria-label="Close"></button><div class="prog" id="dprog"></div></div>
-  <div><p class="bold" id="dtopic"></p><h1 class="title2" id="dtitle">3 words to use today</h1></div>
-  <div class="stack" id="dlist"></div>
-  <p id="dreview" class="small" hidden></p>
-  <div class="glass stack" style="gap:8px">
-    <label class="lbl" for="dlook">Look up any word</label>
-    <div class="look"><input class="field" id="dlook" maxlength="40" autocapitalize="off" placeholder="Type a word" style="height:50px"><button class="btn sm" id="dlookbtn">Look up</button></div>
-    <div id="dlookout"></div>
-  </div>
-  <button class="btn bottom" id="dgo">Start talking<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<section id="topics" class="screen" hidden>
+  <div class="top"><button class="round" data-home aria-label="Back"></button><h1 class="title2" style="flex:1;font-size:30px">Pick a topic</h1><button class="round" id="refresh" aria-label="New topics"></button></div>
+  <div class="seg moodseg" id="tmoodseg"></div>
+  <p class="small bold" id="tmoodnote"></p>
+  <div class="own"><input class="field" id="own" maxlength="120" placeholder="Or type your own topic" aria-label="Your own topic" style="height:52px"><button class="btn sm" id="owngo">Go</button></div>
+  <p class="err" id="topicNote" role="status"></p>
+  <div class="stack" id="freshbox"><h2 class="h2">Fresh for you</h2><div class="stack" style="gap:10px" id="fresh"></div></div>
+  <div class="stack"><h2 class="h2">More topics</h2><div class="stack" style="gap:10px" id="more"></div></div>
 </section>
 
 <style>
@@ -207,9 +154,9 @@ a{color:inherit}
 #talk .chip{background:none;border:2px solid currentColor;padding:1px 10px;opacity:.75}
 #talk .chip.done{background:var(--ink);color:var(--accent);border-color:var(--ink);opacity:1}
 #talk[data-turn=trainer] .chip.done,#talk[data-turn=thinking] .chip.done,#talk[data-turn=connecting] .chip.done{background:var(--accent);color:var(--ink);border-color:var(--accent)}
-.mouth{flex:1;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-.orb{--v:0;width:min(200px,26vh);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 16px rgba(255,255,255,.3),0 0 0 34px rgba(255,255,255,.15);display:grid;place-items:center;transform:scale(calc(1 + var(--v)*.12));transition:transform .1s linear,background .3s}
-#talk[data-turn=trainer] .orb,#talk[data-turn=thinking] .orb,#talk[data-turn=connecting] .orb{background:var(--accent);box-shadow:0 0 0 16px color-mix(in srgb,var(--accent) 22%,transparent),0 0 0 34px color-mix(in srgb,var(--accent) 10%,transparent)}
+.mouth{flex:1;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.orb{--v:0;width:min(190px,25vh);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 16px rgba(255,255,255,.3),0 0 0 34px rgba(255,255,255,.15);display:grid;place-items:center;transform:scale(calc(1 + var(--v)*.12));transition:transform .1s linear,background .3s}
+#talk[data-turn=trainer] .orb,#talk[data-turn=thinking] .orb,#talk[data-turn=connecting] .orb{background:var(--accent);box-shadow:0 0 0 16px rgba(255,255,255,.1),0 0 0 34px rgba(255,255,255,.05)}
 #talk[data-turn=thinking] .orb,#talk[data-turn=connecting] .orb{animation:pulse 1.2s ease-in-out infinite alternate}
 @keyframes pulse{to{transform:scale(.92)}}
 .bars{display:flex;align-items:center;gap:6px;height:60%}
@@ -220,16 +167,14 @@ a{color:inherit}
 .wait.on{visibility:visible}.wait i{display:block;height:100%;width:100%;background:var(--ink)}
 .lines{display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.35;max-height:24vh;overflow:hidden;justify-content:flex-end}
 .lines p{max-width:90%}.lines .me{align-self:flex-end;text-align:right;opacity:.8}.lines .ai{font-weight:800}
-.note{text-align:center;font-size:15px;font-weight:700;min-height:0}.note:empty{display:none}
+.note{text-align:center;font-size:15px;font-weight:700}.note:empty{display:none}
 .wcard{background:#fff;color:var(--ink);border-radius:24px;padding:12px 14px 12px 16px;display:flex;align-items:center;gap:12px;animation:up .35s ease-out}
 @keyframes up{from{transform:translateY(20px);opacity:0}}
-.wcard .w{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:25px;line-height:1.05}
-.wcard .w span{font-family:Nunito,sans-serif;font-size:15px;color:var(--soft)}
 #talk[data-turn=trainer] #wrap,#talk[data-turn=thinking] #wrap,#talk[data-turn=connecting] #wrap{background:var(--accent);color:var(--ink)}
 </style>
 <section id="talk" class="screen fixed" data-turn="connecting" hidden>
   <div class="top"><p class="clock"><b id="tclock">0:00</b> <span id="tgoal"></span></p><span class="pill" id="tmood"></span></div>
-  <div class="stack" style="gap:8px"><p class="bold" style="font-size:18px" id="ttopic"></p><div class="chips" id="tchips"></div></div>
+  <div class="stack" style="gap:8px"><p class="bold" style="font-size:18px;line-height:1.3" id="ttopic"></p><div class="chips" id="tchips"></div></div>
   <div class="mouth">
     <div class="orb" id="orb"><div class="bars" id="bars" aria-hidden="true"></div><div id="tface" hidden aria-hidden="true"></div></div>
     <h1 class="tlabel" id="tlabel" role="status">Connecting</h1>
@@ -237,7 +182,7 @@ a{color:inherit}
   </div>
   <div class="lines" id="lines"></div>
   <p class="note" id="tnote" role="status"></p>
-  <div class="wcard" id="wcard" hidden><div style="flex:1"><p class="small bold soft" id="wcl"></p><p class="w" id="wcw"></p><p style="font-size:15px" id="wcm"></p></div><button class="round ink" id="wch" aria-label="Hear it"></button></div>
+  <div class="wcard" id="wcard" hidden><div style="flex:1"><p class="small bold" style="color:var(--soft)" id="wcl"></p><p class="w2" id="wcw"></p><p style="font-size:15px" id="wcm"></p></div><button class="round ink" id="wch" aria-label="Hear it"></button></div>
   <button class="btn" id="wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>Wrap up</button>
 </section>
 
@@ -254,19 +199,18 @@ a{color:inherit}
 .rcard{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding-bottom:12px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .stats div{background:#fff;border-radius:22px;padding:14px 16px}
-.stats b{display:block;font-family:"Baloo 2",sans-serif;font-size:36px;line-height:1.05}
+.stats b{display:block;font-family:"Baloo 2",sans-serif;font-size:34px;line-height:1.05}
 .stats span{display:block;font-size:15px;font-weight:700;line-height:1.3}.stats i{display:block;font-style:normal;font-size:14px;color:var(--soft);line-height:1.3}
 .inkbox{background:var(--ink);color:#fff;border-radius:24px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
 .inkbox .k{font-size:14px;font-weight:800;color:var(--accent)}
 .whitebox{background:#fff;border-radius:24px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
-.inkbox p:not(.k),.whitebox>p:not(.k){font-size:18px;font-weight:700;line-height:1.35}
+.inkbox>p.big2,.whitebox>p.big2{font-size:18px;font-weight:700;line-height:1.35}
 .whitebox .k{font-size:14px;font-weight:800;color:var(--red)}
 .fixes{background:#fff;border-radius:24px;padding:4px 16px}
 .fix{padding:12px 0;border-bottom:2px solid #F3EAF0;display:flex;flex-direction:column;gap:3px}.fix:last-child{border:0}
 .fix .was{font-size:14px;color:var(--soft)}.fix .now{font-size:18px;font-weight:800;line-height:1.3}.fix .why{font-size:14px;font-weight:700;color:var(--red)}.fix .why.g{color:var(--green)}
+.gtype{font-size:15px;font-weight:800;padding-top:12px;color:var(--soft)}
 .kw{display:flex;align-items:center;gap:12px}
-.kw .w{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:24px;line-height:1.1}
-.kw .w span{font-family:Nunito,sans-serif;font-size:15px;color:var(--soft)}
 </style>
 <section id="report" class="screen fixed" hidden>
   <div class="top"><button class="round" data-home aria-label="Close"></button><div class="dots" id="rdots"><span class="on"></span><span></span><span></span></div><span style="width:46px"></span></div>
@@ -276,12 +220,82 @@ a{color:inherit}
 </section>
 
 <style>
-#settings{gap:20px}
+.tcard2{background:#fff;border-radius:24px;padding:16px;display:flex;align-items:center;gap:14px;width:100%;text-align:left;box-shadow:0 4px 0 rgba(43,21,48,.1)}
+.tcard2 .ic{width:46px;height:46px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:none}
+.tcard2 b{display:block;font-size:19px;line-height:1.25}
+.prog3{display:flex;gap:4px;margin-top:6px}.prog3 i{width:22px;height:6px;border-radius:9px;background:rgba(43,21,48,.15)}.prog3 i.on{background:var(--green)}
+.newtag{font-size:12px;font-weight:800;background:var(--ink);color:#fff;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.donetag{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;color:var(--green)}
+</style>
+<section id="train" class="screen" hidden>
+  <div class="top"><button class="round" data-home aria-label="Back"></button><h1 class="title2" style="flex:1;font-size:30px">Voice training</h1></div>
+  <p class="bold" id="tgoalline"></p>
+  <button class="tcard2" id="routineBtn"><span class="ic" id="routineIc"></span><span style="flex:1"><b>Daily routine</b><span class="small" id="routineSub"></span></span><span id="routineDone"></span></button>
+  <div class="stack"><h2 class="h2">Your fixes</h2><p class="small" id="fixnote"></p><div class="stack" style="gap:10px" id="fixlist"></div></div>
+  <p class="small soft">Stop any exercise if your throat hurts. Never push your voice lower or louder than feels easy.</p>
+</section>
+
+<style>
+#drill{padding:0;gap:0}
+.wtop{background:var(--accent);padding:calc(16px + var(--st)) 20px 24px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.wtop .top{width:100%}
+.ring{position:relative;width:200px;height:200px}
+.ring>svg{transform:rotate(-90deg)}
+.ringin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ringin>*{position:relative;z-index:1}
+#dtime{font-size:44px}
+.breath{position:absolute!important;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--accent);opacity:.55;transition:transform 4s ease-in-out;z-index:0!important}
+.wbody{flex:1;background:#fff;padding:22px 20px calc(22px + var(--sb));display:flex;flex-direction:column;gap:16px}
+.xtra{background:#FFF4D1;border-radius:22px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.xtra .txt{font-size:19px;font-weight:700;line-height:1.4;white-space:pre-line}
+.wbody .row2{grid-template-columns:1fr 1fr}
+.steps span{padding:4px 10px;border-radius:99px;border:2px solid rgba(43,21,48,.15);font-size:14px;font-weight:700}
+.steps .done{border-color:transparent;background:var(--tint);text-decoration:line-through}
+.steps .now{border-color:var(--ink);background:var(--ink);color:#fff}
+</style>
+<section id="drill" class="screen" hidden>
+  <div class="wtop">
+    <div class="top"><button class="round" id="dclose" aria-label="Close"></button><p class="bold" id="dstep"></p><span style="width:46px"></span></div>
+    <div class="ring">
+      <svg width="200" height="200" viewBox="0 0 210 210" aria-hidden="true"><circle cx="105" cy="105" r="92" fill="#fff" stroke="rgba(43,21,48,.12)" stroke-width="15"/><circle id="darc" cx="105" cy="105" r="92" fill="none" stroke="#2B1530" stroke-width="15" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="578"/></svg>
+      <div class="ringin" id="dring"><div id="dicon"></div><p class="big" id="dtime"></p><p class="small bold" id="dphase" role="status"></p></div>
+    </div>
+  </div>
+  <div class="wbody">
+    <div class="stack" style="gap:6px"><h1 style="font-size:32px" id="dname"></h1><p id="dhow" style="font-size:18px"></p></div>
+    <div class="xtra" id="dx" hidden><p class="txt" id="dxt" style="flex:1"></p><button class="round ink" id="dxhear" aria-label="Hear it"></button></div>
+    <p class="res" id="dres" role="status"></p>
+    <div class="chips steps" id="dsteps"></div>
+    <div class="row2 bottom"><button class="btn tint" id="dleft">Skip</button><button class="btn" id="dright">Next</button></div>
+  </div>
+</section>
+
+<style>
+.mine{background:#fff;border-radius:18px;padding:10px 12px 10px 16px}
+.mine summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}
+.mine summary::-webkit-details-marker{display:none}
+</style>
+<section id="words" class="screen" hidden>
+  <div class="top"><button class="round" data-home aria-label="Back"></button><h1 class="title2" style="flex:1;font-size:30px">Words</h1></div>
+  <div class="card stack" style="gap:10px">
+    <label class="lbl" for="lookq">Learned a new word?</label>
+    <div class="own"><input class="field" id="lookq" maxlength="40" autocapitalize="off" placeholder="Like verbose" style="height:52px"><button class="btn sm" id="lookb">Explain</button></div>
+    <div id="lookout" class="stack" style="gap:10px"></div>
+  </div>
+  <div class="stack"><div class="top"><h2 class="h2">Today's power words</h2><button class="round" id="pwref" aria-label="New power words" style="width:44px;height:44px"></button></div><div class="stack" id="pwlist"></div></div>
+  <div class="stack"><h2 class="h2" id="mineh">My words</h2><div class="stack" style="gap:8px" id="minelist"></div></div>
+</section>
+
+<style>
+#settings{gap:22px}
 .keyrow{display:flex;gap:8px}
 .switchrow{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
 .switch{appearance:none;-webkit-appearance:none;width:56px;height:32px;border-radius:99px;background:rgba(43,21,48,.2);position:relative;flex:none;cursor:pointer;margin:0;transition:background .2s}
 .switch::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
 .switch:checked{background:var(--ink)}.switch:checked::after{left:28px;background:var(--accent)}
+.ints button{border:2px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font-weight:700;font-size:15px}
+.ints button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.sect{font-size:22px;margin-top:6px}
 </style>
 <section id="settings" class="screen" hidden>
   <div class="top" style="justify-content:flex-start"><button class="round tint" data-home aria-label="Back"></button><h1 class="title2" style="font-size:32px">Settings</h1></div>
@@ -291,10 +305,15 @@ a{color:inherit}
     <div class="keyrow"><input class="field" id="skey" type="password" readonly autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn sm tint" id="skeyb">Change</button></div>
     <p class="small bold" id="skeyn" role="status"></p>
   </div>
+  <h2 class="sect">Talking</h2>
   <div class="stack" style="gap:8px"><p class="lbl">Trainer's voice</p><div class="seg" id="svoice"><button data-v="male">Male</button><button data-v="female">Female</button></div></div>
-  <div class="stack" style="gap:8px"><p class="lbl">Session length</p><div class="seg" id="slen"><button data-v="10">10 min</button><button data-v="20">20 min</button><button data-v="30">30 min</button></div></div>
+  <div class="stack" style="gap:8px"><p class="lbl">How long a talk lasts</p><div class="seg" id="stalk"><button data-v="5">5 min</button><button data-v="10">10 min</button><button data-v="15">15 min</button><button data-v="20">20 min</button></div></div>
   <div class="stack" style="gap:8px"><p class="lbl">Trainer replies after a pause of</p><div class="seg" id="spause"><button data-v="3">3 sec</button><button data-v="5">5 sec</button><button data-v="8">8 sec</button></div></div>
-  <label class="switchrow" for="swarm"><span><b style="display:block">Start with a warm-up</b><span class="small soft">Voice exercises before you talk</span></span><input type="checkbox" class="switch" id="swarm"></label>
+  <div class="stack" style="gap:8px"><p class="lbl">Your interests</p><p class="small soft">Topics and power words lean towards these.</p><div class="chips ints" id="sints"></div></div>
+  <h2 class="sect">Voice training</h2>
+  <label class="switchrow" for="strain"><span><b style="display:block">Show voice training</b><span class="small soft">Optional. Do it whenever you like.</span></span><input type="checkbox" class="switch" id="strain"></label>
+  <div class="stack" style="gap:8px" id="sgoalbox"><p class="lbl">The voice you want</p><div class="seg grid" id="sgoal"><button data-v="deep">Deep and commanding</button><button data-v="warm">Warm and calm</button><button data-v="clear">Clear and crisp</button><button data-v="strong">Strong and loud</button></div></div>
+  <div class="stack" style="gap:8px" id="sroutbox"><p class="lbl">Daily routine length</p><div class="seg" id="srout"><button data-v="3">3 min</button><button data-v="5">5 min</button><button data-v="10">10 min</button></div></div>
   <div class="glass" style="background:var(--tint)"><p class="bold" id="sstats"></p></div>
   <button class="link" id="sclear" style="color:var(--red);align-self:flex-start;padding-left:0">Clear my progress</button>
   <p class="small soft">Your key and progress are saved only on this phone. Each person needs their own free key.</p>
@@ -323,8 +342,9 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{const v=localStorage.getItem("sp."+k);return v===null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem("sp."+k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem("sp."+k)}catch{}}};
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const daysSince=d=>d?Math.round((new Date(today())-new Date(d))/864e5):999;
 const clock=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
-const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- Gemini: change model names here if Google renames them ---------- */
 const REST="https://generativelanguage.googleapis.com/v1beta/";
@@ -334,67 +354,60 @@ const VOICES={male:"Puck",female:"Kore"};
 
 /* ---------- Icons ---------- */
 const I=(d,c="#2B1530",w=2.4,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-const IC={close:"M6 6l12 12M18 6L6 18",back:"M15 5l-7 7 7 7",check:"M5 12.5l4.5 4.5L19 7",speaker:"M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12",mic:"M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21",shuffle:"M4 7h3c5 0 5 10 10 10h3M17 14l3 3-3 3M4 17h3c1.6 0 2.7-1 3.6-2.4M13.4 9.4C14.3 8 15.4 7 17 7h3M17 4l3 3-3 3",gear:"M12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8",
- opinion:"M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z",experience:"M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",news:"M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5",own:"M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z",
- hum:"M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0",lips:"M3 12c3-5 15-5 18 0-3 5-15 5-18 0zM6 12c2 1 4-1 6 0s4-1 6 0",bubble:"M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.4A8 8 0 1 1 21 12z",book:"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M19 19v2H6"};
+const IC={close:"M6 6l12 12M18 6L6 18",back:"M15 5l-7 7 7 7",check:"M5 12.5l4.5 4.5L19 7",arrow:"M5 12h14M13 6l6 6-6 6",speaker:"M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12",mic:"M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21",refresh:"M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7",gear:"M12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8",
+ talk:"M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.4A8 8 0 1 1 21 12z",wave:"M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0",book:"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M19 19v2H6",lips:"M3 12c3-5 15-5 18 0-3 5-15 5-18 0zM6 12c2 1 4-1 6 0s4-1 6 0",pause:"M9 5v14M15 5v14",clock:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",down:"M12 4v16M6 14l6 6 6-6",chest:"M12 3c-4 0-7 3-7 7v4c0 4 3 7 7 7s7-3 7-7v-4c0-4-3-7-7-7zM9 12c1 1 5 1 6 0",megaphone:"M3 10v4h4l7 5V5L7 10zM18 8a5 5 0 0 1 0 8",plus:"M12 5v14M5 12h14"};
 
-/* ---------- Moods ---------- */
+/* ---------- Moods (the mood decides which topics you see) ---------- */
 const MOODS={
- chat:{label:"Chat",color:"#FFC933",desc:"A relaxed talk with a friend",brows:"",mouth:"M10 19 Q16 25 22 19",rule:"MOOD: relaxed chat between friends. Be curious, and share a short view of your own now and then."},
- debate:{label:"Debate",color:"#FF7A5C",desc:"It takes the other side",brows:"M8 9 L14 11 M24 9 L18 11",mouth:"M11 21 L21 19.5",rule:"MOOD: friendly debate. Take the opposite side from the learner and defend it with reasons. Concede a point only when their argument is good. Now and then use a natural debate phrase, such as 'I see your point, but' or 'That's only partly true'."},
- story:{label:"Story",color:"#5EC8F2",desc:"Tell it in 60 seconds, then 30",brows:"M9 9.5 Q11.5 7.5 14 9.5 M18 9.5 Q20.5 7.5 23 9.5",mouth:"M12.5 19.5 Q16 24.5 19.5 19.5 Z",rule:"MOOD: story practice. First ask for a true story on the topic in about 60 seconds. Then ask one question about the most interesting moment. Then ask them to tell the same story again in 30 seconds, starting closer to that moment. Then say in one sentence what made the second version better or worse, and start a new story round."}};
+ chat:{label:"Chat",color:"#FFC933",desc:"Light, friendly topics",brows:"",mouth:"M10 19 Q16 25 22 19",rule:"MOOD: relaxed chat between friends. Be curious, and share a short view of your own now and then."},
+ debate:{label:"Debate",color:"#FF7A5C",desc:"Big questions to argue about",brows:"M8 9 L14 11 M24 9 L18 11",mouth:"M11 21 L21 19.5",rule:"MOOD: friendly but sharp debate. Ask which side the learner takes, then take the other side and defend it with reasons, facts and examples. Concede a point only when their argument is good. Push them to give evidence. Now and then use a natural debate phrase, such as 'I see your point, but' or 'That's only partly true'."},
+ story:{label:"Story",color:"#5EC8F2",desc:"Tell your own experiences",brows:"M9 9.5 Q11.5 7.5 14 9.5 M18 9.5 Q20.5 7.5 23 9.5",mouth:"M12.5 19.5 Q16 24.5 19.5 19.5 Z",rule:"MOOD: story practice. First ask for a true story on the topic in about 60 seconds. Then ask one question about the most interesting moment. Then ask them to tell the same story again in 30 seconds, starting closer to that moment. Then say in one sentence what made the second version better or worse, and start a new story round."}};
 const face=(k,size)=>{const m=MOODS[k];return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="${m.color}" stroke="#2B1530" stroke-width="2"/><circle cx="11.5" cy="14" r="1.8" fill="#2B1530"/><circle cx="20.5" cy="14" r="1.8" fill="#2B1530"/><path d="${m.brows}" fill="none" stroke="#2B1530" stroke-width="2" stroke-linecap="round"/><path d="${m.mouth}" fill="none" stroke="#2B1530" stroke-width="2.2" stroke-linecap="round"/></svg>`};
+const BANK={
+ debate:["Should India adopt a two-child policy?","Is India's population its biggest strength or its biggest problem?","Will AI create more jobs in India than it destroys?","Should voting be compulsory in India?","Should India hold all its elections at the same time?","Is a government job still better than a private one?","Should cryptocurrency be fully legal in India?","Is a four-day work week right for India?","Should India spend more on defence or on education?","Do free schemes win elections but hurt the economy?","Should social media be banned for children under 16?","Is remote work better for companies or only for employees?","Should more foreign universities open campuses in India?","Is a cashless India a good thing for everyone?","Should petrol and diesel cars be phased out by 2035?","Should India bid to host the Olympics?","Is the startup boom good for young Indians?","Should English be the main language in Indian schools?","Should salaries be public inside a company?","Is moonlighting fair to employers?","Should students be allowed to use AI for assignments?","Is buying a house still a smart investment?","Should India focus on manufacturing or services?","Is a college degree still worth it in the age of AI?","Should big cities charge cars to enter the centre?","Is gig work good for India's young people?","Should India ban single-use plastic completely?","Is inflation a bigger problem than unemployment?","Should coaching centres be regulated?","Should India invest more in space or in hospitals?"],
+ chat:["What would your perfect Sunday look like?","Which gadget could you not live without?","Mountains or beaches, and why?","What habit do you want to build this year?","What's the best thing about your hometown?","Which app do you use the most, and is that good?","If you could live in any city for a year, which one?","A movie or show you'd recommend to everyone","Tea or coffee, and what's your routine?","What would you do with an extra hour every day?","A skill you'd learn if time and money didn't matter","The most useful thing you bought this year","Your favourite street food and where to get it","What does a good weekend trip look like for you?","Are you a morning person or a night owl?","Something small that makes your day better","Which festival do you enjoy most these days?","Your dream car or bike, and why","A place in India everyone should visit","What kind of work makes you lose track of time?","If you started a small business, what would it be?","The best advice you've ever been given","What would you change about your daily routine?","A book, podcast or channel that changed how you think","How would your friends describe you?"],
+ story:["A trip or a day that didn't go as planned","Your first day at a new job or college","A time you changed your mind about something","A person who taught you something important","A festival you remember from childhood","Something you learned the hard way","The best meal you've ever had","A goal you worked hard for","A time someone helped you, or you helped them","A moment you felt really proud","A time you got lost","An embarrassing moment that's funny now","A decision that changed your life","The scariest thing you've ever done","A teacher you'll never forget","A time you stood up for yourself","Your best memory with a friend","A time technology failed you at the worst moment","The first money you ever earned","A train or bus journey you still remember","A time you had to speak in front of people","A risk that paid off","A time you failed, and what came next","A small act of kindness you still remember"]};
+const INTERESTS=["Indian politics","Economy","Jobs and careers","AI and tech","World affairs","Personal finance","Startups and business","Cricket and sports","Movies and shows","Travel","Gadgets","Food","Health and fitness","Education","Environment","Science"];
 
-/* ---------- Topics: [title, [[word, say, meaning], ...]] ---------- */
-const TOPICS={
- opinion:[
-  ["Would you rather live in a small town or a big city?",[["hectic","HEK-tik","busy and rushed"],["close-knit","klohs-NIT","people who know and look out for each other"],["wind down","wynd DOWN","to relax after a busy day"]]],
-  ["Should everyone be allowed to work from home?",[["flexible","FLEK-suh-bul","easy to change to suit you"],["isolated","EYE-suh-lay-tid","cut off from other people"],["commute","kuh-MYOOT","the daily trip to work"]]],
-  ["Does social media do more harm than good?",[["addictive","uh-DIK-tiv","hard to stop doing"],["distracted","dih-STRAK-tid","unable to focus"],["genuine","JEN-yoo-in","real, not fake"]]],
-  ["Do marks matter more than skills?",[["practical","PRAK-ti-kul","useful in real life"],["cram","kram","to study a lot just before an exam"],["capable","KAY-puh-bul","able to do something well"]]],
-  ["Can money buy happiness?",[["content","kun-TENT","happy with what you have"],["secure","si-KYOOR","safe and not worried"],["trade-off","TRAYD-off","giving up one thing to get another"]]],
-  ["A few close friends or lots of friends?",[["loyal","LOY-ul","always on someone's side"],["drift apart","drift uh-PART","to slowly stop being close"],["rely on","ri-LY on","to trust and depend on"]]],
-  ["Should cricket get less attention so other sports can grow?",[["overshadow","oh-ver-SHAD-oh","to get more attention than something else"],["grassroots","GRASS-roots","at the local, beginner level"],["talent","TAL-unt","a natural ability"]]],
-  ["Will AI take away more jobs than it creates?",[["automate","AW-tuh-mayt","to make machines do a job"],["adapt","uh-DAPT","to change to fit a new situation"],["reskill","ree-SKIL","to learn new skills for new work"]]],
-  ["Should children learn in their mother tongue first?",[["fluent","FLOO-unt","able to speak easily and well"],["foundation","fown-DAY-shun","the base everything is built on"],["confident","KON-fi-dunt","sure of yourself"]]],
-  ["Is it better to rent a home or buy one?",[["invest","in-VEST","to put money in to get more back"],["burden","BUR-dun","a heavy load or worry"],["settle down","SET-ul DOWN","to start a stable life in one place"]]]],
- experience:[
-  ["A trip or a day that didn't go as planned",[["chaotic","kay-OT-ik","confused and out of control"],["stranded","STRAN-did","stuck with no way to leave"],["improvise","IM-pruh-vyz","to manage with whatever you have"]]],
-  ["Your first day at a new job or college",[["overwhelmed","oh-ver-WELMD","feeling it's too much to handle"],["awkward","AWK-wurd","a bit uncomfortable or embarrassing"],["settle in","SET-ul IN","to start feeling at home"]]],
-  ["A time you changed your mind about something",[["stubborn","STUB-urn","refusing to change your mind"],["convinced","kun-VINST","completely sure"],["realise","REE-uh-lyz","to suddenly understand"]]],
-  ["A person who taught you something important",[["patient","PAY-shunt","calm when things take time"],["encourage","in-KUR-ij","to give someone confidence"],["grateful","GRAYT-ful","thankful"]]],
-  ["A festival you remember from childhood",[["vivid","VIV-id","very clear in your memory"],["tradition","truh-DISH-un","something done the same way for years"],["nostalgic","nos-TAL-jik","happy and a bit sad about the past"]]],
-  ["Something you learned the hard way",[["regret","ri-GRET","to wish you had done something differently"],["consequence","KON-si-kwens","the result of an action"],["figure out","FIG-yer OWT","to find the answer yourself"]]],
-  ["The best meal you've ever had",[["flavourful","FLAY-ver-ful","full of taste"],["crave","krayv","to want something very much"],["unforgettable","un-fer-GET-uh-bul","impossible to forget"]]],
-  ["A goal you worked hard for",[["determined","dih-TUR-mind","not giving up"],["setback","SET-bak","a problem that slows you down"],["pay off","pay OFF","to bring a good result in the end"]]],
-  ["A time someone helped you, or you helped them",[["kind-hearted","kynd-HAR-tid","caring and generous"],["relieved","ri-LEEVD","happy that a worry is gone"],["return the favour","ri-TURN the FAY-ver","to help someone who helped you"]]],
-  ["Your favourite way to spend a weekend",[["peaceful","PEES-ful","quiet and calm"],["recharge","ree-CHARJ","to get your energy back"],["spontaneous","spon-TAY-nee-us","done on the spot, without a plan"]]]],
- news:[
-  ["A story you read in the paper today",[["according to","uh-KOR-ding too","as someone has said"],["impact","IM-pakt","a strong effect"],["controversial","kon-truh-VUR-shul","causing a lot of disagreement"]]],
-  ["A business or tech story in the news",[["deal","deel","an agreement between two sides"],["growth","grohth","getting bigger over time"],["long-term","long-TURM","over many years"]]],
-  ["A government decision that's in the news",[["affect","uh-FEKT","to change or have an effect on"],["implement","IM-pli-ment","to put a plan into action"],["criticise","KRIT-i-syz","to say what's wrong with something"]]]]};
-const KIND={opinion:"Your opinion",experience:"Your experience",news:"In the news",own:"Your own topic"};
-
-/* ---------- Warm-up ---------- */
-const EX=[
- {id:"breathe",name:"Breathe",how:"In through your nose for 4. Hold for 4. Out slowly through your mouth for 6. Keep your shoulders still."},
- {id:"hum",name:"Hum",how:"Close your lips and hum “mmm”. Feel the buzz on your lips. Slide your voice from low to high and back.",icon:IC.hum},
- {id:"trill",name:"Lip trills",how:"Blow air through loose lips so they flutter, like a motorbike. Slide your voice up and down.",icon:IC.lips},
- {id:"twist",name:"Tongue twister",how:"Say it slowly three times. Then a little faster, keeping every sound clear.",icon:IC.bubble},
- {id:"read",name:"Read aloud",how:"Read it slowly. At every | stop and pause silently instead of saying “um”.",icon:IC.book}];
-const TWISTERS=[["v and w","Vivek went west with very wet vests."],["v and w","Wise Vinay waved at the wild white van."],["s and sh","Sheena sells shiny shells and silver spoons."],["z and s","Zoya's zebra zigzags past the busy zoo."],["th sounds","Three thin thinkers thought through thirty things."],["th sounds","This, that, these and those, then there they go."],["the r sound","Ravi rarely rides red rickshaws round the rotary."],["p and f","Five fresh pineapples fell from Priya's fruit pile."]];
-const PASSAGES=["Most people think | great speakers talk fast. | They don't. | They slow down, | they pause, | and they let one idea land | before the next one starts.","When I moved to a new city, | everything felt hectic. | The traffic, | the noise, | the crowds. | But slowly, | it started to feel like home.","A good story has three parts: | where you were, | what went wrong, | and what you learned. | Keep it short, | and end on the lesson.","Before you answer a question, | take one breath. | It gives you a second to think, | and it makes you sound calm | and sure of yourself."];
+/* ---------- Voice goals: the daily routine for each ---------- */
+const GOALS={
+ deep:{label:"Deep and commanding",ex:[
+  {name:"Belly breathing",breath:1,how:"Hand on your belly. Breathe in through your nose for 4 so your belly moves out, not your chest. Breathe out slowly for 6."},
+  {name:"Chest hum",icon:IC.chest,how:"Hum “mmm” on a comfortable low note. Put a hand on your chest and feel it buzz. Keep your throat relaxed."},
+  {name:"Yawn-sigh",icon:IC.down,how:"Yawn to open your throat, then sigh “haaa” from a high note down to your lowest comfortable note. Repeat slowly."},
+  {name:"Low glides",icon:IC.wave,how:"Slide slowly down on “ooh”, then “aah”, to a comfortable low note and hold it for 3 seconds. Don't push lower than feels easy."},
+  {name:"Firm endings",icon:IC.megaphone,how:"Say each line slowly to the far wall, letting your voice fall at the end.",text:"This is my decision.\nLet's get started.\nI'll take care of it.\nHere's what we'll do."}]},
+ warm:{label:"Warm and calm",ex:[
+  {name:"Relaxed breathing",breath:1,how:"Breathe in for 4 and out for 6. Drop your shoulders and unclench your jaw."},
+  {name:"Smiling hum",icon:IC.wave,how:"Hum “mmm” with a slight smile. Let the note float gently up and down."},
+  {name:"Lip trills",icon:IC.lips,how:"Blow air through loose lips so they flutter, like a motorbike. Slide your voice up and down."},
+  {name:"Soft glides",icon:IC.talk,how:"Say these with your voice rising and falling, like you're really interested.",text:"Mmm-hmm.\nOh, really?\nThat's lovely.\nTell me more."},
+  {name:"Warm reading",icon:IC.book,how:"Read slowly with a smile, then once more, a little softer.",text:"Thank you for coming. It really means a lot to me, and I'm glad you're here."}]},
+ clear:{label:"Clear and crisp",ex:[
+  {name:"Breathing",breath:1,how:"Breathe in for 4 and out for 6, keeping your shoulders still."},
+  {name:"Pa-ta-ka",icon:IC.lips,how:"Say “pa-ta-ka” again and again, as fast as you can while keeping every sound crisp."},
+  {name:"Big vowels",icon:IC.talk,how:"Say each vowel slowly, opening your mouth wide.",text:"ee · ay · ah · oh · oo"},
+  {name:"Clean endings",icon:IC.check,how:"Say each one, finishing every last sound.",text:"first test\nasked\nhold tight\nworld\nclothes"},
+  {name:"Clear reading",icon:IC.book,how:"Read slowly and clearly, without swallowing any word.",text:"Clear speakers finish every word. They never swallow the last sound, and they never rush the point."}]},
+ strong:{label:"Strong and loud",ex:[
+  {name:"Hissing breath",breath:1,how:"Breathe deep into your belly, then let it out on a long, steady “sss” for as long as you can."},
+  {name:"Belly calls",icon:IC.megaphone,how:"From your belly, not your throat, say each one firmly, like calling a friend across the road.",text:"Hey!\nHa!\nHo!\nOver here!"},
+  {name:"Sirens",icon:IC.wave,how:"Slide on “ng” from your lowest note to your highest and back, like a siren."},
+  {name:"Count to the wall",icon:IC.megaphone,how:"Count from one to ten to the far wall, a little louder on each number, without shouting."},
+  {name:"Steady hold",icon:IC.clock,how:"Take a deep breath and hold a strong, steady “aah” for 10 seconds. Rest, then repeat."}]}};
+const FIXIC={sound:IC.talk,filler:IC.pause,pace:IC.clock,ending:IC.down,grammar:IC.check};
 
 /* ---------- Saved state ---------- */
-const S=Object.assign({name:"",voice:"female",len:30,pause:5,warm:true,mood:"chat"},store.get("settings",{}));
-const M=Object.assign({words:[],mistakes:[],focus:"",drill:"",remember:[],sessions:[],done:[]},store.get("memory",{}));
+const S=Object.assign({name:"",voice:"female",mood:"chat",talk:10,pause:5,interests:["Indian politics","Economy","AI and tech","Jobs and careers","World affairs"],train:true,goal:"deep",routine:5},store.get("settings",{}));
+const M=Object.assign({words:[],mistakes:[],gtypes:{},focus:"",remember:[],sessions:[],done:[],fixes:[],routineDays:[]},store.get("memory",{}));
 const saveS=()=>store.set("settings",S),saveM=()=>store.set("memory",M);
 const MODELS=()=>{const m=store.get("models",{});return{live:m.live?.length?m.live:PREFER.live,lite:m.lite?.length?m.lite:PREFER.lite,strong:m.strong?.length?m.strong:[...PREFER.strong,...PREFER.lite]}};
-const learning=()=>M.words.filter(w=>!w.known).sort((a,b)=>(a.seen||"").localeCompare(b.seen||""));
-const stemRe=w=>new RegExp("\\b"+w.toLowerCase().replace(/e$/,"").replace(/[^a-z]+/g,"[\\s-]?"),"i");
-function addWord(o){if(!o?.w)return;const f=M.words.find(x=>x.w.toLowerCase()===o.w.toLowerCase());if(f){Object.keys(o).forEach(k=>{if(o[k]&&!f[k])f[k]=o[k]});return f}
- const n={w:o.w,say:o.say||"",mean:o.mean||"",ex:o.ex||"",added:today(),seen:"",sessions:0,known:false};M.words.push(n);
- while(M.words.length>80){const i=M.words.findIndex(x=>x.known);M.words.splice(i>=0?i:0,1)}return n}
+const learning=()=>M.words.filter(w=>!w.known);
+const stemRe=w=>new RegExp("\\b"+String(w).toLowerCase().replace(/e$/,"").replace(/[^a-z]+/g,"[\\s-]?"),"i");
+function addWord(o){if(!o?.w)return;const f=M.words.find(x=>x.w.toLowerCase()===String(o.w).toLowerCase());if(f){for(const k of Object.keys(o))if(o[k]&&!f[k])f[k]=o[k];return f}
+ const n={w:String(o.w),say:o.say||"",mean:o.mean||"",ex:o.ex||"",rep:o.rep||"",added:today(),seen:"",sessions:0,known:false};M.words.unshift(n);
+ while(M.words.length>120){const i=M.words.map(x=>x.known).lastIndexOf(true);M.words.splice(i>=0?i:M.words.length-1,1)}return n}
+const activeFixes=()=>M.fixes.filter(f=>f.status==="active"||f.status==="check");
 
 /* ---------- Errors in plain words ---------- */
 class Oops extends Error{constructor(kind,msg){super(msg);this.kind=kind}}
@@ -438,38 +451,45 @@ async function askJSON(kind,parts,shape,timeout=60000){let last=new Oops("none",
  throw last}
 
 /* ---------- Answer shapes and prompts ---------- */
-const str={type:"STRING"},list=o=>({type:"ARRAY",items:{type:"OBJECT",properties:o,required:Object.keys(o)}}),obj=o=>({type:"OBJECT",properties:o,required:Object.keys(o)});
-const UPG={said:str,better:str,word:str,say:str,meaning:str},UNC={word:str,say:str,tip:str},HIN={said:str,english:str,sentence:str};
-const CHUNK_SHAPE=obj({verbatim:str,fillers:list({word:str,count:{type:"INTEGER"}}),mistakes:list({said:str,better:str,why:str}),upgrades:list(UPG),unclear:list(UNC),hindi:list(HIN)});
-const FINAL_SHAPE=obj({fixes:list({said:str,better:str,why:str,rule:str}),upgrades:list(UPG),unclear:list(UNC),hindi:list(HIN),good:str,focus:str,drill:str,remember:str});
-const WORDS_SHAPE=obj({words:list({word:str,say:str,meaning:str,example:str,tip:str})});
-const CLEAR_SHAPE=obj({clear:{type:"BOOLEAN"},tip:str});
-const LOOK_SHAPE=obj({word:str,say:str,meaning:str,example:str});
+const str={type:"STRING"},int={type:"INTEGER"},bool={type:"BOOLEAN"},list=o=>({type:"ARRAY",items:{type:"OBJECT",properties:o,required:Object.keys(o)}}),obj=o=>({type:"OBJECT",properties:o,required:Object.keys(o)}),strs={type:"ARRAY",items:str};
+const GTYPES=["Tense","Articles (a, an, the)","Prepositions","Subject-verb agreement","Word choice","Word order","Plurals","Missing word","Pronouns","Other"];
+const UPG={said:str,better:str,word:str,say:str,meaning:str},UNC={word:str,say:str,tip:str},HIN={said:str,english:str,sentence:str},GRM={said:str,better:str,why:str,type:str};
+const CHUNK_SHAPE=obj({verbatim:str,fillers:list({word:str,count:int}),mistakes:list(GRM),upgrades:list(UPG),unclear:list(UNC),hindi:list(HIN)});
+const FINAL_SHAPE=obj({grammar:list(GRM),rewrite:obj({said:str,better:str}),upgrades:list(UPG),unclear:list(UNC),hindi:list(HIN),good:str,focus:str,remember:str,fixstatus:list({id:str,present:bool}),newfix:list({problem:str,kind:str,drill:str,how:str,reps:int})});
+const POWER_SHAPE=obj({words:list({word:str,say:str,meaning:str,replaces:str,example:str})});
+const EXPLAIN_SHAPE=obj({word:str,say:str,meaning:str,replaces:str,examples:strs,similar:strs,tip:str});
+const USE_SHAPE=obj({correct:bool,better:str,tip:str});
+const CLEAR_SHAPE=obj({clear:bool,tip:str});
+const TOPIC_SHAPE=obj({topics:list({title:str,tag:str,news:bool})});
+const POWER_RULE=`Power words: strong, precise words an educated speaker uses, each replacing a plain phrase of 3 to 6 words. For example "talks too much and uses too many words" becomes "verbose", "makes the problem worse" becomes "exacerbates", and "very careful about every detail" becomes "meticulous". Never suggest basic words such as stated, uncertain, important or good. They must still sound natural when spoken, not old-fashioned.`;
 const CHUNK_PROMPT=`You are an honest English speaking coach. This audio is one turn from a conversation: only the learner speaking, with long silences cut out. The learner is from India and may mix in Hindi.
 Work only from what you hear. Do not tidy up the speech and do not invent mistakes. An Indian accent and standard Indian English are not mistakes. Use simple words.
 - verbatim: exactly what was said, including every um, uh, repeated word, false start and wrong grammar. Write Hindi in Latin letters.
 - fillers: each filler with its count. Count um, uh and hmm every time. Count like, basically, actually, so and you know only where they add no meaning.
-- mistakes: real grammar or word-choice mistakes, at most 4. "said" is the exact words, "better" the corrected sentence, "why" the rule in under 12 words.
-- upgrades: at most 1 sentence that was correct but weak. "better" uses one more exact, everyday word, "word" is that word, "say" a simple respelling such as ig-ZAW-stid, "meaning" under 8 words.
+- mistakes: every real grammar or word-choice mistake. "said" is the exact words, "better" the corrected sentence, "why" the rule in under 12 words, "type" one of: ${GTYPES.join(", ")}.
+- upgrades: at most 1 place where a plain phrase could become one power word. "better" is the sentence rewritten with it, "word" the power word, "say" a simple respelling such as ig-ZAW-stid, "meaning" under 8 words. ${POWER_RULE}
 - unclear: words a listener could mishear, with "say" a simple respelling and "tip" under 15 words. Usually empty.
 - hindi: each Hindi word or phrase, a natural English equivalent, and the sentence rewritten in English.`;
-const FINAL_PROMPT=`You are an honest, kind English speaking coach writing the end-of-session report. The data has the learner's turns from a conversation and the issues already found in each turn. The learner is from India and may mix in Hindi.
-Pick what matters most, using only the data. Use simple words and address the learner as "you". An Indian accent and standard Indian English are not mistakes.
-- fixes: up to 3 mistakes, the most important or most repeated first. You may add a clear grammar mistake you can see in the turns that the checks missed. "said" exact words, "better" the corrected sentence, "why" the rule in under 12 words, "rule" a 2 to 5 word name for the mistake type, such as "since vs for".
-- upgrades: up to 3 weak sentences made stronger with one exact everyday word, with "word", "say" (simple respelling) and "meaning" (under 8 words).
+const FINAL_PROMPT=`You are an honest, kind English speaking coach writing the end-of-session report. The data has the learner's turns from a conversation, the issues already found in each turn, and the problems they are already practising. The learner is from India and may mix in Hindi.
+Use only the data. Use simple words and address the learner as "you". An Indian accent and standard Indian English are not mistakes.
+- grammar: every grammar or word-choice mistake, up to 15, most important first. You may add clear mistakes you can see in the turns that the checks missed. "said" exact words, "better" the corrected sentence, "why" the rule in under 12 words, "type" one of: ${GTYPES.join(", ")}.
+- rewrite: pick one of the learner's longer answers. "said" is what they said (fillers removed), "better" is how a fluent, confident speaker would say the same thing, using one or two power words.
+- upgrades: up to 3 plain phrases they used that one power word could replace, with "better", "word", "say" (simple respelling) and "meaning" (under 8 words). ${POWER_RULE}
 - unclear: up to 3 words to say more clearly, from the data only.
 - hindi: Hindi words or phrases from the data with English equivalents.
 - good: one specific thing they did well, quoting a few of their words. Empty if nothing stands out.
 - focus: the single most useful thing to work on next time, in one or two short sentences.
-- drill: one line to practise aloud: an original tongue twister if a sound was unclear, otherwise a sentence with | where they should pause silently instead of using a filler.
-- remember: one sentence about the learner's own opinions or experiences from this talk that a friend would remember next time, written about them in the third person. Empty if none.`;
+- remember: one sentence about the learner's own opinions or experiences from this talk that a friend would remember, in the third person. Empty if none.
+- fixstatus: for each problem they are already practising (given by id), whether it still clearly showed up in this talk.
+- newfix: at most 1 new problem to add to their voice training, only if this talk clearly shows it and it isn't one they are already practising. "kind" is one of sound, filler, pace, ending, grammar. "problem" names it in under 6 words, such as "Mixing up v and w". "drill" is the practice text: for sound, an original tongue twister built from the words they actually got wrong; for filler, 3 short lines with | where they should pause silently; for pace, a 40-word passage to read slowly; for ending, 4 short statements to end on a falling note; for grammar, 4 sentences using the correct form. "how" is one sentence on how to practise it. "reps" is how many times to say it, 5 or 10.`;
 function trainerPrompt(t){
  const n=S.name||"the learner",mem=[],rem=M.remember.slice(-4).map(r=>r.text).filter(Boolean),mis=[...M.mistakes].sort((a,b)=>b.count-a.count).slice(0,3),lw=learning().slice(0,5).map(w=>w.w);
  if(rem.length)mem.push(`Things ${n} told you in earlier chats: ${rem.join(" ")}`);
  if(mis.length)mem.push(`Mistakes ${n} often makes: ${mis.map(x=>x.rule+(x.ex?` (correct: "${x.ex}")`:"")).join("; ")}. Now and then ask a question that invites the correct form.`);
  if(lw.length)mem.push(`Words ${n} is learning: ${lw.join(", ")}. Use them yourself now and then.`);
  if(M.focus)mem.push(`${n}'s focus from last time: ${M.focus}`);
- return `You are ${n}'s speaking partner: a warm, sharp friend with clear, natural English. ${n} is from India, speaks English and Hindi, and wants to become a speaker people love listening to.
+ if(S.interests.length)mem.push(`${n}'s interests: ${S.interests.join(", ")}.`);
+ return `You are ${n}'s speaking partner: a warm, sharp friend with clear, natural English and a rich vocabulary. ${n} is from India, speaks English and Hindi, and wants to become a speaker people love listening to.
 
 HOW YOU TALK
 - ${n} does most of the talking. Keep every reply to one or two short sentences, under 35 words, with at most one question.
@@ -478,7 +498,7 @@ HOW YOU TALK
 - Use a real number, a piece of history or a real example when it helps. If you aren't sure of a fact, say so. Never invent one.
 - On politics or other divisive subjects, test ${n}'s reasoning from the other side. Don't say which side is right.
 - Never correct grammar or mention filler words during the talk. ${n} gets a separate report afterwards.
-- When ${n} uses a weak phrase, reuse the idea in your reply with one exact, everyday word. For example, if they say "I was very tired", you might say "You must have been exhausted."
+- When ${n} uses a plain phrase, reuse the idea in your reply with one strong, precise word, like "verbose" for "talks too much" or "meticulous" for "very careful". Keep it natural.
 
 WHEN ${n.toUpperCase()} IS STUCK
 - You only hear ${n} after a few seconds of silence. If the last sentence is unfinished or trails off, they are stuck. Don't mention the pause. Ask one short question about the last thing they said, or offer half a sentence to finish.
@@ -487,8 +507,8 @@ WHEN ${n.toUpperCase()} IS STUCK
 
 ${MOODS[t.mood].rule}
 
-TOPIC: ${t.topic}${t.kind==="news"?`\n${n} will tell you the story in their own words. If you don't know it, say so and ask about it.`:""}
-${t.words.length?`Words ${n} is trying to use today: ${t.words.join(", ")}. Ask questions that make these easy to use, but don't quiz them.`:""}
+TOPIC: ${t.topic}${t.news?`\nThis topic comes from recent headlines. If you don't know the details, say so and ask ${n} what they know.`:""}
+${t.words.length?`Power words ${n} is trying to use today: ${t.words.join(", ")}. Ask questions that make these easy to use, but don't quiz them.`:""}
 ${mem.length?"MEMORY (use it naturally, never list it):\n- "+mem.join("\n- "):""}
 The talk lasts about ${Math.round(t.goal/60)} minutes. Notes in [square brackets] come from the app, not from ${n}. Follow them and never read them out.`}
 
@@ -528,8 +548,12 @@ class Speaker{constructor(){this.at=0;this.live=new Set();this.gain=ctx.createGa
  stop(){for(const s of this.live)try{s.stop()}catch{}this.live.clear();this.at=0}
  quiet(){return ctx.currentTime>this.at+.12}
  level(){this.an.getFloatTimeDomainData(this.buf);let e=0;for(const v of this.buf)e+=v*v;return Math.sqrt(e/512)}}
-const say=t=>{try{const ss=window.speechSynthesis;if(!ss)return;ss.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/\|/g,",")),v=ss.getVoices();u.voice=v.find(x=>/en[-_]IN/i.test(x.lang))||v.find(x=>/en[-_](GB|US)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;u.lang=u.voice?.lang||"en-IN";u.rate=.82;ss.speak(u)}catch{}};
+const say=t=>{try{const ss=window.speechSynthesis;if(!ss)return;ss.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/\|/g,",").replace(/·/g,",")),v=ss.getVoices();u.voice=v.find(x=>/en[-_]IN/i.test(x.lang))||v.find(x=>/en[-_](GB|US)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;u.lang=u.voice?.lang||"en-IN";u.rate=.82;ss.speak(u)}catch{}};
 let lock=null;const wake=async()=>{try{lock=await navigator.wakeLock?.request("screen")}catch{}},sleep=()=>{try{lock?.release()}catch{}lock=null};
+/* Records one short attempt (a word, a sentence or a drill line) as MP3, or null if nothing was heard. */
+async function recordOnce(maxSec,onStart){await Mic.open();const tape=new Tape(),ear=new Ear(),pre=[];let voiced=0,sil=0,n=0,on=false;
+ await new Promise(done=>{Mic.cb=(f,v)=>{n++;const loud=ear.hear(v,on);if(!on){pre.push(f);if(pre.length>12)pre.shift();if(loud&&ear.hist.filter(Boolean).length>=3){on=true;onStart&&onStart();pre.forEach(x=>tape.add(x))}}else{tape.add(f);if(loud){voiced++;sil=0}else sil++}if((on&&sil>60&&voiced>8)||n>maxSec*50)done()}});
+ Mic.cb=null;return voiced<6?null:tape.done()}
 
 /* ---------- Live connection to Gemini ---------- */
 class Line{
@@ -561,20 +585,20 @@ class Line{
  close(){const w=this.ws;this.ws=null;if(w){w.onclose=null;try{w.close()}catch{}}}}
 
 /* ---------- Screens ---------- */
-const SCREENS=["welcome","home","warm","words","talk","busy","report","settings"];
+const SCREENS=["welcome","home","topics","talk","busy","report","train","drill","words","settings"];
 let cur="home";
-function show(id){cur=id;for(const s of SCREENS)$(s).hidden=s!==id;document.body.className=id==="talk"?"":id==="settings"?"white":"";scrollTo(0,0);
+function show(id){cur=id;for(const s of SCREENS)$(s).hidden=s!==id;document.body.className=id==="settings"?"white":"";scrollTo(0,0);
  if(id!=="home"&&id!=="welcome"&&history.state!=="in")history.pushState("in","");
  if(id==="home")drawHome();if(id==="settings")drawSettings()}
 function setMood(k){S.mood=k;saveS();document.documentElement.style.setProperty("--accent",MOODS[k].color);document.querySelector('meta[name=theme-color]').content=MOODS[k].color}
-function goHome(note){$("sheet").hidden=true;if(T)cleanupTalk();stopWarm();Mic.close();sleep();SES=null;show("home");$("homeNote").textContent=note||"";if(history.state==="in")history.replaceState("home","")}
-addEventListener("popstate",()=>{if(!$("sheet").hidden){$("sheet").hidden=true;history.pushState("in","");return}if(T){endTalk();return}if(cur==="report"||cur==="busy"){history.pushState("in","");if(cur==="report")goHome();return}goHome()});
-document.addEventListener("click",e=>{if(e.target.closest("[data-home]"))goHome();const h=e.target.closest("[data-say]");if(h)say(h.dataset.say)});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(T||cur==="warm")){wake();ctx?.resume().catch(()=>{})}});
+function goHome(note){$("sheet").hidden=true;if(T)cleanupTalk();stopDrill();Mic.close();sleep();show("home");$("homeNote").textContent=note||"";if(history.state==="in")history.replaceState("home","")}
+addEventListener("popstate",()=>{if(!$("sheet").hidden){$("sheet").hidden=true;history.pushState("in","");return}if(T){endTalk();return}if(cur==="busy"){history.pushState("in","");return}if(cur==="drill"){history.pushState("in","");closeDrill();return}goHome()});
+document.addEventListener("click",e=>{if(e.target.closest("[data-home]"))goHome();const h=e.target.closest("[data-say]");if(h){e.preventDefault();say(h.dataset.say)}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(T||cur==="drill")){wake();ctx?.resume().catch(()=>{})}});
+function segs(id,v){for(const b of $(id).children)b.setAttribute("aria-pressed",String(b.dataset.v===String(v)))}
 
 /* ---------- Welcome ---------- */
-function drawWelcome(){$("wface").innerHTML=face(S.mood,96);$("wname").value=S.name;const old=(()=>{try{return JSON.parse(localStorage.getItem("st.key")||'""')}catch{return""}})();$("wkey").value=store.get("key","")||old||"";segs("wvoice",S.voice)}
-function segs(id,v){for(const b of $(id).children)b.setAttribute("aria-pressed",String(b.dataset.v===String(v)))}
+function drawWelcome(){$("wface").innerHTML=face(S.mood,96);$("wname").value=S.name;$("wkey").value=store.get("key","")||"";segs("wvoice",S.voice)}
 $("wvoice").onclick=e=>{const b=e.target.closest("[data-v]");if(b){S.voice=b.dataset.v;segs("wvoice",S.voice)}};
 $("wform").onsubmit=async e=>{e.preventDefault();const n=$("wname").value.trim(),k=$("wkey").value.trim();$("werr").textContent="";
  if(!n){$("werr").textContent="Tell me what to call you.";return}if(!k){$("werr").textContent="Paste your Gemini key.";return}
@@ -584,128 +608,75 @@ $("wform").onsubmit=async e=>{e.preventDefault();const n=$("wname").value.trim()
  $("wgo").disabled=false;$("wgo").textContent="Let's go"};
 
 /* ---------- Home ---------- */
-let deal=null,sel=0;
-function dealTopics(force){const saved=store.get("deal");if(!force&&saved?.day===today()){deal=saved.items;return}
- const f=k=>{const pool=TOPICS[k].filter(t=>!M.done.slice(-12).includes(t[0])),t=pick(pool.length?pool:TOPICS[k]);return{kind:k,topic:t[0],words:t[1]}};
- deal=[f("opinion"),f("experience"),f("news")];store.set("deal",{day:today(),items:deal})}
-const lens=()=>({warm:{10:2,20:4,30:7}[S.len],talk:{10:5,20:10,30:15}[S.len]});
 function drawHome(){
  if(!store.get("key","")||!S.name){show("welcome");drawWelcome();return}
- setMood(S.mood);$("gear").innerHTML=I(IC.gear);$("shuffle").innerHTML=I(IC.shuffle,"#2B1530",2.4,20);
+ setMood(S.mood);$("gear").innerHTML=I(IC.gear);
  $("moodface").innerHTML=face(S.mood,36);$("moodname").textContent=MOODS[S.mood].label;$("moodbtn").setAttribute("aria-label","Mood: "+MOODS[S.mood].label+". Change mood");
  $("hi").textContent="Hi "+S.name;
- const L=lens();$("plan").innerHTML=(S.warm?`<div><b>Warm-up</b><span>${L.warm} min</span></div>`:"")+`<div><b>Words</b><span>3 min</span></div><div><b>Talk</b><span>${L.talk} min</span></div>`;
- if(!deal)dealTopics();
- const own=$("own")?.value||"";
- $("cards").innerHTML=deal.map((d,i)=>`<div class="tcard" data-i="${i}"><div class="kind"><span class="ic">${I(IC[d.kind],"#2B1530",2.2,18)}</span>${KIND[d.kind]}</div><h3>${esc(d.topic)}</h3><div class="chips">${d.words.map(w=>`<span class="chip">${esc(w[0])}</span>`).join("")}</div></div>`).join("")
-  +`<div class="tcard" data-i="3"><div class="kind"><span class="ic">${I(IC.own,"#2B1530",2.2,18)}</span>${KIND.own}</div><label class="lbl" for="own" style="font-size:18px">What do you want to talk about?</label><input class="field" id="own" maxlength="120" placeholder="Type any topic"></div>`;
- $("own").value=own;$("own").onfocus=()=>{sel=3;dots()};
- $("dots").innerHTML="<span></span>".repeat(4);sel=0;dots();
+ $("tTalkIc").innerHTML=I(IC.talk);$("tTrainIc").innerHTML=I(IC.wave);$("tWordsIc").innerHTML=I(IC.book);
+ $("tTalkSub").textContent=`${MOODS[S.mood].label}: ${MOODS[S.mood].desc.toLowerCase()}. ${S.talk} minutes.`;
+ $("tTrain").hidden=!S.train;const af=activeFixes().length,doneR=M.routineDays.includes(today());
+ $("tTrainSub").textContent=(doneR?"Routine done today":"Daily routine")+(af?` + ${af} fix${af>1?"es":""}`:"");
+ const pw=store.get("power");$("tWordsSub").textContent=(pw?.day===today()?`${pw.items.length} power words today`:"Look up a word, power words")+` · ${learning().length} learning`;
  $("focus").hidden=!M.focus;$("focustext").textContent=M.focus}
-function dots(){[...$("dots").children].forEach((d,i)=>d.className=i===sel?"on":"")}
-$("cards").addEventListener("scroll",()=>{const c=$("cards").firstElementChild;if(!c)return;const i=Math.round($("cards").scrollLeft/(c.offsetWidth+12));if(i!==sel){sel=Math.max(0,Math.min(3,i));dots()}},{passive:true});
-$("cards").addEventListener("click",e=>{const c=e.target.closest(".tcard");if(c&&e.target.tagName!=="INPUT")c.scrollIntoView({behavior:"smooth",inline:"start",block:"nearest"})});
-$("shuffle").onclick=()=>{dealTopics(true);drawHome();$("cards").scrollTo({left:0})};
 $("gear").onclick=()=>show("settings");
+$("tTalk").onclick=()=>openTopics();
+$("tTrain").onclick=()=>openTrain();
+$("tWords").onclick=()=>openWords();
 $("moodbtn").onclick=()=>{$("moods").innerHTML=Object.keys(MOODS).map(k=>`<button class="mopt" data-m="${k}" aria-pressed="${k===S.mood}">${face(k,48)}<span style="flex:1"><b>${MOODS[k].label}</b><span>${MOODS[k].desc}</span></span>${k===S.mood?I(IC.check,"#2B1530",3,24):""}</button>`).join("");$("sheet").hidden=false;$("moods").querySelector("[aria-pressed=true]").focus()};
 $("moods").onclick=e=>{const b=e.target.closest("[data-m]");if(b){setMood(b.dataset.m);$("sheet").hidden=true;drawHome();$("moodbtn").focus()}};
 $("scrim").onclick=()=>{$("sheet").hidden=true};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden)$("sheet").hidden=true});
 
-/* ---------- Session ---------- */
-let SES=null;
-function begin(quick){$("homeNote").textContent="";sound();
- let d=deal[sel];
- if(sel===3||!d){const t=$("own").value.trim();if(!t){$("homeNote").textContent="Type your own topic first, or swipe back to one of today's.";$("own").focus();return}d={kind:"own",topic:t,words:[]}}
- const L=lens();
- SES={kind:d.kind,topic:d.topic,words:d.words.map(w=>({w:w[0],say:w[1],mean:w[2]})),wi:0,talkMin:quick?5:L.talk,quick,
-  review:learning().filter(w=>w.seen!==today()&&!d.words.some(x=>x[0]===w.w)).slice(0,3)};
- if(quick){SES.talkMin=10;startTalk();return}
- prepWords(SES);
- if(S.warm)startWarm();else showWords()}
-$("start").onclick=()=>begin(false);
-$("quick").onclick=()=>begin(true);
-const progBar=(id,a,b,c)=>{$(id).innerHTML=[a,b,c].map(x=>`<span><i style="width:${Math.round(x*100)}%"></i></span>`).join("")};
-
-/* ---------- Warm-up ---------- */
-let WU=null;
-function startWarm(){const L=lens(),secs=Math.round(L.warm*60/5);
- const tw=M.drill&&!M.drill.includes("|")?["Made for you",M.drill]:(()=>{const t=TWISTERS[(new Date().getDate()+M.sessions.length)%TWISTERS.length];return["Practise "+t[0],t[1]]})();
- const rd=M.drill&&M.drill.includes("|")?["Made for you",M.drill]:["Read this",PASSAGES[(new Date().getDate()+M.sessions.length)%PASSAGES.length]];
- WU={i:0,secs,extra:{twist:tw,read:rd}};show("warm");wake();drawWarm()}
-function stopWarm(){if(WU){clearInterval(WU.timer);WU=null}}
-function drawWarm(){const x=EX[WU.i];
- progBar("wprog",(WU.i+.5)/EX.length,0,0);
- $("wstep").textContent=`Warm-up · ${WU.i+1} of ${EX.length}`;$("wname2").textContent=x.name;$("whow").textContent=x.how;
- $("wicon").innerHTML=x.id==="breathe"?"":I(x.icon,"#2B1530",2.4,40);$("breath")?.remove();if(x.id==="breathe")$("wicon").parentElement.insertAdjacentHTML("afterbegin",`<div class="breath" id="breath"></div>`);
- const ex=WU.extra[x.id];$("wx").hidden=!ex;if(ex){$("wxl").textContent=ex[0];$("wxt").textContent=x.id==="twist"?"“"+ex[1]+"”":ex[1];$("wxhear").innerHTML=I(IC.speaker,"#fff",2.2);$("wxhear").onclick=()=>say(ex[1])}
- $("wsteps").innerHTML=EX.map((e,i)=>`<span class="${i<WU.i?"done":i===WU.i?"now":""}">${e.name}</span>`).join("");
- $("wnext").textContent=WU.i===EX.length-1?"Done":"Next";
- clearInterval(WU.timer);WU.t0=performance.now();tickWarm();WU.timer=setInterval(tickWarm,250)}
-function tickWarm(){if(!WU)return;const el=(performance.now()-WU.t0)/1000,left=Math.max(0,WU.secs-el);
- $("warc").setAttribute("stroke-dashoffset",String(578*(1-Math.min(1,el/WU.secs))));$("wtime").textContent=clock(Math.ceil(left));
- if(EX[WU.i].id==="breathe"){const p=el%14,ph=p<4?"Breathe in":p<8?"Hold":"Breathe out";$("wphase").textContent=left?ph:"Done";const b=$("breath");if(b)b.style.transform=`scale(${p<8?2.5:1})`}
- else $("wphase").textContent=left?"left":"Done";
- if(!left)$("wnext").classList.add("go")}
-function nextWarm(){if(!WU)return;if(WU.i<EX.length-1){WU.i++;drawWarm()}else{stopWarm();showWords()}}
-$("wnext").onclick=nextWarm;$("wskip").onclick=nextWarm;
-
-/* ---------- Words ---------- */
-async function prepWords(ses){ses.loading=true;const have=ses.words.length;
- const p=have?`For each of these words or phrases, give a simple respelling (like ig-ZAW-stid), a short meaning, one natural spoken example sentence about "${ses.topic}", and a short pronunciation tip for Indian English speakers, or "" if none is needed: ${ses.words.map(w=>w.w).join(", ")}.`
-  :`Pick 3 useful, natural everyday words or short phrases someone could use when talking about "${ses.topic}". For each, give a simple respelling (like ig-ZAW-stid), a short meaning, one natural spoken example sentence, and a short pronunciation tip for Indian English speakers, or "" if none is needed.`;
- try{const r=await askJSON("lite",[{text:p}],WORDS_SHAPE,30000),got=(r.words||[]).filter(x=>x?.word);
-  if(!have)ses.words=got.slice(0,3).map(x=>({w:x.word,say:x.say,mean:x.meaning,ex:x.example,tip:x.tip}));
-  else ses.words.forEach((w,i)=>{const x=got.find(y=>y.word.toLowerCase()===w.w.toLowerCase())||got[i];if(x){w.ex=x.example;w.tip=x.tip}})}
- catch(e){ses.err=e.message}
- ses.loading=false;if(SES===ses&&cur==="words")drawWords()}
-function showWords(){if(!SES)return;show("words");drawWords()}
-function drawWords(){const s=SES;progBar("dprog",1,(Math.min(s.wi,s.words.length)+.5)/Math.max(1,s.words.length),0);
- $("dtopic").textContent=s.topic;$("dtitle").textContent=s.words.length?`${s.words.length} words to use today`:"Words for today";
- if(!s.words.length){$("dlist").innerHTML=s.loading?`<p class="glass bold">Finding good words for your topic…</p>`:`<p class="glass">I couldn't get words for this topic${s.err?" ("+esc(s.err)+")":""}. You can go straight to the talk.</p>`}
- else $("dlist").innerHTML=s.words.map((w,i)=>{
-  if(i<s.wi)return `<div class="glass wrow"><span class="mark" style="background:var(--ink)">${I(IC.check,"#fff",3,18)}</span><div style="flex:1"><b>${esc(w.w)}</b><span class="small">${esc(w.res||"Practised")}</span></div><button class="round" style="background:#fff" data-say="${esc(w.w)}" aria-label="Hear ${esc(w.w)}">${I(IC.speaker,"#2B1530",2.2,20)}</button></div>`;
-  if(i>s.wi)return `<div class="glass wrow"><span class="mark" style="border:3px solid rgba(43,21,48,.25)"></span><div><b>${esc(w.w)}</b><span class="small">Up next</span></div></div>`;
-  const ex=w.ex?`<p class="ex">“${esc(w.ex)}”</p>`:s.loading?`<p class="small soft">Getting an example…</p>`:"";
-  const r=w.check;
-  return `<div class="card wcur"><div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><h2>${esc(w.w)}</h2><p class="say">${esc(w.say||"")}</p></div><p>${esc(w.mean||"")}</p>${ex}${w.tip?`<p class="small bold soft">${esc(w.tip)}</p>`:""}
-  ${r?`<p class="res ${r.ok?"ok":"no"}" role="status">${esc(r.text)}</p>`:""}
-  <div class="two"><button class="btn tint" data-say="${esc(w.w)}">${I(IC.speaker,"#2B1530",2.2,20)}Hear</button>${r&&!r.busy?`<button class="btn" id="dnext">Next word</button>`:`<button class="btn" id="dsay" ${r?.busy?"disabled":""}>${I(IC.mic,"#fff",2.2,20)}${r?.busy?esc(r.busy):"Say it"}</button>`}</div>
-  ${r&&!r.busy?`<button class="link" id="dagain" style="align-self:center">Try again</button>`:`<button class="link" id="dskip" style="align-self:center">Skip this word</button>`}</div>`}).join("")
-  +(s.wi>=s.words.length?`<p class="glass bold">All done. Now use them in the talk.</p>`:"");
- $("dreview").hidden=!s.review.length;$("dreview").innerHTML=s.review.length?`<b>From last time:</b> `+s.review.map(w=>`<button class="chip" data-say="${esc(w.w)}" style="background:var(--glass)">${esc(w.w)}</button>`).join(" "):"";
- const nx=()=>{s.wi++;drawWords()};
- $("dsay")&&($("dsay").onclick=sayIt);$("dnext")&&($("dnext").onclick=nx);$("dskip")&&($("dskip").onclick=nx);$("dagain")&&($("dagain").onclick=()=>{s.words[s.wi].check=null;drawWords();sayIt()})}
-async function sayIt(){const s=SES,w=s.words[s.wi];w.check={busy:"Listening…"};drawWords();
- try{await Mic.open()}catch(e){w.check={ok:false,text:e.message};drawWords();return}
- const tape=new Tape(),ear=new Ear(),pre=[];let voiced=0,sil=0,n=0,on=false;
- await new Promise(done=>{Mic.cb=(f,v)=>{n++;const loud=ear.hear(v,on);if(!on){pre.push(f);if(pre.length>12)pre.shift();if(loud&&ear.hist.filter(Boolean).length>=3){on=true;pre.forEach(x=>tape.add(x))}}else{tape.add(f);if(loud){voiced++;sil=0}else sil++}if((on&&sil>40&&voiced>8)||n>260)done()}});
- Mic.cb=null;if(SES!==s)return;
- if(voiced<6){w.check={ok:false,text:"I couldn't hear you. Hold the phone closer and try again."};drawWords();return}
- w.check={busy:"Checking…"};drawWords();
- try{const r=await askJSON("lite",[{inlineData:{mimeType:"audio/mp3",data:await blob64(tape.done())}},{text:`The learner, an Indian English speaker, tried to say the word or phrase "${w.w}" (said like ${w.say}). Was it clear and easy to understand? An Indian accent is fine. If not clear, give one short tip in under 15 words. Reply with clear true or false and tip.`}],CLEAR_SHAPE,25000);
-  w.check=r.clear?{ok:true,text:"You said it clearly."}:{ok:false,text:r.tip||"Almost. Listen again and copy the stress."};w.res=r.clear?"You said it clearly":"Practised"}
- catch(e){w.check={ok:true,text:"Couldn't check this time, but well done for saying it."};w.res="Practised"}
- if(SES===s&&cur==="words")drawWords()}
-$("dlookbtn").onclick=async()=>{const q=$("dlook").value.trim(),out=$("dlookout");if(!q)return;out.innerHTML=`<p class="small bold">Looking it up…</p>`;
- try{const r=await askJSON("lite",[{text:`Explain the English word or phrase "${q}" for an Indian learner: a simple respelling (like ig-ZAW-stid), a short meaning in simple words, and one natural spoken example sentence. If it is a Hindi word, give the best English word for it instead, with its respelling, meaning and example.`}],LOOK_SHAPE,25000);
-  addWord({w:r.word||q,say:r.say,mean:r.meaning,ex:r.example});saveM();
-  out.innerHTML=`<div class="kw" style="margin-top:6px"><div style="flex:1"><p class="w" style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px">${esc(r.word||q)} <span class="small soft" style="font-family:Nunito,sans-serif">${esc(r.say)}</span></p><p>${esc(r.meaning)}</p><p class="ex" style="margin-top:6px">“${esc(r.example)}”</p></div><button class="round ink" data-say="${esc(r.word||q)}" aria-label="Hear it">${I(IC.speaker,"#fff",2.2)}</button></div><p class="small soft" style="margin-top:6px">Saved to your words.</p>`}
- catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`}};
-$("dlook").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("dlookbtn").click()}};
-$("dgo").onclick=()=>startTalk();
+/* ---------- Topics: the mood is the filter ---------- */
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+async function headlines(){const c=store.get("news");if(c?.day===today()&&c.items?.length)return c.items;const items=[];
+ for(const back of[0,1,2]){if(items.length>=25)break;const d=new Date(Date.now()-back*864e5),page=`Portal:Current_events/${d.getFullYear()}_${MONTHS[d.getMonth()]}_${d.getDate()}`;
+  try{const stop=new AbortController(),t=setTimeout(()=>stop.abort(),8000);const r=await fetch(`https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(page)}&prop=text&format=json&formatversion=2&origin=*`,{signal:stop.signal});clearTimeout(t);
+   const j=await r.json(),doc=new DOMParser().parseFromString(j.parse?.text||"","text/html");
+   for(const li of doc.querySelectorAll("li"))if(!li.querySelector("ul")){const s=li.textContent.replace(/\s+/g," ").trim();if(s.length>50)items.push(s.slice(0,220))}}catch{}}
+ const out=items.slice(0,25);if(out.length)store.set("news",{day:today(),items:out});return out}
+let TP=null;
+function bankList(mood){const recent=M.done.slice(-15);const pool=BANK[mood].filter(t=>!recent.includes(t));return shuffle(pool.length>=10?pool:BANK[mood]).slice(0,15).map(t=>({title:t,tag:"",news:false}))}
+function openTopics(){show("topics");$("topics").querySelector("[data-home]").innerHTML=I(IC.back,"#2B1530",2.6,20);$("refresh").innerHTML=I(IC.refresh,"#2B1530",2.4,20);
+ $("tmoodseg").innerHTML=Object.keys(MOODS).map(k=>`<button data-v="${k}">${face(k,24)}${MOODS[k].label}</button>`).join("");loadTopics(false)}
+function loadTopics(force){const mood=S.mood;segs("tmoodseg",mood);$("tmoodnote").textContent=MOODS[mood].desc+".";$("topicNote").textContent="";
+ const c=store.get("topics",{})[mood],fresh=!force&&c?.day===today();
+ TP={mood,more:fresh?c.more:bankList(mood),fresh:fresh?c.fresh:null};
+ drawTopics();if(!TP.fresh)freshTopics()}
+function saveTopics(){const cache=store.get("topics",{});cache[TP.mood]={day:today(),fresh:TP.fresh||[],more:TP.more};store.set("topics",cache)}
+async function freshTopics(){const me=TP,mood=me.mood;$("fresh").innerHTML=`<p class="glass bold">Finding fresh topics for you…</p>`;
+ const kind=mood==="debate"?"debate questions with two clear sides, mostly about current affairs, politics, the economy, jobs, technology and society":mood==="chat"?"light, friendly conversation topics, specific and fun":"prompts for telling a true personal story from the learner's own life";
+ let heads=[];if(mood==="debate")heads=await headlines();if(TP!==me)return;
+ const p=`Suggest 12 ${kind} for an Indian adult practising spoken English.${mood!=="story"&&S.interests.length?` Their interests: ${S.interests.join(", ")}. Lean towards these.`:""} Make each one specific and fresh, under 14 words, and different from these recent ones: ${M.done.slice(-15).join(" | ")||"none"}.${heads.length?`\nAlso turn up to 5 of these recent headlines into debate questions that an Indian could argue either way, and mark those news true. Skip headlines that are only about deaths or violence:\n- ${heads.join("\n- ")}`:""}\nGive each a short tag naming its subject area, such as Economy or AI and tech.`;
+ try{const r=await askJSON("lite",[{text:p}],TOPIC_SHAPE,30000);if(TP!==me)return;const got=(r.topics||[]).filter(x=>x?.title).map(x=>({title:String(x.title),tag:String(x.tag||""),news:!!x.news}));
+  TP.fresh=[...got.filter(x=>x.news),...got.filter(x=>!x.news)].slice(0,15);saveTopics();drawTopics()}
+ catch(e){if(TP!==me)return;TP.fresh=[];drawTopics();$("topicNote").textContent="Couldn't get fresh topics right now ("+e.message+"). Here are some good ones."}}
+function row(t,i,src){return `<button class="trow" data-src="${src}" data-i="${i}"><span style="flex:1"><b>${esc(t.title)}</b>${t.news?`<span class="tag news">In the news</span> `:""}${t.tag?`<span class="tag">${esc(t.tag)}</span>`:""}</span>${I(IC.arrow,"#2B1530",2.4,20)}</button>`}
+function drawTopics(){if(!TP)return;
+ if(TP.fresh)$("fresh").innerHTML=TP.fresh.map((t,i)=>row(t,i,"fresh")).join("");
+ $("freshbox").hidden=!!TP.fresh&&!TP.fresh.length;
+ $("more").innerHTML=TP.more.map((t,i)=>row(t,i,"more")).join("")}
+$("tmoodseg").onclick=e=>{const b=e.target.closest("[data-v]");if(b&&b.dataset.v!==S.mood){setMood(b.dataset.v);loadTopics(false)}};
+$("refresh").onclick=()=>loadTopics(true);
+$("topics").addEventListener("click",e=>{const r=e.target.closest(".trow");if(!r)return;const t=(r.dataset.src==="fresh"?TP.fresh:TP.more)[+r.dataset.i];if(t)startTalk({topic:t.title,news:t.news})});
+$("owngo").onclick=()=>{const t=$("own").value.trim();if(!t){$("topicNote").textContent="Type a topic first.";$("own").focus();return}startTalk({topic:t,news:false})};
+$("own").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("owngo").click()}};
 
 /* ---------- Talk ---------- */
 let T=null;
 const LABEL={connecting:"Connecting",listening:"Your turn",you:"Listening",thinking:"Thinking",trainer:"Trainer"};
-async function startTalk(){if(T||!SES)return;sound();
- const s=SES,me=T={topic:s.topic,kind:s.kind,words:s.words.map(w=>w.w),mood:S.mood,wait:S.pause,goal:s.talkMin*60,turn:"connecting",sec:0,ear:new Ear(),pre:[],buf:[],hold:[],silent:0,idle:0,nudges:0,voiced:0,turnSec:0,pauses:0,trainerSec:0,lines:[],drops:0,tries:0,used:new Set(),tape:new Tape(),lastAi:"",w:{chunks:[],queue:Promise.resolve(),pending:null,cards:[]}};
+async function powerWords(topic){try{const r=await askJSON("lite",[{text:`Suggest 3 power words someone could use when talking about "${topic}". For each give a simple respelling (like ig-ZAW-stid), a meaning under 8 words, the plain phrase it replaces, and a natural spoken example about the topic. ${POWER_RULE}`}],POWER_SHAPE,9000);return(r.words||[]).filter(x=>x?.word).slice(0,3)}catch{return[]}}
+async function startTalk(o){if(T)return;sound();
+ const me=T={topic:o.topic,news:o.news,mood:S.mood,wait:S.pause,goal:S.talk*60,words:[],pw:[],turn:"connecting",sec:0,ear:new Ear(),pre:[],buf:[],hold:[],silent:0,idle:0,nudges:0,voiced:0,turnSec:0,trainerSec:0,lines:[],drops:0,tries:0,used:new Set(),tape:new Tape(),lastAi:"",w:{chunks:[],queue:Promise.resolve(),pending:null}};
  show("talk");document.body.className="ink";
- $("tgoal").textContent="of "+s.talkMin+" min";$("tclock").textContent="0:00";$("ttopic").textContent=s.topic;$("tmood").innerHTML=face(S.mood,22)+esc(MOODS[S.mood].label);
- $("tchips").innerHTML=T.words.map(w=>`<span class="chip" data-w="${esc(w)}">${esc(w)}</span>`).join("");
- $("bars").innerHTML=[24,48,80,56,96,64,40,22].map(h=>`<span style="--h:${h}px"></span>`).join("");$("tface").innerHTML=`<svg width="96" height="96" viewBox="0 0 32 32"><circle cx="11.5" cy="13" r="2" fill="#2B1530"/><circle cx="20.5" cy="13" r="2" fill="#2B1530"/><path d="M11 19 Q16 26 21 19 Z" fill="#2B1530"/></svg>`;
- $("lines").innerHTML="";$("tnote").textContent="";$("wcard").hidden=true;$("wch").innerHTML=I(IC.speaker,"#fff",2.2);setTurn("connecting");wake();
- try{await Mic.open();if(T!==me)return;Mic.cb=frame;T.sp=new Speaker();await connect();if(T!==me)return;
+ $("tgoal").textContent="of "+S.talk+" min";$("tclock").textContent="0:00";$("ttopic").textContent=o.topic;$("tmood").innerHTML=face(S.mood,22)+esc(MOODS[S.mood].label);$("tchips").innerHTML="";
+ $("bars").innerHTML=[24,48,80,56,96,64,40,22].map(h=>`<span style="--h:${h}px"></span>`).join("");$("tface").innerHTML=`<svg width="90" height="90" viewBox="0 0 32 32"><circle cx="11.5" cy="13" r="2" fill="#2B1530"/><circle cx="20.5" cy="13" r="2" fill="#2B1530"/><path d="M11 19 Q16 26 21 19 Z" fill="#2B1530"/></svg>`;
+ $("lines").innerHTML="";$("tnote").textContent="Getting your power words…";$("wcard").hidden=true;$("wch").innerHTML=I(IC.speaker,"#fff",2.2);setTurn("connecting");wake();
+ try{const [pw]=await Promise.all([powerWords(o.topic),Mic.open()]);if(T!==me)return;
+  T.pw=pw;T.words=pw.map(w=>w.word);$("tchips").innerHTML=T.words.map(w=>`<span class="chip" data-w="${esc(w)}">${esc(w)}</span>`).join("");$("tnote").textContent="";
+  if(pw[0])showCard({l:"Power word: instead of “"+pw[0].replaces+"”",w:pw[0].word,say:pw[0].say,m:pw[0].meaning},12000);
+  Mic.cb=frame;T.sp=new Speaker();await connect();if(T!==me)return;
   T.tick=setInterval(tick,250);T.last=performance.now();
   ask(`[The conversation starts now. Greet ${S.name||"the learner"} by name in a few words and ask an opening question on the topic.]`)}
  catch(e){if(T===me){cleanupTalk();goHome(e.message)}}}
@@ -729,7 +700,7 @@ function frame(s,v){if(!T)return;const loud=T.ear.hear(v,T.turn==="you");
   if(T.turn==="listening"){T.idle++;if(T.idle>=600&&T.nudges<2){T.nudges++;ask("[The learner has been quiet for a while. In one short sentence, offer an easier question or half a sentence to finish.]")}}
   return}
  if(T.turn==="you"){T.turnSec+=.02;push(s);
-  if(loud){if(T.silent>=50)T.pauses++;T.silent=0;T.voiced+=.02;T.cur.voiced+=.02;waiting(false)}else T.silent++;
+  if(loud){T.silent=0;T.voiced+=.02;T.cur.voiced+=.02;waiting(false)}else T.silent++;
   if(T.silent<=35){T.tape.add(s);T.cur.tape.add(s)}
   if(T.silent===50)$("tlabel").textContent="Take your time";
   if(T.silent>=50)waiting(T.silent*.02/T.wait);
@@ -763,10 +734,12 @@ function tick(){const n=performance.now(),d=(n-T.last)/1000;T.last=n;if(T.turn==
  if(!T.told&&T.sec>=T.goal&&T.turn==="listening"){T.told=true;$("tnote").textContent="Time's up. Tap Wrap up when you're ready.";ask(`[Time is up. In one short sentence, close the conversation warmly and tell ${S.name||"the learner"} to tap Wrap up to see the report.]`)}
  if(T.turn==="thinking"){const w=n-T.since;if(w>9000&&T.retry){const t=T.retry;T.retry=false;T.since=n;T.line.tell(t,true)}else if(w>20000){T.since=n;dropped(new Oops("slow",""))}}}
 $("wrap").onclick=()=>endTalk();
-function cleanupTalk(){if(!T)return;clearInterval(T.tick);Mic.cb=null;T.line?.close();T.sp?.stop();sleep();T=null}
+function cleanupTalk(){if(!T)return;clearInterval(T.tick);clearTimeout(T.cardT);Mic.cb=null;T.line?.close();T.sp?.stop();sleep();T=null}
 function endTalk(){if(!T)return;const t=T;if(t.turn==="you"&&t.cur){t.lastCur=t.cur;queueChunk(t.w,t.cur,false);t.cur=null}cleanupTalk();Mic.close();
  if(t.voiced<8){goHome((t.stopped?t.stopped+" ":"")+"You spoke for only a few seconds, so there's no report this time.");return}
- makeReport(t)}
+ M.done=[...M.done,t.topic].slice(-30);saveM();makeReport(t)}
+function showCard(c,ms){if(!T)return;$("wcl").textContent=c.l;$("wcw").innerHTML=esc(c.w)+(c.say?` <span>${esc(c.say)}</span>`:"");$("wcm").textContent=c.m||"";$("wch").onclick=()=>say(c.w);
+ $("wcard").hidden=true;void $("wcard").offsetWidth;$("wcard").hidden=false;clearTimeout(T.cardT);const me=T;T.cardT=setTimeout(()=>{if(T===me)$("wcard").hidden=true},ms||30000)}
 
 /* ---------- Background checking: each turn is checked while the trainer replies ---------- */
 function queueChunk(W,c,final){if(!c)return;const b=c.tape.done();
@@ -781,9 +754,7 @@ async function runChunk(W,job){const blob=new Blob(job.blobs,{type:"audio/mp3"})
   catch(e){job.err=e;if(e.kind==="key")break;await new Promise(z=>setTimeout(z,e.kind==="quota"?15000:3000))}}
  job.state="failed"}
 function offerCard(W,r){if(!T||T.w!==W)return;const u=r.upgrades.find(x=>x.word),h=r.hindi.find(x=>x.english);
- const c=u?{l:`Try this instead of “${u.said.split(" ").slice(0,6).join(" ")}…”`,w:u.word,say:u.say,m:u.meaning}:h?{l:`“${h.said}” in English`,w:h.english,say:"",m:h.sentence}:null;if(!c)return;
- W.cards.push(c);$("wcl").textContent=c.l;$("wcw").innerHTML=esc(c.w)+(c.say?` <span>${esc(c.say)}</span>`:"");$("wcm").textContent=c.m||"";$("wch").onclick=()=>say(c.w);
- $("wcard").hidden=true;void $("wcard").offsetWidth;$("wcard").hidden=false;clearTimeout(W.cardT);W.cardT=setTimeout(()=>{if(T?.w===W)$("wcard").hidden=true},30000)}
+ const c=u?{l:`Say it stronger: instead of “${String(u.said).split(" ").slice(0,6).join(" ")}…”`,w:u.word,say:u.say,m:u.meaning}:h?{l:`“${h.said}” in English`,w:h.english,say:"",m:h.sentence}:null;if(c)showCard(c)}
 
 /* ---------- Report ---------- */
 async function makeReport(t){const W=t.w;show("busy");$("busyt").textContent="Putting your report together";
@@ -792,53 +763,67 @@ async function makeReport(t){const W=t.w;show("busy");$("busyt").textContent="Pu
  await Promise.race([W.queue,new Promise(r=>setTimeout(r,40000))]);clearInterval(prog);
  const turns=W.chunks.map(c=>({trainer:c.asked||"",learner:c.res?.verbatim||c.parts.map(p=>p.text).join(" ").trim(),checked:!!c.res})).filter(x=>x.learner);
  const found=W.chunks.filter(c=>c.res).map(c=>c.res),flat=k=>found.flatMap(r=>r[k]||[]);
+ const act=activeFixes().map(f=>({id:f.id,problem:f.problem,kind:f.kind}));
  let fin=null;
- if(turns.length){$("busys").textContent="Writing your summary";
-  try{fin=await askJSON("strong",[{text:FINAL_PROMPT+"\n\nDATA:\n"+JSON.stringify({topic:t.topic,mood:t.mood,turns,found:{fillers:flat("fillers"),mistakes:flat("mistakes"),upgrades:flat("upgrades"),unclear:flat("unclear"),hindi:flat("hindi")}})}],FINAL_SHAPE,45000)}catch{}}
+ if(turns.length){$("busys").textContent="Writing your analysis";
+  try{fin=await askJSON("strong",[{text:FINAL_PROMPT+"\n\nDATA:\n"+JSON.stringify({topic:t.topic,mood:t.mood,turns,found:{fillers:flat("fillers"),mistakes:flat("mistakes"),upgrades:flat("upgrades"),unclear:flat("unclear"),hindi:flat("hindi")},practising:act})}],FINAL_SHAPE,45000)}catch{}}
  const fill={};for(const f of flat("fillers")){const k=String(f.word||"").toLowerCase().trim();if(k)fill[k]=(fill[k]||0)+(+f.count||0)}
  const fl=Object.entries(fill).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),ftot=fl.reduce((a,x)=>a+x[1],0);
  const text=turns.map(x=>x.learner).join(" ")+" "+t.lines.filter(l=>l.who==="me").map(l=>l.text).join(" ");
  const words=(turns.map(x=>x.learner).join(" ").match(/[a-z\u0900-\u097f']+/gi)||[]).length;
- const used=t.words.filter(w=>stemRe(w).test(text));
- const fixes=(fin?.fixes?.length?fin.fixes:flat("mistakes")).slice(0,3),ups=(fin?.upgrades?.length?fin.upgrades:flat("upgrades")).slice(0,3),unc=(fin?.unclear?.length?fin.unclear:flat("unclear")).slice(0,3),hin=(fin?.hindi?.length?fin.hindi:flat("hindi")).slice(0,4);
- const focus=fin?.focus||(ftot>5?`Your most common filler was “${fl[0][0]}”. When you feel it coming, pause silently instead.`:fixes.length?"Say each fix aloud twice, then use it in your next talk.":"Next time, try to use all three topic words.");
- const rep={topic:t.topic,sec:t.sec,stopped:t.stopped,wpm:t.turnSec>20&&words?Math.round(words/(t.turnSec/60)):null,ftot,fl,share:Math.round(100*t.turnSec/Math.max(1,t.turnSec+t.trainerSec)),used,nWords:t.words.length,good:fin?.good||"",focus,drill:fin?.drill||"",fixes,ups,unc,hin,partial:W.chunks.some(c=>!c.res)||!fin,blob:t.tape.done()};
- learn(t,rep,fin,text);drawReport(rep);show("report")}
+ const grammar=(fin?.grammar?.length?fin.grammar:flat("mistakes")).filter(g=>g?.said&&g?.better).slice(0,15);
+ const ups=(fin?.upgrades?.length?fin.upgrades:flat("upgrades")).filter(u=>u?.word).slice(0,3),unc=(fin?.unclear?.length?fin.unclear:flat("unclear")).slice(0,3),hin=(fin?.hindi?.length?fin.hindi:flat("hindi")).slice(0,4);
+ const focus=fin?.focus||(ftot>5?`Your most common filler was “${fl[0][0]}”. When you feel it coming, pause silently instead.`:grammar.length?"Read your grammar fixes aloud twice, then use them in your next talk.":"Next time, try to use all three power words.");
+ const rep={topic:t.topic,sec:t.sec,stopped:t.stopped,wpm:t.turnSec>20&&words?Math.round(words/(t.turnSec/60)):null,ftot,fl,used:t.words.filter(w=>stemRe(w).test(text)),pw:t.pw,good:fin?.good||"",focus,grammar,rewrite:fin?.rewrite?.better?fin.rewrite:null,ups,unc,hin,partial:W.chunks.some(c=>!c.res)||!fin,blob:t.tape.done()};
+ rep.newfix=learn(t,rep,fin,text);drawReport(rep);show("report")}
 function learn(t,rep,fin,text){const d=today();
- SES?.words.forEach(w=>addWord({w:w.w,say:w.say,mean:w.mean,ex:w.ex}));
- rep.ups.forEach(u=>addWord({w:u.word,say:u.say,mean:u.meaning,ex:u.better}));
+ (t.pw||[]).forEach(w=>addWord({w:w.word,say:w.say,mean:w.meaning,ex:w.example,rep:w.replaces}));
+ rep.ups.forEach(u=>addWord({w:u.word,say:u.say,mean:u.meaning,ex:u.better,rep:u.said}));
  rep.hin.forEach(h=>addWord({w:h.english,mean:"English for “"+h.said+"”",ex:h.sentence}));
  for(const w of M.words)if(w.seen!==d&&stemRe(w.w).test(text)){w.sessions++;w.seen=d;if(w.sessions>=3)w.known=true}
- for(const f of rep.fixes){const r=(f.rule||f.why||"").trim();if(!r)continue;const m=M.mistakes.find(x=>x.rule.toLowerCase()===r.toLowerCase());if(m){m.count++;m.ex=f.better;m.last=d}else M.mistakes.push({rule:r,ex:f.better,count:1,last:d})}
- M.mistakes=M.mistakes.sort((a,b)=>b.count-a.count).slice(0,20);
- if(rep.focus)M.focus=rep.focus;if(fin?.drill)M.drill=fin.drill;
+ const byType={};for(const g of rep.grammar){const ty=GTYPES.includes(g.type)?g.type:"Other";(byType[ty]=byType[ty]||[]).push(g);M.gtypes[ty]=(M.gtypes[ty]||0)+1}
+ for(const [ty,gs] of Object.entries(byType)){const m=M.mistakes.find(x=>x.rule===ty);if(m){m.count+=gs.length;m.ex=gs[0].better;m.last=d}else M.mistakes.push({rule:ty,ex:gs[0].better,count:gs.length,last:d})}
+ M.mistakes=M.mistakes.sort((a,b)=>b.count-a.count).slice(0,12);
+ /* Training fixes: one that stays away for 3 talks is done; a week later it comes back once to check. */
+ if(fin?.fixstatus)for(const s of fin.fixstatus){const f=M.fixes.find(x=>x.id===s.id);if(!f||f.status==="done")continue;
+  if(s.present){f.streak=0;if(f.status==="check")f.status="active"}else{f.streak=(f.streak||0)+1;if(f.status==="check"||f.streak>=3){if(f.status==="check")f.checked=true;f.status="done";f.doneDay=d}}}
+ let added=null;const nf=(fin?.newfix||[]).find(x=>x?.problem&&x?.drill);
+ if(nf&&activeFixes().length<3&&!M.fixes.some(f=>f.status!=="done"&&f.problem.toLowerCase()===String(nf.problem).toLowerCase())){
+  added={id:"f"+Date.now().toString(36),problem:String(nf.problem),kind:FIXIC[nf.kind]?nf.kind:"sound",drill:String(nf.drill),how:String(nf.how||""),reps:nf.reps===10?10:5,added:d,streak:0,status:"active",checked:false};M.fixes.push(added)}
+ M.fixes=M.fixes.slice(-30);
+ if(rep.focus)M.focus=rep.focus;
  if(fin?.remember)M.remember=[...M.remember,{day:d,topic:t.topic,text:fin.remember}].slice(-8);
- M.done=[...M.done,t.topic].slice(-30);
- M.sessions=[...M.sessions,{day:d,topic:t.topic,mood:t.mood,min:Math.round(t.sec/60),wpm:rep.wpm,fillers:rep.ftot,fixes:rep.fixes.length}].slice(-200);
- saveM();store.del("deal");deal=null}
+ M.sessions=[...M.sessions,{day:d,topic:t.topic,mood:t.mood,min:Math.round(t.sec/60),wpm:rep.wpm,fillers:rep.ftot,grammar:rep.grammar.length}].slice(-200);
+ saveM();return added}
 let RI=0;
+const hearBtn=w=>`<button class="round ink" data-say="${esc(w)}" aria-label="Hear ${esc(w)}">${I(IC.speaker,"#fff",2.2)}</button>`;
 function drawReport(r){const num=(b,s,i)=>`<div><b>${b}</b><span>${s}</span><i>${i}</i></div>`;
  const pace=r.wpm==null?"Talk a bit longer to measure":r.wpm<110?"A bit slow; 120 to 160 is easy to follow":r.wpm>170?"Fast; try to slow down a little":"Easy to follow";
  const fix=(a,b,c,g)=>`<div class="fix"><p class="was">You said: ${esc(a)}</p><p class="now">${esc(b)}</p>${c?`<p class="why${g?" g":""}">${esc(c)}</p>`:""}</div>`;
- const kw=(w,s,m,extra)=>`<div class="whitebox"><div class="kw"><div style="flex:1"><p class="w">${esc(w)} <span>${esc(s||"")}</span></p><p style="font-size:16px;font-weight:600">${esc(m||"")}</p></div><button class="round ink" data-say="${esc(w)}" aria-label="Hear ${esc(w)}">${I(IC.speaker,"#fff",2.2)}</button></div>${extra||""}</div>`;
+ const kw=(w,s,m,extra)=>`<div class="whitebox"><div class="kw"><div style="flex:1"><p class="w2">${esc(w)} <span>${esc(s||"")}</span></p><p style="font-size:16px;font-weight:600">${esc(m||"")}</p></div>${hearBtn(w)}</div>${extra||""}</div>`;
  $("rc1").innerHTML=`<div><p class="bold">${esc(r.topic)} · ${Math.max(1,Math.round(r.sec/60))} min</p><h1 class="title2">How you did</h1></div>${r.stopped?`<p class="err">${esc(r.stopped)}</p>`:""}
-  <div class="stats">${num(r.wpm??"–","words a minute",pace)+num(r.ftot,"fillers",r.fl.slice(0,2).map(x=>`“${esc(x[0])}” ${x[1]}`).join(", ")||"Nice and clean")+num(r.share+"%","of the talking","was yours")+num(r.nWords?`${r.used.length} of ${r.nWords}`:"–","new words","used in the talk")}</div>
-  ${r.good?`<div class="inkbox"><p class="k">What worked</p><p>${esc(r.good)}</p></div>`:""}
-  <div class="whitebox"><p class="k">Work on this next</p><p>${esc(r.focus)}</p></div>
+  <div class="stats">${num(r.wpm??"–","words a minute",pace)+num(r.ftot,"fillers",r.fl.slice(0,2).map(x=>`“${esc(x[0])}” ${x[1]}`).join(", ")||"Nice and clean")+num(r.grammar.length,"grammar mistakes",r.grammar.length?"Swipe to see them all":"Well done")+num(r.pw?.length?`${r.used.length} of ${r.pw.length}`:"–","power words","used in the talk")}</div>
+  ${r.good?`<div class="inkbox"><p class="k">What worked</p><p class="big2">${esc(r.good)}</p></div>`:""}
+  <div class="whitebox"><p class="k">Work on this next</p><p class="big2">${esc(r.focus)}</p></div>
+  ${r.newfix?`<div class="glass" style="display:flex;gap:12px;align-items:center">${I(IC.plus,"#2B1530",2.6,26)}<p class="bold" style="line-height:1.35">Added to your voice training: ${esc(r.newfix.problem)}</p></div>`:""}
   ${r.partial?`<p class="small soft">Part of your talk couldn't be checked, so this report may miss a few things.</p>`:""}`;
- $("rc2").innerHTML=`<h1 class="title2">${r.fixes.length?"Fix "+(r.fixes.length===1?"this":"these "+r.fixes.length):"Fixes"}</h1>
-  ${r.fixes.length||r.hin.length?`<div class="fixes">${r.fixes.map(f=>fix(f.said,f.better,f.why)).join("")}${r.hin.map(h=>fix(h.said,h.sentence||h.english,"New phrase from Hindi: "+h.english,true)).join("")}</div>`:`<div class="whitebox"><p>No clear mistakes this time. Nice.</p></div>`}
-  ${r.fixes.length?`<div class="glass" style="display:flex;gap:12px;align-items:center">${I("M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4","#2B1530",2.2,28)}<p class="bold" style="line-height:1.35">Your next warm-up and chat will bring these back.</p></div>`:""}`;
+ const types={};for(const g of r.grammar){const ty=GTYPES.includes(g.type)?g.type:"Other";(types[ty]=types[ty]||[]).push(g)}
+ const order=Object.entries(types).sort((a,b)=>b[1].length-a[1].length);
+ $("rc2").innerHTML=`<h1 class="title2">Grammar</h1>
+  ${r.grammar.length?`<div class="chips">${order.map(([ty,gs])=>`<span class="chip" style="background:#fff">${esc(ty)}: ${gs.length}</span>`).join("")}</div>
+  <div class="fixes">${order.map(([ty,gs])=>`<p class="gtype">${esc(ty)}</p>`+gs.map(g=>fix(g.said,g.better,g.why)).join("")).join("")}</div>`:`<div class="whitebox"><p class="big2">No grammar mistakes spotted this time.</p></div>`}
+  ${r.rewrite?`<div class="inkbox"><p class="k">Say it like this</p><p style="font-size:15px;opacity:.85">You said: ${esc(r.rewrite.said)}</p><p class="big2">${esc(r.rewrite.better)}</p><button class="btn sm acc" style="align-self:flex-start" data-say="${esc(r.rewrite.better)}">${I(IC.speaker,"#2B1530",2.2,20)}Hear it</button></div>`:""}
+  ${r.hin.length?`<div class="fixes">${r.hin.map(h=>fix(h.said,h.sentence||h.english,"From Hindi: "+h.english,true)).join("")}</div>`:""}`;
  $("rc3").innerHTML=`<h1 class="title2">Words to keep</h1>
-  ${r.ups.map(u=>kw(u.word,u.say,u.meaning,`<p class="small soft" style="margin-top:4px">Instead of “${esc(u.said)}”, try: <b style="color:var(--ink)">${esc(u.better)}</b></p>`)).join("")}
+  ${r.ups.map(u=>kw(u.word,u.say,u.meaning,`<p class="small" style="margin-top:4px;color:var(--soft)">Instead of “${esc(u.said)}”, say: <b style="color:var(--ink)">${esc(u.better)}</b></p>`)).join("")}
+  ${r.pw?.length?`<h2 class="h2" style="margin-top:6px">Today's power words</h2>`+r.pw.map(w=>kw(w.word,w.say,w.meaning,`<p class="small" style="margin-top:4px;color:var(--soft)">Replaces “${esc(w.replaces)}”${r.used.includes(w.word)?` · <b style="color:var(--green)">You used it</b>`:""}</p>`)).join(""):""}
   ${r.unc.length?`<h2 class="h2" style="margin-top:6px">Say these clearly</h2>`+r.unc.map(u=>kw(u.word,u.say,u.tip)).join(""):""}
-  ${!r.ups.length&&!r.unc.length?`<div class="whitebox"><p>No new words this time. Keep using today's words.</p></div>`:""}
-  ${r.drill?`<div class="inkbox"><p class="k">Practise aloud</p><p>${esc(r.drill)}</p><button class="btn sm" style="background:var(--accent);color:var(--ink);align-self:flex-start" data-say="${esc(r.drill)}">${I(IC.speaker,"#2B1530",2.2,20)}Hear it</button></div>`:""}`;
+  ${!r.ups.length&&!r.unc.length&&!r.pw?.length?`<div class="whitebox"><p class="big2">No new words this time.</p></div>`:`<p class="small bold">All of these are saved in Words.</p>`}`;
  $("raudio").src=URL.createObjectURL(r.blob);RI=0;$("rcards").scrollLeft=0;rButtons()}
 function rButtons(){[...$("rdots").children].forEach((d,i)=>d.className=i===RI?"on":"");
  const playing=!$("raudio").paused;
- $("rleft").innerHTML=RI===0?(playing?I("M7 5v14M17 5v14","#2B1530",3,18)+"Pause":`<svg width="18" height="18" viewBox="0 0 24 24" fill="#2B1530" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Replay`):I(IC.back,"#2B1530",2.6,18)+"Back";
- $("rright").innerHTML=RI===0?"Fix these"+I("M5 12h14M13 6l6 6-6 6","#fff",2.6,20):RI===1?"Words to keep"+I("M5 12h14M13 6l6 6-6 6","#fff",2.6,20):"Done"}
+ $("rleft").innerHTML=RI===0?(playing?I(IC.pause,"#2B1530",3,18)+"Pause":`<svg width="18" height="18" viewBox="0 0 24 24" fill="#2B1530" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Replay`):I(IC.back,"#2B1530",2.6,18)+"Back";
+ $("rright").innerHTML=RI===0?"Grammar"+I(IC.arrow,"#fff",2.6,20):RI===1?"Words"+I(IC.arrow,"#fff",2.6,20):"Done"}
 const toCard=i=>{RI=i;$("rcards").scrollTo({left:i*($("rcards").clientWidth),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});rButtons()};
 $("rcards").addEventListener("scroll",()=>{const i=Math.round($("rcards").scrollLeft/Math.max(1,$("rcards").clientWidth));if(i!==RI){RI=i;rButtons()}},{passive:true});
 $("rleft").onclick=()=>{if(RI===0){const a=$("raudio");if(a.paused)a.play().catch(()=>{});else a.pause()}else toCard(RI-1)};
@@ -846,29 +831,121 @@ $("rright").onclick=()=>{if(RI<2)toCard(RI+1);else{$("raudio").pause();goHome()}
 $("raudio").onplay=$("raudio").onpause=$("raudio").onended=rButtons;
 document.addEventListener("keydown",e=>{if(cur!=="report")return;if(e.key==="ArrowRight"&&RI<2)toCard(RI+1);if(e.key==="ArrowLeft"&&RI>0)toCard(RI-1)});
 
+/* ---------- Voice training ---------- */
+function openTrain(){for(const f of M.fixes)if(f.status==="done"&&!f.checked&&daysSince(f.doneDay)>=7){f.status="check";f.streak=0}saveM();show("train");drawTrain()}
+function drawTrain(){const g=GOALS[S.goal]||GOALS.deep;
+ $("train").querySelector("[data-home]").innerHTML=I(IC.back,"#2B1530",2.6,20);
+ $("tgoalline").innerHTML=`Your goal: ${esc(g.label)} · <button class="link" style="padding:0;min-height:0" id="tgoalchg">Change</button>`;$("tgoalchg").onclick=()=>show("settings");
+ $("routineIc").innerHTML=I(IC.wave);$("routineSub").textContent=`${g.ex.length} exercises · ${S.routine} min`;
+ $("routineDone").innerHTML=M.routineDays.includes(today())?`<span class="donetag">${I(IC.check,"#176B3A",3,18)}Done today</span>`:I(IC.arrow);
+ const fx=activeFixes();
+ $("fixnote").textContent=fx.length?"Built from your talks. Each one leaves once your talks show it's fixed.":"After your next talk, I'll add drills here for whatever needs work.";
+ $("fixlist").innerHTML=fx.map(f=>`<button class="tcard2" data-fix="${esc(f.id)}"><span class="ic">${I(FIXIC[f.kind]||IC.talk)}</span><span style="flex:1"><b>${esc(f.problem)}${f.added===today()?`<span class="newtag">New</span>`:""}${f.status==="check"?`<span class="newtag">Check-in</span>`:""}</b><span class="small">Say it ${f.reps} times${f.practiced===today()?" · practised today":""}</span><span class="prog3" title="${f.streak||0} of 3 talks without it">${[0,1,2].map(i=>`<i class="${i<(f.streak||0)?"on":""}"></i>`).join("")}</span></span>${I(IC.arrow)}</button>`).join("")
+  +M.fixes.filter(f=>f.status==="done").slice(-3).map(f=>`<div class="glass" style="display:flex;gap:10px;align-items:center">${I(IC.check,"#176B3A",3,20)}<span class="bold">${esc(f.problem)}</span><span class="small soft" style="margin-left:auto">Fixed</span></div>`).join("")}
+$("routineBtn").onclick=()=>{const g=GOALS[S.goal]||GOALS.deep;startDrill({kind:"routine",list:g.ex,i:0,secs:Math.round(S.routine*60/g.ex.length)})};
+$("fixlist").onclick=e=>{const b=e.target.closest("[data-fix]");if(!b)return;const f=M.fixes.find(x=>x.id===b.dataset.fix);if(f)startDrill({kind:"fix",fix:f,n:0})};
+let DR=null;
+function startDrill(d){DR=d;show("drill");wake();$("dclose").innerHTML=I(IC.close,"#2B1530",2.6,20);$("dxhear").innerHTML=I(IC.speaker,"#fff",2.2);drawDrill()}
+function stopDrill(){if(DR){clearInterval(DR.timer);Mic.cb=null;DR=null}}
+function closeDrill(){stopDrill();Mic.close();sleep();show("train");drawTrain()}
+$("dclose").onclick=closeDrill;
+function drawDrill(){const d=DR;$("dres").textContent="";$("dres").className="res";clearInterval(d.timer);
+ const ring=$("dring");ring.querySelector(".breath")?.remove();
+ if(d.kind==="routine"){const x=d.list[d.i];
+  $("dstep").textContent=`Routine · ${d.i+1} of ${d.list.length}`;$("dname").textContent=x.name;$("dhow").textContent=x.how;
+  $("dicon").innerHTML=x.breath?"":I(x.icon,"#2B1530",2.4,38);if(x.breath)ring.insertAdjacentHTML("afterbegin",`<div class="breath" id="breath"></div>`);
+  $("dx").hidden=!x.text;$("dxt").textContent=x.text||"";$("dxhear").onclick=()=>say(x.text||"");
+  $("dsteps").hidden=false;$("dsteps").innerHTML=d.list.map((e,i)=>`<span class="${i<d.i?"done":i===d.i?"now":""}">${esc(e.name)}</span>`).join("");
+  $("dleft").textContent="Skip";$("dright").textContent=d.i===d.list.length-1?"Done":"Next";
+  d.t0=performance.now();tickDrill();d.timer=setInterval(tickDrill,250)}
+ else{const f=d.fix;
+  $("dstep").textContent="Your fix";$("dname").textContent=f.problem;$("dhow").textContent=f.how||"Say it slowly first, then a little faster, keeping every sound clear.";
+  $("dicon").innerHTML=I(FIXIC[f.kind]||IC.talk,"#2B1530",2.4,30);$("dx").hidden=false;$("dxt").textContent=f.drill;$("dxhear").onclick=()=>say(f.drill);$("dsteps").hidden=true;
+  $("dleft").textContent="Check me";drawReps()}}
+function drawReps(){const d=DR,f=d.fix,done=d.n>=f.reps;
+ $("darc").setAttribute("stroke-dashoffset",String(578*(1-Math.min(1,d.n/f.reps))));$("dtime").textContent=`${d.n}/${f.reps}`;$("dphase").textContent=done?"All done":"times said";
+ $("dright").textContent=done?"Done":"I said it"}
+function tickDrill(){const d=DR;if(!d||d.kind!=="routine")return;const el=(performance.now()-d.t0)/1000,left=Math.max(0,d.secs-el);
+ $("darc").setAttribute("stroke-dashoffset",String(578*(1-Math.min(1,el/d.secs))));$("dtime").textContent=clock(Math.ceil(left));
+ if(d.list[d.i].breath){const p=el%14;$("dphase").textContent=left?(p<4?"Breathe in":p<8?"Hold":"Breathe out"):"Done";const br=$("breath");if(br)br.style.transform=`scale(${p<8?2.5:1})`}
+ else $("dphase").textContent=left?"left":"Done"}
+$("dright").onclick=()=>{const d=DR;if(!d)return;
+ if(d.kind==="routine"){if(d.i<d.list.length-1){d.i++;drawDrill()}else{if(!M.routineDays.includes(today()))M.routineDays=[...M.routineDays,today()].slice(-60);saveM();closeDrill()}}
+ else{if(d.n<d.fix.reps){d.n++;drawReps()}else{d.fix.practiced=today();saveM();closeDrill()}}};
+$("dleft").onclick=async()=>{const d=DR;if(!d)return;
+ if(d.kind==="routine"){if(d.i<d.list.length-1){d.i++;drawDrill()}else closeDrill();return}
+ const f=d.fix,btn=$("dleft");btn.disabled=true;btn.textContent="Listening…";$("dres").className="res";$("dres").textContent="Say it once now.";
+ try{const blob=await recordOnce(15);if(DR!==d)return;
+  if(!blob){$("dres").className="res no";$("dres").textContent="I couldn't hear you. Hold the phone closer and try again."}
+  else{btn.textContent="Checking…";const r=await askJSON("lite",[{inlineData:{mimeType:"audio/mp3",data:await blob64(blob)}},{text:`The learner, an Indian English speaker, is practising this drill for "${f.problem}": "${f.drill}". Was this attempt clear and correct for that problem? An Indian accent is fine. If not, give one short tip under 15 words.`}],CLEAR_SHAPE,25000);
+   if(DR!==d)return;$("dres").className="res "+(r.clear?"ok":"no");$("dres").textContent=r.clear?"Clear. Nicely done.":r.tip||"Almost. Listen again and slow down.";if(r.clear&&d.n<f.reps){d.n++;drawReps()}}}
+ catch(e){if(DR===d){$("dres").className="res no";$("dres").textContent=e.message}}
+ if(DR===d){btn.disabled=false;btn.textContent="Check me"}};
+
+/* ---------- Words ---------- */
+function openWords(){show("words");$("words").querySelector("[data-home]").innerHTML=I(IC.back,"#2B1530",2.6,20);$("pwref").innerHTML=I(IC.refresh,"#2B1530",2.4,20);drawPower();drawMine()}
+$("lookb").onclick=async()=>{const q=$("lookq").value.trim(),out=$("lookout");if(!q)return;out.innerHTML=`<p class="small bold">Looking it up…</p>`;
+ try{const r=await askJSON("lite",[{text:`Explain the English word or phrase "${q}" for an Indian learner who wants a strong vocabulary. Give a simple respelling (like ig-ZAW-stid), a meaning in simple words, the plain phrase it can replace in everyday speech, 2 natural spoken example sentences, 2 or 3 similar words, and one short usage tip (formal or casual, a common mistake, or what it goes with). If it's a Hindi word, explain the best English equivalent instead.`}],EXPLAIN_SHAPE,25000);
+  const w=r.word||q;addWord({w,say:r.say,mean:r.meaning,ex:(r.examples||[])[0]||"",rep:r.replaces});saveM();drawMine();const pc=store.get("power");if(pc?.day===today()&&pc.items?.length)$("pwlist").innerHTML=pc.items.map(pwCard).join("");
+  out.innerHTML=`<div class="kw"><div style="flex:1"><p class="w2" style="font-size:32px">${esc(w)} <span>${esc(r.say)}</span></p><p style="font-weight:600">${esc(r.meaning)}</p></div>${hearBtn(w)}</div>
+   ${r.replaces?`<p class="small" style="color:var(--soft)">Instead of saying <b style="color:var(--ink)">“${esc(r.replaces)}”</b>, say <b style="color:var(--ink)">${esc(w)}</b>.</p>`:""}
+   ${(r.examples||[]).map(x=>`<p class="ex">“${esc(x)}”</p>`).join("")}
+   ${r.similar?.length?`<p class="small"><b>Similar:</b> ${esc(r.similar.join(", "))}</p>`:""}${r.tip?`<p class="small bold" style="color:var(--soft)">${esc(r.tip)}</p>`:""}
+   <label class="lbl" for="usein" style="margin-top:4px">Now use it in your own sentence</label><div class="own"><input class="field" id="usein" maxlength="200" placeholder="Type it, or tap the mic" style="height:52px"><button class="round ink" id="usemic" aria-label="Say your sentence">${I(IC.mic,"#fff",2.2)}</button></div><button class="btn sm" id="usego" style="align-self:flex-start">Check my sentence</button><p class="res" id="useres" role="status"></p>
+   <p class="small soft">Saved to My words.</p>`;
+  const check=async parts=>{$("useres").className="res";$("useres").textContent="Checking…";
+   try{const c=await askJSON("lite",[...parts,{text:`The learner is practising the word "${w}" (${r.meaning}). Check whether they used it correctly and naturally in their sentence. Give correct true or false, a better version of their sentence, and one short tip under 15 words.`}],USE_SHAPE,25000);
+    $("useres").className="res "+(c.correct?"ok":"no");$("useres").innerHTML=esc(c.correct?"Nice, that works.":"Not quite.")+(c.better?` <span style="color:var(--ink);font-weight:700">Better: “${esc(c.better)}”</span>`:"")+(c.tip?` <span class="small" style="color:var(--soft)">${esc(c.tip)}</span>`:"")}
+   catch(e){$("useres").className="res no";$("useres").textContent=e.message}};
+  $("usego").onclick=()=>{const s=$("usein").value.trim();if(!s){$("useres").textContent="Type a sentence first, or tap the mic.";return}check([{text:`Their sentence: "${s}"`}])};
+  $("usemic").onclick=async()=>{sound();$("useres").className="res";$("useres").textContent="Say your sentence now…";
+   try{const blob=await recordOnce(15);Mic.close();if(!blob){$("useres").className="res no";$("useres").textContent="I couldn't hear you. Try again.";return}check([{inlineData:{mimeType:"audio/mp3",data:await blob64(blob)}},{text:"Their sentence is in this audio."}])}
+   catch(e){Mic.close();$("useres").className="res no";$("useres").textContent=e.message}}}
+ catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`}};
+$("lookq").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("lookb").click()}};
+async function drawPower(force){const c=store.get("power");
+ if(!force&&c?.day===today()&&c.items?.length){$("pwlist").innerHTML=c.items.map(pwCard).join("");return}
+ $("pwlist").innerHTML=`<p class="glass bold">Picking strong words for you…</p>`;
+ try{const r=await askJSON("lite",[{text:`Suggest 3 power words for an Indian professional who wants people to notice their vocabulary in everyday conversation and at work.${S.interests.length?` Their interests: ${S.interests.join(", ")}.`:""} Don't repeat any of these: ${M.words.map(w=>w.w).slice(0,60).join(", ")||"none"}. For each give a simple respelling (like ig-ZAW-stid), a meaning under 8 words, the plain phrase it replaces, and a natural spoken example. ${POWER_RULE}`}],POWER_SHAPE,25000);
+  const items=(r.words||[]).filter(x=>x?.word).slice(0,3);store.set("power",{day:today(),items});$("pwlist").innerHTML=items.map(pwCard).join("")}
+ catch(e){$("pwlist").innerHTML=`<p class="glass">${esc(e.message)}</p>`}}
+function pwCard(w,i){const saved=M.words.some(x=>x.w.toLowerCase()===String(w.word).toLowerCase());return `<div class="whitebox"><div class="kw"><div style="flex:1"><p class="w2">${esc(w.word)} <span>${esc(w.say)}</span></p><p style="font-weight:600;font-size:16px">${esc(w.meaning)}</p></div>${hearBtn(w.word)}</div>
+ <p class="small" style="color:var(--soft)">Instead of <b style="color:var(--ink)">“${esc(w.replaces)}”</b></p><p class="ex">“${esc(w.example)}”</p>
+ <button class="btn sm tint" style="align-self:flex-start" data-save="${i}" ${saved?"disabled":""}>${saved?"Saved":"Save to my words"}</button></div>`}
+$("pwlist").onclick=e=>{const b=e.target.closest("[data-save]");if(!b)return;const w=(store.get("power")?.items||[])[+b.dataset.save];if(w){addWord({w:w.word,say:w.say,mean:w.meaning,ex:w.example,rep:w.replaces});saveM();b.textContent="Saved";b.disabled=true;drawMine()}};
+$("pwref").onclick=()=>drawPower(true);
+function drawMine(){const l=learning(),k=M.words.filter(w=>w.known);$("mineh").textContent=`My words (${M.words.length})`;
+ $("minelist").innerHTML=M.words.length?[...l,...k].slice(0,60).map(w=>`<details class="mine"><summary><b style="flex:1;font-size:18px">${esc(w.w)} <span class="small soft">${esc(w.say)}</span></b>${w.known?`<span class="donetag">Known</span>`:""}${hearBtn(w.w)}</summary><p style="margin-top:6px">${esc(w.mean)}</p>${w.rep?`<p class="small soft">Instead of “${esc(w.rep)}”</p>`:""}${w.ex?`<p class="ex" style="margin-top:6px">“${esc(w.ex)}”</p>`:""}</details>`).join(""):`<p class="glass">Words you look up, save, or pick up in talks will appear here.</p>`}
+
 /* ---------- Settings ---------- */
 let keyEdit=false;
 function drawSettings(){document.body.className="white";$("settings").querySelector("[data-home]").innerHTML=I(IC.back,"#2B1530",2.6,20);
- $("sname").value=S.name;segs("svoice",S.voice);segs("slen",S.len);segs("spause",S.pause);$("swarm").checked=!!S.warm;
+ $("sname").value=S.name;segs("svoice",S.voice);segs("stalk",S.talk);segs("spause",S.pause);segs("sgoal",S.goal);segs("srout",S.routine);$("strain").checked=!!S.train;
+ $("sgoalbox").hidden=$("sroutbox").hidden=!S.train;
+ $("sints").innerHTML=INTERESTS.map(i=>`<button data-i="${esc(i)}" aria-pressed="${S.interests.includes(i)}">${esc(i)}</button>`).join("");
  keyEdit=false;$("skey").readOnly=true;$("skey").value=store.get("key","")?"••••••••••••":"";$("skeyb").textContent="Change";$("skeyn").textContent="";$("skeyn").style.color="";
- const known=M.words.filter(w=>w.known).length;$("sstats").textContent=`${M.sessions.length} session${M.sessions.length===1?"":"s"} done · ${learning().length} words you're learning · ${known} you know`;
+ const known=M.words.filter(w=>w.known).length;$("sstats").textContent=`${M.sessions.length} talk${M.sessions.length===1?"":"s"} · ${learning().length} words learning · ${known} known · ${M.fixes.filter(f=>f.status==="done").length} fixes done`;
  $("sclear").textContent="Clear my progress";$("sclear").dataset.armed=""}
 $("sname").oninput=()=>{S.name=$("sname").value.trim();saveS()};
-for(const [id,k,num] of[["svoice","voice",false],["slen","len",true],["spause","pause",true]])$(id).onclick=e=>{const b=e.target.closest("[data-v]");if(b){S[k]=num?+b.dataset.v:b.dataset.v;saveS();segs(id,S[k])}};
-$("swarm").onchange=()=>{S.warm=$("swarm").checked;saveS()};
-$("skeyb").onclick=async()=>{if(!keyEdit){keyEdit=true;$("skey").readOnly=false;$("skey").value="";$("skey").type="password";$("skey").placeholder="Paste your new key";$("skey").focus();$("skeyb").textContent="Save";return}
+for(const [id,k,num] of[["svoice","voice",false],["stalk","talk",true],["spause","pause",true],["sgoal","goal",false],["srout","routine",true]])$(id).onclick=e=>{const b=e.target.closest("[data-v]");if(b){S[k]=num?+b.dataset.v:b.dataset.v;saveS();segs(id,S[k])}};
+$("sints").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;const i=b.dataset.i;S.interests=S.interests.includes(i)?S.interests.filter(x=>x!==i):[...S.interests,i];saveS();b.setAttribute("aria-pressed",String(S.interests.includes(i)));store.del("topics")};
+$("strain").onchange=()=>{S.train=$("strain").checked;saveS();$("sgoalbox").hidden=$("sroutbox").hidden=!S.train};
+$("skeyb").onclick=async()=>{if(!keyEdit){keyEdit=true;$("skey").readOnly=false;$("skey").value="";$("skey").placeholder="Paste your new key";$("skey").focus();$("skeyb").textContent="Save";return}
  const k=$("skey").value.trim();if(!k){$("skeyn").textContent="Paste a key first.";return}
  $("skeyb").disabled=true;$("skeyn").style.color="";$("skeyn").textContent="Checking…";
  try{const m=await findModels(k);store.set("key",k);store.set("models",m);drawSettings();$("skeyn").textContent="Key saved.";$("skeyn").style.color="var(--green)"}
  catch(e){$("skeyn").textContent=e.status===400||e.kind==="key"?"Google didn't accept this key.":e.message;$("skeyn").style.color="var(--red)"}
  $("skeyb").disabled=false};
 $("sclear").onclick=()=>{const b=$("sclear");if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Tap again to clear everything you've learned";return}
- for(const k of Object.keys(M))M[k]=Array.isArray(M[k])?[]:"";saveM();store.del("deal");deal=null;drawSettings();$("sstats").textContent="Progress cleared."};
+ for(const k of Object.keys(M))M[k]=Array.isArray(M[k])?[]:typeof M[k]==="object"?{}:"";saveM();store.del("topics");store.del("power");drawSettings();$("sstats").textContent="Progress cleared."};
 
 /* ---------- Start ---------- */
+/* Version 1 kept fewer fields: fill in what's missing so saved progress still loads. */
+if(!M.gtypes||typeof M.gtypes!=="object"||Array.isArray(M.gtypes))M.gtypes={};for(const k of["fixes","routineDays","words","mistakes","remember","sessions","done"])if(!Array.isArray(M[k]))M[k]=[];
 for(const b of document.querySelectorAll("[data-home]"))b.innerHTML=I(IC.close,"#2B1530",2.6,20);
 history.replaceState("home","");
 try{window.speechSynthesis?.getVoices()}catch{}
+if(!GOALS[S.goal])S.goal="deep";if(![5,10,15,20].includes(S.talk))S.talk=10;if(![3,5,10].includes(S.routine))S.routine=5;if(!Array.isArray(S.interests))S.interests=[];
 setMood(MOODS[S.mood]?S.mood:"chat");
 show("home");
 const m=store.get("models");if(store.get("key","")&&(!m||m.at!==today()))findModels(store.get("key","")).then(x=>store.set("models",x)).catch(()=>{});
