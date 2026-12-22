@@ -1,12 +1,13 @@
 {
- "name": "Speaking Trainer",
- "short_name": "Trainer",
+ "name": "Hemlo",
+ "short_name": "Hemlo",
+ "description": "Your speaking coach",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#FFC933",
- "theme_color": "#FFC933",
+ "background_color": "#FAF7F2",
+ "theme_color": "#FAF7F2",
  "icons": [
   {
    "src": "icon-192.png",
@@ -19,7 +20,7 @@
    "type": "image/png"
   },
   {
-   "src": "icon-512.png",
+   "src": "icon-maskable-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"

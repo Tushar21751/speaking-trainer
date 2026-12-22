@@ -3,62 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FFC933">
+<meta name="theme-color" content="#FAF7F2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Trainer">
-<title>Speaking Trainer</title>
+<meta name="apple-mobile-web-app-title" content="Hemlo">
+<title>Hemlo</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* The whole app takes the mood's colour (--accent). Ink is the trainer's colour. */
-:root{--accent:#FFC933;--ink:#2B1530;--soft:#6A4A70;--line:#EADDE4;--red:#B3261E;--green:#176B3A;--glass:rgba(255,255,255,.55);--tint:rgba(43,21,48,.07);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+/* Day look (A) by default; html.night switches to the night look (B). --accent is the mood's colour. */
+:root{--accent:#FFC933;--bg:#FAF7F2;--card:#FFFFFF;--line:#ECE4DC;--line2:#D9CFC6;--text:#1E1724;--soft:#6B6170;--round:#F0E9E0;--chip:#F3EDE6;--btn:#1E1724;--btn-text:#FFFFFF;--field:#FFFFFF;--fline:#E4DAD0;--shadow:0 2px 0 #ECE4DC;--focus-bg:#1E1724;--focus-text:#FFFFFF;--focus-label:#FFC933;--news-bg:#1E1724;--news-text:#FFFFFF;--ex:#FFF4D1;--t1:#FFF1C7;--t2:#FFE3DB;--bars:#FFFFFF;--red:#B3261E;--green:#176B3A;--tintpct:16%;--head:"Bricolage Grotesque","Plus Jakarta Sans",system-ui,sans-serif;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);color-scheme:light}
+html.night{--bg:#15101B;--card:#221A2A;--line:#30263A;--line2:#4A3D55;--text:#F6EFF7;--soft:#B4A7BA;--round:#2A2133;--chip:#30263A;--btn:#FFC933;--btn-text:#15101B;--field:#221A2A;--fline:#3A2F45;--shadow:none;--focus-bg:#FFC933;--focus-text:#15101B;--focus-label:#15101B;--news-bg:#FF7A5C;--news-text:#15101B;--ex:#2C2234;--t1:rgba(255,201,51,.16);--t2:rgba(255,122,92,.18);--bars:#15101B;--red:#FF8A80;--green:#7DDB9A;--tintpct:11%;color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--accent);color:var(--ink);font:500 17px/1.45 Nunito,system-ui,-apple-system,sans-serif;overflow-x:clip;transition:background .3s}
-body.ink{background:var(--ink)}body.white{background:#fff}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:500 17px/1.45 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;overflow-x:clip;transition:background .3s,color .3s}
+body[data-turn=me]{background:color-mix(in srgb,var(--accent) var(--tintpct),var(--bg))}
 h1,h2,h3,p{margin:0}
-h1,h2,h3,.big{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-weight:800;line-height:1.05}
+h1,h2,h3,.big{font-family:var(--head);font-weight:800;line-height:1.05;letter-spacing:-.02em}
 button,input{font:inherit;color:inherit}
 button{border:0;cursor:pointer;background:none;padding:0;touch-action:manipulation;text-align:inherit}
 a{color:inherit}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+:focus-visible{outline:3px solid var(--text);outline-offset:2px}
 .screen{min-height:100vh;min-height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:18px;padding:calc(16px + var(--st)) 20px calc(22px + var(--sb))}
 .fixed{height:100vh;height:100dvh;overflow:hidden}
 .top{display:flex;justify-content:space-between;align-items:center;gap:14px}
-.round{width:46px;height:46px;border-radius:50%;background:var(--glass);display:grid;place-items:center;flex:none}
-.round.ink{background:var(--ink)}.round.tint{background:var(--tint)}.round.white{background:#fff}
-.title{font-size:44px}.title2{font-size:34px}.h2{font-size:24px}
+.round{width:46px;height:46px;border-radius:50%;background:var(--round);color:var(--text);display:grid;place-items:center;flex:none}
+.round.ink{background:var(--btn);color:var(--btn-text)}
+.title{font-size:44px}.title2{font-size:32px}.h2{font-size:24px}
 .lbl{font-weight:800;font-size:16px}
 .small{font-size:14px}.soft{color:var(--soft)}.bold{font-weight:800}
 .err{color:var(--red);font-weight:700}.err:empty{display:none}
 .stack{display:flex;flex-direction:column;gap:12px}
-.btn{min-height:62px;width:100%;border-radius:22px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:19px;padding:0 16px;text-align:center}
-.btn.soft{background:var(--glass);color:var(--ink)}.btn.tint{background:var(--tint);color:var(--ink)}.btn.acc{background:var(--accent);color:var(--ink)}
+.btn{min-height:60px;width:100%;border-radius:20px;background:var(--btn);color:var(--btn-text);display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:18px;padding:0 16px;text-align:center}
+.btn.soft,.btn.tint{background:var(--round);color:var(--text)}.btn.acc{background:var(--accent);color:#1E1724}
 .btn.sm{min-height:50px;width:auto;border-radius:16px;font-size:16px}
 .btn:disabled{opacity:.55;cursor:default}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}
 .link{font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:3px;padding:10px;min-height:44px}
-.card{background:#fff;border-radius:26px;padding:18px;box-shadow:0 6px 0 rgba(43,21,48,.14)}
-.glass{background:var(--glass);border-radius:22px;padding:14px 16px}
+.card,.whitebox,.fixes,.tcard2,.trow,.tile,.wcard{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--text)}
+.card{border-radius:26px;padding:18px}
+.glass{background:var(--round);border-radius:22px;padding:14px 16px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:3px 12px;font-size:15px;font-weight:700;background:var(--tint)}
-.field{width:100%;height:54px;border:2px solid var(--line);border-radius:16px;padding:0 14px;font-size:17px;background:#fff}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;background:var(--tint);padding:5px;border-radius:18px}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:3px 12px;font-size:15px;font-weight:700;background:var(--chip)}
+.chip.solid{background:var(--card);border:1px solid var(--line)}
+.field{width:100%;height:54px;border:1.5px solid var(--fline);border-radius:16px;padding:0 14px;font-size:17px;background:var(--field);color:var(--text)}
+.field::placeholder{color:var(--soft);opacity:.85}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--round);padding:5px;border-radius:18px}
 .seg button{min-height:46px;border-radius:14px;font-weight:800;text-align:center;padding:4px 6px;line-height:1.2}
-.seg button[aria-pressed=true]{background:var(--accent);box-shadow:0 3px 0 rgba(43,21,48,.15)}
+.seg button[aria-pressed=true]{background:var(--accent);color:#1E1724;box-shadow:0 2px 0 rgba(30,23,36,.15)}
 .seg.grid{grid-auto-flow:row;grid-template-columns:1fr 1fr}
 .dots{display:flex;justify-content:center;gap:6px}
-.dots span{width:8px;height:8px;border-radius:9px;background:rgba(43,21,48,.3);transition:width .2s}.dots span.on{width:24px;background:var(--ink)}
-.ex{background:#FFF4D1;border-radius:14px;padding:10px 12px;line-height:1.4}
-.w2{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:26px;line-height:1.1}
-.w2 span{font-family:Nunito,sans-serif;font-size:15px;color:var(--soft);font-weight:800}
+.dots span{width:8px;height:8px;border-radius:9px;background:var(--line2);transition:width .2s}.dots span.on{width:24px;background:var(--text)}
+.ex{background:var(--ex);border-radius:14px;padding:10px 12px;line-height:1.4}
+.w2{font-family:var(--head);font-weight:800;font-size:26px;line-height:1.1}
+.w2 span{font-family:"Plus Jakarta Sans",sans-serif;font-size:15px;color:var(--soft);font-weight:700}
 .res{font-weight:800}.res.ok{color:var(--green)}.res.no{color:var(--red)}
 .own{display:flex;gap:8px;align-items:center}
 .bottom{margin-top:auto}
@@ -67,9 +71,13 @@ a{color:inherit}
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="hemloicon" viewBox="0 0 100 100"><rect width="100" height="100" rx="23" fill="#FF7A5C"/><path d="M28 14 H72 A18 18 0 0 1 90 32 V58 A18 18 0 0 1 72 76 H44 L25 90 L28 76 A18 18 0 0 1 10 58 V32 A18 18 0 0 1 28 14 Z" fill="#FFFFFF"/><path d="M33 53 V41 a8.5 8.5 0 0 1 17 0 V53 M50 41 a8.5 8.5 0 0 1 17 0 V53" fill="none" stroke="#1E1724" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 69 L50 62.5 L57 69" fill="none" stroke="#FF7A5C" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
 <section id="welcome" class="screen" hidden>
-  <div id="wface" style="align-self:center;margin-top:8px"></div>
-  <div style="text-align:center"><h1 class="title2">Your speaking trainer</h1><p style="margin-top:6px">Talk, train your voice and grow your words, whenever you feel like it.</p></div>
+  <svg width="96" height="96" style="align-self:center;margin-top:8px" role="img" aria-label="Hemlo"><use href="#hemloicon"/></svg>
+  <div style="text-align:center"><h1 class="title">Hemlo</h1><p style="margin-top:6px;color:var(--soft);font-weight:600">Your speaking coach. Talk, train your voice and grow your words, whenever you feel like it.</p></div>
   <form class="card stack" id="wform" novalidate style="gap:10px">
     <label class="lbl" for="wname">What should I call you?</label>
     <input class="field" id="wname" maxlength="30" autocomplete="given-name" placeholder="Your name">
@@ -85,77 +93,90 @@ a{color:inherit}
 </section>
 
 <style>
-.tile{background:#fff;border-radius:26px;padding:18px;box-shadow:0 6px 0 rgba(43,21,48,.14);display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%}
-.tile .ic{width:44px;height:44px;border-radius:50%;background:var(--accent);display:grid;place-items:center;margin-bottom:4px}
-.tile h2{font-size:26px}.tile p{font-size:15px;line-height:1.35}
-.tile.big{padding:22px;gap:8px}.tile.big h2{font-size:34px}
-.tile .go{display:flex;align-items:center;gap:6px;font-weight:800;margin-top:6px}
+.hemlo{font-size:46px;line-height:1.08}
+.hemlo .hw{display:inline-flex;align-items:baseline}
+.hemlo .l1{display:inline-block;width:0;opacity:0}
+.hemlo .mm{position:relative;display:inline-block;max-width:1em;color:#FF7A5C;transform:translateY(-.15em)}
+html.night .hemlo .mm{color:#FFC933}
+.hemlo .car{position:absolute;left:50%;bottom:-.24em;width:.42em;height:.28em;margin-left:-.21em}
+@keyframes mdrop{from{max-width:0;transform:translateY(-1.7em) rotate(-14deg);opacity:0}38%{max-width:0;transform:translateY(-1.7em) rotate(-14deg);opacity:0}56%{max-width:1em}60%{transform:translateY(.1em) rotate(0);opacity:1}72%{transform:translateY(-.34em)}84%{transform:translateY(-.08em)}to{transform:translateY(-.15em)}}
+@keyframes lout{from{width:.27em;opacity:1;transform:none}36%{width:.27em;opacity:1;transform:none}56%{width:0;opacity:0;transform:translate(.12em,.7em) rotate(60deg)}to{width:0;opacity:0}}
+@keyframes cin{from{opacity:0}48%{opacity:0}64%{opacity:1}}
+.hemlo .mm{animation:mdrop 2s ease-out .35s both}.hemlo .l1{animation:lout 2s ease-in .35s both}.hemlo .car{animation:cin 2s .35s both}
+.tile{border-radius:26px;padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%}
+.tile .ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin-bottom:4px;color:var(--text)}
+.tile h2{font-size:24px}.tile p{font-size:14px;line-height:1.35;color:var(--soft);font-weight:600}
+.tile.big{padding:22px;gap:10px;border-radius:28px}.tile.big h2{font-size:38px;margin-top:4px}.tile.big p{font-size:15px}
+.tile .go{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:99px;background:var(--btn);color:var(--btn-text);font-weight:800;font-size:16px;margin-top:6px}
 .tiles2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.focus{background:var(--focus-bg);color:var(--focus-text);border-radius:24px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.focus .k{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--focus-label)}
+.focus p:last-child{font-size:17px;font-weight:700;line-height:1.4}
 </style>
 <section id="home" class="screen" hidden>
   <div class="top" style="justify-content:flex-end">
     <button class="round" id="gear" aria-label="Settings"></button>
   </div>
-  <div><p class="bold" style="font-size:18px" id="hi"></p><h1 class="title">What's it today?</h1></div>
-  <p class="err" id="homeNote" role="status"></p>
-  <button class="tile big" id="tTalk"><span class="ic" id="tTalkIc"></span><h2>Talk</h2><p id="tTalkSub"></p><span class="go">Choose a topic<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B1530" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
-  <div class="tiles2">
-    <button class="tile" id="tTrain"><span class="ic" id="tTrainIc"></span><h2>Voice training</h2><p id="tTrainSub"></p></button>
-    <button class="tile" id="tWords"><span class="ic" id="tWordsIc"></span><h2>Words</h2><p id="tWordsSub"></p></button>
+  <div class="stack" style="gap:8px">
+    <h1 class="hemlo" id="hemlo"><span class="hw" aria-hidden="true">He<span class="l1">l</span><span class="mm">m<svg class="car" viewBox="0 0 20 13" aria-hidden="true"><path d="M3 11 L10 3 L17 11" fill="none" stroke="#FF7A5C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>lo</span> <span id="hiname"></span>!</h1>
+    <p style="font-size:22px;font-weight:600;color:var(--soft)">What's it today?</p>
   </div>
-  <div class="glass" id="focus" hidden style="display:flex;align-items:center;gap:12px">
-    <span class="round ink" style="width:42px;height:42px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="#fff"/></svg></span>
-    <div><p class="small bold">Your focus, from last time</p><p class="bold" id="focustext" style="line-height:1.3"></p></div>
+  <p class="err" id="homeNote" role="status"></p>
+  <button class="tile big" id="tTalk"><span style="display:flex;gap:6px" id="tTalkFaces"></span><h2>Talk</h2><p id="tTalkSub"></p><span class="go">Choose a topic<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+  <div class="tiles2">
+    <button class="tile" id="tTrain"><span class="ic" id="tTrainIc" style="background:var(--t1)"></span><h2>Voice training</h2><p id="tTrainSub"></p></button>
+    <button class="tile" id="tWords"><span class="ic" id="tWordsIc" style="background:var(--t2)"></span><h2>Words</h2><p id="tWordsSub"></p></button>
+  </div>
+  <div class="focus" id="focus" hidden>
+    <p class="k">YOUR FOCUS FROM LAST TIME</p>
+    <p id="focustext"></p>
   </div>
 </section>
 
 
 <style>
 .moodseg button{display:flex;align-items:center;justify-content:center;gap:6px}
-.trow{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 4px 0 rgba(43,21,48,.1);text-align:left}
-.trow b{display:block;font-size:18px;line-height:1.3}
-.trow .tag{display:inline-block;margin-top:4px;font-size:13px;font-weight:800;padding:1px 9px;border-radius:99px;background:var(--tint)}
-.trow .tag.news{background:var(--ink);color:#fff}
+.trow{display:flex;align-items:center;gap:12px;width:100%;border-radius:20px;padding:14px 16px;text-align:left}
+.trow b{display:block;font-size:17px;line-height:1.35}
+.trow .tag{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--chip)}
+.trow .tag.news{background:var(--news-bg);color:var(--news-text)}
 </style>
 <section id="topics" class="screen" hidden>
   <div class="top"><button class="round" data-home aria-label="Back"></button><h1 class="title2" style="flex:1;font-size:30px">Pick a topic</h1><button class="round" id="refresh" aria-label="New topics"></button></div>
   <div class="seg moodseg" id="tmoodseg"></div>
-  <p class="small bold" id="tmoodnote"></p>
+  <p class="small bold soft" id="tmoodnote"></p>
   <div class="own"><input class="field" id="own" maxlength="120" placeholder="Or type your own topic" aria-label="Your own topic" style="height:52px"><button class="btn sm" id="owngo">Go</button></div>
   <p class="err" id="topicNote" role="status"></p>
-  <div class="stack" id="freshbox"><h2 class="h2">In the news</h2><div class="stack" style="gap:10px" id="fresh"></div></div>
-  <div class="stack"><h2 class="h2" id="moreh">More topics</h2><div class="stack" style="gap:10px" id="more"></div></div>
+  <div class="stack"><h2 class="h2" id="moreh">Topics</h2><div class="stack" style="gap:10px" id="more"></div></div>
+  <div class="stack" id="freshbox"><h2 class="h2" id="freshh">In the news</h2><div class="stack" style="gap:10px" id="fresh"></div></div>
 </section>
 
 <style>
-#talk{gap:14px;transition:color .3s}
-#talk[data-turn=trainer],#talk[data-turn=thinking],#talk[data-turn=connecting]{color:#fff}
-.clock{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:26px}.clock span{font-family:Nunito,sans-serif;font-size:15px;font-weight:700}
-.pill{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:99px;background:var(--glass);font-weight:800;font-size:15px;color:var(--ink)}
-#talk .chip{background:none;border:2px solid currentColor;padding:1px 10px;opacity:.75}
-#talk .chip.done{background:var(--ink);color:var(--accent);border-color:var(--ink);opacity:1}
-#talk[data-turn=trainer] .chip.done,#talk[data-turn=thinking] .chip.done,#talk[data-turn=connecting] .chip.done{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+#talk{gap:14px}
+.clock{font-family:var(--head);font-weight:800;font-size:26px}.clock span{font-family:"Plus Jakarta Sans",sans-serif;font-size:15px;font-weight:700;color:var(--soft)}
+.pill{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 6px;border-radius:99px;background:var(--round);font-weight:800;font-size:15px}
+#talk .chip{background:none;border:1.5px solid var(--line2);padding:2px 11px}
+#talk .chip.done{background:var(--accent);color:#1E1724;border-color:var(--accent)}
 .mouth{flex:1;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-.orb{--v:0;width:min(190px,25vh);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 16px rgba(255,255,255,.3),0 0 0 34px rgba(255,255,255,.15);display:grid;place-items:center;transform:scale(calc(1 + var(--v)*.12));transition:transform .1s linear,background .3s}
-#talk[data-turn=trainer] .orb,#talk[data-turn=thinking] .orb,#talk[data-turn=connecting] .orb{background:var(--accent);box-shadow:0 0 0 16px rgba(255,255,255,.1),0 0 0 34px rgba(255,255,255,.05)}
+.orb{--v:0;width:min(180px,24vh);aspect-ratio:1;border-radius:50%;background:var(--accent);box-shadow:0 0 0 16px color-mix(in srgb,var(--accent) 22%,transparent),0 0 0 34px color-mix(in srgb,var(--accent) 9%,transparent);display:grid;place-items:center;transform:scale(calc(1 + var(--v)*.12));transition:transform .1s linear}
+html.night .orb{box-shadow:0 0 60px 8px color-mix(in srgb,var(--accent) 40%,transparent),0 0 0 22px color-mix(in srgb,var(--accent) 10%,transparent)}
 #talk[data-turn=thinking] .orb,#talk[data-turn=connecting] .orb{animation:pulse 1.2s ease-in-out infinite alternate}
 @keyframes pulse{to{transform:scale(.92)}}
 .bars{display:flex;align-items:center;gap:6px;height:60%}
-.bars span{width:9px;height:var(--h);border-radius:9px;background:var(--ink);transform:scaleY(calc(.25 + var(--v)*1.1));transition:transform .1s linear}
+.bars span{width:9px;height:var(--h);border-radius:9px;background:var(--bars);transform:scaleY(calc(.25 + var(--v)*1.1));transition:transform .1s linear}
 .tlabel{font-size:32px;margin-top:22px}
-#talk[data-turn=trainer] .tlabel{color:var(--accent)}
-.wait{height:6px;width:min(60vw,240px);border-radius:9px;background:rgba(43,21,48,.18);overflow:hidden;visibility:hidden}
-.wait.on{visibility:visible}.wait i{display:block;height:100%;width:100%;background:var(--ink)}
-.lines{display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.35;max-height:24vh;overflow:hidden;justify-content:flex-end}
-.lines p{max-width:90%}.lines .me{align-self:flex-end;text-align:right;opacity:.8}.lines .ai{font-weight:800}
+#talk[data-turn=trainer] .tlabel,#talk[data-turn=thinking] .tlabel,#talk[data-turn=connecting] .tlabel{color:var(--soft)}
+.wait{height:6px;width:min(60vw,240px);border-radius:9px;background:var(--line);overflow:hidden;visibility:hidden}
+.wait.on{visibility:visible}.wait i{display:block;height:100%;width:100%;background:var(--text)}
+.lines{display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.4;max-height:24vh;overflow:hidden;justify-content:flex-end}
+.lines p{max-width:90%}.lines .me{align-self:flex-end;text-align:right;color:var(--soft)}.lines .ai{font-weight:800}
 .note{text-align:center;font-size:15px;font-weight:700}.note:empty{display:none}
-.wcard{background:#fff;color:var(--ink);border-radius:24px;padding:12px 14px 12px 16px;display:flex;align-items:center;gap:12px;animation:up .35s ease-out}
+.wcard{border-radius:22px;padding:12px 14px 12px 16px;display:flex;align-items:center;gap:12px;animation:up .35s ease-out}
 @keyframes up{from{transform:translateY(20px);opacity:0}}
-#talk[data-turn=trainer] #wrap,#talk[data-turn=thinking] #wrap,#talk[data-turn=connecting] #wrap{background:var(--accent);color:var(--ink)}
 </style>
 <section id="talk" class="screen fixed" data-turn="connecting" hidden>
   <div class="top"><p class="clock"><b id="tclock">0:00</b> <span id="tgoal"></span></p><span class="pill" id="tmood"></span></div>
-  <div class="stack" style="gap:8px"><p class="bold" style="font-size:18px;line-height:1.3" id="ttopic"></p><div class="chips" id="tchips"></div></div>
+  <div class="stack" style="gap:8px"><p class="bold" style="font-size:19px;line-height:1.3" id="ttopic"></p><div class="chips" id="tchips"></div></div>
   <div class="mouth">
     <div class="orb" id="orb"><div class="bars" id="bars" aria-hidden="true"></div><div id="tface" hidden aria-hidden="true"></div></div>
     <h1 class="tlabel" id="tlabel" role="status">Connecting</h1>
@@ -164,12 +185,12 @@ a{color:inherit}
   <div class="lines" id="lines"></div>
   <p class="note" id="tnote" role="status"></p>
   <div class="wcard" id="wcard" hidden><div style="flex:1"><p class="small bold" style="color:var(--soft)" id="wcl"></p><p class="w2" id="wcw"></p><p style="font-size:15px" id="wcm"></p></div><button class="round ink" id="wch" aria-label="Hear it"></button></div>
-  <button class="btn" id="wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>Wrap up</button>
+  <button class="btn" id="wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>Wrap up</button>
 </section>
 
 <style>
 #busy{align-items:center;justify-content:center;text-align:center}
-.spin{width:64px;height:64px;border-radius:50%;background:var(--ink);animation:beat 1s ease-in-out infinite alternate;margin-bottom:18px}
+.spin{width:64px;height:64px;border-radius:50%;background:var(--accent);animation:beat 1s ease-in-out infinite alternate;margin-bottom:18px}
 @keyframes beat{to{transform:scale(1.3);opacity:.6}}
 </style>
 <section id="busy" class="screen" hidden><div class="spin"></div><h2 class="h2" id="busyt">Putting your report together</h2><p class="bold" id="busys" role="status"></p></section>
@@ -179,16 +200,17 @@ a{color:inherit}
 .rcards::-webkit-scrollbar{display:none}
 .rcard{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding-bottom:12px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.stats div{background:#fff;border-radius:22px;padding:14px 16px}
-.stats b{display:block;font-family:"Baloo 2",sans-serif;font-size:34px;line-height:1.05}
+.stats div{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:22px;padding:14px 16px}
+.stats b{display:block;font-family:var(--head);font-size:34px;line-height:1.05}
 .stats span{display:block;font-size:15px;font-weight:700;line-height:1.3}.stats i{display:block;font-style:normal;font-size:14px;color:var(--soft);line-height:1.3}
-.inkbox{background:var(--ink);color:#fff;border-radius:24px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
-.inkbox .k{font-size:14px;font-weight:800;color:var(--accent)}
-.whitebox{background:#fff;border-radius:24px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.inkbox{background:var(--focus-bg);color:var(--focus-text);border-radius:24px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.inkbox .k{font-size:14px;font-weight:800;color:var(--focus-label)}
+.inkbox .btn{background:var(--bg);color:var(--text)}
+.whitebox{border-radius:24px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
 .inkbox>p.big2,.whitebox>p.big2{font-size:18px;font-weight:700;line-height:1.35}
 .whitebox .k{font-size:14px;font-weight:800;color:var(--red)}
-.fixes{background:#fff;border-radius:24px;padding:4px 16px}
-.fix{padding:12px 0;border-bottom:2px solid #F3EAF0;display:flex;flex-direction:column;gap:3px}.fix:last-child{border:0}
+.fixes{border-radius:24px;padding:4px 16px}
+.fix{padding:12px 0;border-bottom:1.5px solid var(--line);display:flex;flex-direction:column;gap:3px}.fix:last-child{border:0}
 .fix .was{font-size:14px;color:var(--soft)}.fix .now{font-size:18px;font-weight:800;line-height:1.3}.fix .why{font-size:14px;font-weight:700;color:var(--red)}.fix .why.g{color:var(--green)}
 .gtype{font-size:15px;font-weight:800;padding-top:12px;color:var(--soft)}
 .kw{display:flex;align-items:center;gap:12px}
@@ -201,44 +223,46 @@ a{color:inherit}
 </section>
 
 <style>
-.tcard2{background:#fff;border-radius:24px;padding:16px;display:flex;align-items:center;gap:14px;width:100%;text-align:left;box-shadow:0 4px 0 rgba(43,21,48,.1)}
-.tcard2 .ic{width:46px;height:46px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:none}
-.tcard2 b{display:block;font-size:19px;line-height:1.25}
-.prog3{display:flex;gap:4px;margin-top:6px}.prog3 i{width:22px;height:6px;border-radius:9px;background:rgba(43,21,48,.15)}.prog3 i.on{background:var(--green)}
-.newtag{font-size:12px;font-weight:800;background:var(--ink);color:#fff;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.tcard2{border-radius:22px;padding:16px;display:flex;align-items:center;gap:14px;width:100%;text-align:left}
+.tcard2 .ic{width:46px;height:46px;border-radius:50%;background:var(--t1);color:var(--text);display:grid;place-items:center;flex:none}
+.tcard2 b{display:block;font-size:18px;line-height:1.25}
+.prog3{display:flex;gap:4px;margin-top:6px}.prog3 i{width:22px;height:6px;border-radius:9px;background:var(--line2)}.prog3 i.on{background:var(--green)}
+.newtag{font-size:12px;font-weight:800;background:var(--btn);color:var(--btn-text);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:2px}
 .donetag{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;color:var(--green)}
 </style>
 <section id="train" class="screen" hidden>
   <div class="top"><button class="round" data-home aria-label="Back"></button><h1 class="title2" style="flex:1;font-size:30px">Voice training</h1></div>
   <p class="bold" id="tgoalline"></p>
-  <button class="tcard2" id="routineBtn"><span class="ic" id="routineIc"></span><span style="flex:1"><b>Daily routine</b><span class="small" id="routineSub"></span></span><span id="routineDone"></span></button>
-  <div class="stack"><h2 class="h2">Your fixes</h2><p class="small" id="fixnote"></p><div class="stack" style="gap:10px" id="fixlist"></div></div>
+  <button class="tcard2" id="routineBtn"><span class="ic" id="routineIc"></span><span style="flex:1"><b>Daily routine</b><span class="small soft" id="routineSub"></span></span><span id="routineDone"></span></button>
+  <div class="stack"><h2 class="h2">Your fixes</h2><p class="small soft" id="fixnote"></p><div class="stack" style="gap:10px" id="fixlist"></div></div>
   <p class="small soft">Stop any exercise if your throat hurts. Never push your voice lower or louder than feels easy.</p>
 </section>
 
 <style>
 #drill{padding:0;gap:0}
-.wtop{background:var(--accent);padding:calc(16px + var(--st)) 20px 24px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.wtop{padding:calc(16px + var(--st)) 20px 18px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .wtop .top{width:100%}
 .ring{position:relative;width:200px;height:200px}
 .ring>svg{transform:rotate(-90deg)}
+.ringbg{fill:var(--card);stroke:var(--line)}
+#darc{stroke:var(--accent)}
 .ringin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .ringin>*{position:relative;z-index:1}
 #dtime{font-size:44px}
-.breath{position:absolute!important;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--accent);opacity:.55;transition:transform 4s ease-in-out;z-index:0!important}
-.wbody{flex:1;background:#fff;padding:22px 20px calc(22px + var(--sb));display:flex;flex-direction:column;gap:16px}
-.xtra{background:#FFF4D1;border-radius:22px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.breath{position:absolute!important;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--accent);opacity:.35;transition:transform 4s ease-in-out;z-index:0!important}
+.wbody{flex:1;padding:8px 20px calc(22px + var(--sb));display:flex;flex-direction:column;gap:16px}
+.xtra{background:var(--ex);border-radius:22px;padding:14px 16px;display:flex;gap:12px;align-items:center}
 .xtra .txt{font-size:19px;font-weight:700;line-height:1.4;white-space:pre-line}
 .wbody .row2{grid-template-columns:1fr 1fr}
-.steps span{padding:4px 10px;border-radius:99px;border:2px solid rgba(43,21,48,.15);font-size:14px;font-weight:700}
-.steps .done{border-color:transparent;background:var(--tint);text-decoration:line-through}
-.steps .now{border-color:var(--ink);background:var(--ink);color:#fff}
+.steps span{padding:4px 10px;border-radius:99px;border:1.5px solid var(--line2);font-size:14px;font-weight:700}
+.steps .done{border-color:transparent;background:var(--chip);text-decoration:line-through;color:var(--soft)}
+.steps .now{border-color:var(--btn);background:var(--btn);color:var(--btn-text)}
 </style>
 <section id="drill" class="screen" hidden>
   <div class="wtop">
     <div class="top"><button class="round" id="dclose" aria-label="Close"></button><p class="bold" id="dstep"></p><span style="width:46px"></span></div>
     <div class="ring">
-      <svg width="200" height="200" viewBox="0 0 210 210" aria-hidden="true"><circle cx="105" cy="105" r="92" fill="#fff" stroke="rgba(43,21,48,.12)" stroke-width="15"/><circle id="darc" cx="105" cy="105" r="92" fill="none" stroke="#2B1530" stroke-width="15" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="578"/></svg>
+      <svg width="200" height="200" viewBox="0 0 210 210" aria-hidden="true"><circle class="ringbg" cx="105" cy="105" r="92" stroke-width="15"/><circle id="darc" cx="105" cy="105" r="92" fill="none" stroke-width="15" stroke-linecap="round" stroke-dasharray="578" stroke-dashoffset="578"/></svg>
       <div class="ringin" id="dring"><div id="dicon"></div><p class="big" id="dtime"></p><p class="small bold" id="dphase" role="status"></p></div>
     </div>
   </div>
@@ -251,11 +275,6 @@ a{color:inherit}
   </div>
 </section>
 
-<style>
-.mine{background:#fff;border-radius:18px;padding:10px 12px 10px 16px}
-.mine summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}
-.mine summary::-webkit-details-marker{display:none}
-</style>
 <section id="words" class="screen" hidden>
   <div class="top"><button class="round" data-home aria-label="Back"></button><h1 class="title2" style="flex:1;font-size:30px">Words</h1></div>
   <div class="card stack" style="gap:10px">
@@ -264,30 +283,30 @@ a{color:inherit}
     <div id="lookout" class="stack" style="gap:10px"></div>
   </div>
   <div class="stack"><div class="top"><h2 class="h2">Today's power words</h2><button class="round" id="pwref" aria-label="New power words" style="width:44px;height:44px"></button></div><div class="stack" id="pwlist"></div></div>
-  <div class="stack"><h2 class="h2" id="mineh">My words</h2><div class="stack" style="gap:8px" id="minelist"></div></div>
 </section>
 
 <style>
 #settings{gap:22px}
 .keyrow{display:flex;gap:8px}
 .switchrow{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
-.switch{appearance:none;-webkit-appearance:none;width:56px;height:32px;border-radius:99px;background:rgba(43,21,48,.2);position:relative;flex:none;cursor:pointer;margin:0;transition:background .2s}
+.switch{appearance:none;-webkit-appearance:none;width:56px;height:32px;border-radius:99px;background:var(--line2);position:relative;flex:none;cursor:pointer;margin:0;transition:background .2s}
 .switch::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
-.switch:checked{background:var(--ink)}.switch:checked::after{left:28px;background:var(--accent)}
-.ints button{border:2px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font-weight:700;font-size:15px}
-.ints button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.switch:checked{background:var(--btn)}.switch:checked::after{left:28px;background:var(--accent)}
+.ints button{border:1.5px solid var(--fline);background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;font-size:15px}
+.ints button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btn-text)}
 .sect{font-size:22px;margin-top:6px}
 </style>
 <section id="settings" class="screen" hidden>
-  <div class="top" style="justify-content:flex-start"><button class="round tint" data-home aria-label="Back"></button><h1 class="title2" style="font-size:32px">Settings</h1></div>
+  <div class="top" style="justify-content:flex-start"><button class="round" data-home aria-label="Back"></button><h1 class="title2" style="font-size:32px">Settings</h1></div>
   <div class="stack" style="gap:8px"><label class="lbl" for="sname">What should it call you?</label><input class="field" id="sname" maxlength="30"></div>
   <div class="stack" style="gap:8px">
     <label class="lbl" for="skey">Gemini key</label>
     <div class="keyrow"><input class="field" id="skey" type="password" readonly autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn sm tint" id="skeyb">Change</button></div>
     <p class="small bold" id="skeyn" role="status"></p>
   </div>
+  <div class="stack" style="gap:8px"><p class="lbl">Day or night look</p><div class="seg" id="stheme"><button data-v="auto">Auto</button><button data-v="day">Day</button><button data-v="night">Night</button></div><p class="small soft">Auto follows your phone's light or dark mode.</p></div>
   <h2 class="sect">Talking</h2>
-  <div class="stack" style="gap:8px"><p class="lbl">Trainer's voice</p><div class="seg" id="svoice"><button data-v="male">Male</button><button data-v="female">Female</button></div></div>
+  <div class="stack" style="gap:8px"><p class="lbl">Trainer's voice</p><div class="seg" id="svoice"><button data-v="male">Male</button><button data-v="female">Female</button></div><p class="small soft">Also used when you tap a speaker button to hear a word.</p></div>
   <div class="stack" style="gap:8px"><p class="lbl">How long a talk lasts</p><div class="seg" id="stalk"><button data-v="5">5 min</button><button data-v="10">10 min</button><button data-v="15">15 min</button><button data-v="20">20 min</button></div></div>
   <div class="stack" style="gap:8px"><p class="lbl">Trainer replies after a pause of</p><div class="seg" id="spause"><button data-v="3">3 sec</button><button data-v="5">5 sec</button><button data-v="8">8 sec</button></div></div>
   <div class="stack" style="gap:8px"><p class="lbl">Your interests</p><p class="small soft">Debate topics and power words lean towards these.</p><div class="chips ints" id="sints"></div></div>
@@ -295,7 +314,7 @@ a{color:inherit}
   <label class="switchrow" for="strain"><span><b style="display:block">Show voice training</b><span class="small soft">Optional. Do it whenever you like.</span></span><input type="checkbox" class="switch" id="strain"></label>
   <div class="stack" style="gap:8px" id="sgoalbox"><p class="lbl">The voice you want</p><div class="seg grid" id="sgoal"><button data-v="deep">Deep and commanding</button><button data-v="warm">Warm and calm</button><button data-v="clear">Clear and crisp</button><button data-v="strong">Strong and loud</button></div></div>
   <div class="stack" style="gap:8px" id="sroutbox"><p class="lbl">Daily routine length</p><div class="seg" id="srout"><button data-v="3">3 min</button><button data-v="5">5 min</button><button data-v="10">10 min</button></div></div>
-  <div class="glass" style="background:var(--tint)"><p class="bold" id="sstats"></p></div>
+  <div class="glass"><p class="bold" id="sstats"></p></div>
   <button class="link" id="sclear" style="color:var(--red);align-self:flex-start;padding-left:0">Clear my progress</button>
   <p class="small soft">Your key and progress are saved only on this phone. Each person needs their own free key.</p>
 </section>
@@ -332,9 +351,10 @@ const REST="https://generativelanguage.googleapis.com/v1beta/";
 const LIVE="wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=";
 const PREFER={live:["gemini-4-live","gemini-3.8-live","gemini-3.1-flash-live-preview"],lite:["gemini-3.5-flash-lite","gemini-3.1-flash-lite"],strong:["gemini-4-hydrogen","gemini-3.8-flash","gemini-3.6-flash"]};
 const VOICES={male:"Puck",female:"Kore"};
+PREFER.tts=["gemini-3.8-flash-lite-tts","gemini-3.8-flash-tts","gemini-3.1-flash-tts-preview"];
 
 /* ---------- Icons ---------- */
-const I=(d,c="#2B1530",w=2.4,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const I=(d,c="currentColor",w=2.4,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const IC={close:"M6 6l12 12M18 6L6 18",back:"M15 5l-7 7 7 7",check:"M5 12.5l4.5 4.5L19 7",arrow:"M5 12h14M13 6l6 6-6 6",speaker:"M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12",mic:"M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21",refresh:"M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7",gear:"M12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8",
  talk:"M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.4A8 8 0 1 1 21 12z",wave:"M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0",book:"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M19 19v2H6",lips:"M3 12c3-5 15-5 18 0-3 5-15 5-18 0zM6 12c2 1 4-1 6 0s4-1 6 0",pause:"M9 5v14M15 5v14",clock:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",down:"M12 4v16M6 14l6 6 6-6",chest:"M12 3c-4 0-7 3-7 7v4c0 4 3 7 7 7s7-3 7-7v-4c0-4-3-7-7-7zM9 12c1 1 5 1 6 0",megaphone:"M3 10v4h4l7 5V5L7 10zM18 8a5 5 0 0 1 0 8",plus:"M12 5v14M5 12h14"};
 
@@ -345,9 +365,9 @@ const MOODS={
  story:{label:"Story",color:"#5EC8F2",desc:"Tell your own experiences",brows:"M9 9.5 Q11.5 7.5 14 9.5 M18 9.5 Q20.5 7.5 23 9.5",mouth:"M12.5 19.5 Q16 24.5 19.5 19.5 Z",rule:"MOOD: story practice. First ask for a true story on the topic in about 60 seconds. Then ask one question about the most interesting moment. Then ask them to tell the same story again in 30 seconds, starting closer to that moment. Then say in one sentence what made the second version better or worse, and start a new story round."}};
 const face=(k,size)=>{const m=MOODS[k];return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="${m.color}" stroke="#2B1530" stroke-width="2"/><circle cx="11.5" cy="14" r="1.8" fill="#2B1530"/><circle cx="20.5" cy="14" r="1.8" fill="#2B1530"/><path d="${m.brows}" fill="none" stroke="#2B1530" stroke-width="2" stroke-linecap="round"/><path d="${m.mouth}" fill="none" stroke="#2B1530" stroke-width="2.2" stroke-linecap="round"/></svg>`};
 const BANK={
- debate:["Was removing Article 370 the right decision?", "Is the new delimitation fair to every state?", "Was demonetisation worth all the trouble?", "Are huge-budget films worth the money?", "Are reality show results fixed?", "Is Bigg Boss entertainment or just fake drama?", "Should films be banned for hurting sentiments?", "Are remakes and sequels killing original films?", "Is watching on OTT better than going to the theatre?", "Should OTT shows be censored like films?", "Is AI going to take our jobs?", "Should students be allowed to use ChatGPT for homework?", "Is social media doing more harm than good?", "Are influencers real celebrities?", "Should senior cricketers make way for youngsters?", "Is IPL killing Test cricket?", "Should fantasy and betting apps be banned?", "Is a government job still better than a private job?", "Should India have one nation, one election?", "Should liquor be banned in every state?", "Are traffic fines in India too high?", "Is Kota's coaching culture good for students?", "Should board exam marks decide a student's future?", "Should schools close during heatwaves?", "Is UPI making us spend more money?", "Are free schemes before elections good for people?", "Should voting be compulsory?", "Is arranged marriage better than love marriage?", "Are cricketers paid too much?", "Is work from home better than going to office?", "Should India have a four-day work week?", "Is moving abroad better than building a career in India?", "Should Hindi be taught in schools in every state?", "Are film stars paid too much?", "Should phones be banned in schools and colleges?"],
- chat:["How was your day today?", "What did you do last weekend?", "Tell me about your first crush", "Your favourite childhood memory", "What are you watching these days?", "What did you eat today, and was it good?", "Tell me about your best friend", "Which song is stuck in your head right now?", "How do you get to work, and what happens on the way?", "The best trip you've ever been on", "Your favourite festival and how you celebrate it", "Something that annoyed you this week", "What makes you laugh the most?", "Tell me about your family", "What do you do to relax after work?", "Your dream holiday", "What's your morning routine like?", "A movie you watched recently", "Your favourite food from home", "What would you do if you won a lottery?", "Tell me about your school days", "Who do you talk to the most every day?", "Do you like rain? What do you do when it rains?", "Summer or winter, and why?", "Your favourite place in your city", "Something new you learned recently", "What are your plans for this weekend?", "What do you actually do all day at work?", "A gift you'll never forget", "Your first phone", "What do you do when you can't sleep?", "A celebrity you'd love to meet", "The last time you cooked something", "Your favourite cricket memory", "A show you watch but don't tell people about", "A pet you had, or want to have", "Tea or coffee, and how you like it", "What's on your to-do list this week?", "The app you use the most", "Tell me about your hometown", "Something that made you happy today", "A habit you're trying to build", "Your idea of a perfect Sunday", "What did you want to become as a child?", "A friend you miss", "Your favourite street food", "Something you're looking forward to", "The best compliment you ever got", "What kind of music do you like?", "Describe your room", "The last thing you ordered online", "What do you usually do on Friday nights?", "If you got a day off tomorrow, what would you do?", "The most fun wedding you've been to", "A YouTuber or creator you watch a lot", "Your favourite time of the year", "Who was your favourite teacher?", "What do you do on long train or bus rides?", "The best birthday you've had", "What would your friends say about you?"],
- story:["A trip or a day that didn't go as planned", "Your first day at a new job or college", "A time you changed your mind about something", "A person who taught you something important", "A festival you remember from childhood", "Something you learned the hard way", "The best meal you've ever had", "A goal you worked hard for", "A time someone helped you, or you helped them", "A moment you felt really proud", "A time you got lost", "An embarrassing moment that's funny now", "A decision that changed your life", "The scariest thing you've ever done", "A teacher you'll never forget", "A time you stood up for yourself", "Your best memory with a friend", "A time technology failed you at the worst moment", "The first money you ever earned", "A train or bus journey you still remember", "A time you had to speak in front of people", "A risk that paid off", "A time you failed, and what came next", "A small act of kindness you still remember", "How you met your best friend", "Your first crush", "A fight with a sibling or friend you still remember", "A time you got into trouble at school"]};
+ debate:["Was removing Article 370 the right decision?", "Is the new delimitation fair to every state?", "Was demonetisation worth all the trouble?", "Are huge-budget films worth the money?", "Are reality show results fixed?", "Is Bigg Boss entertainment or just fake drama?", "Should films be banned for hurting sentiments?", "Are remakes and sequels killing original films?", "Is watching on OTT better than going to the theatre?", "Should OTT shows be censored like films?", "Is AI going to take our jobs?", "Should students be allowed to use ChatGPT for homework?", "Is social media doing more harm than good?", "Are influencers real celebrities?", "Should senior cricketers make way for youngsters?", "Is IPL killing Test cricket?", "Should fantasy and betting apps be banned?", "Is a government job still better than a private job?", "Should India have one nation, one election?", "Should liquor be banned in every state?", "Are traffic fines in India too high?", "Is Kota's coaching culture good for students?", "Should board exam marks decide a student's future?", "Should schools close during heatwaves?", "Is UPI making us spend more money?", "Are free schemes before elections good for people?", "Should voting be compulsory?", "Is arranged marriage better than love marriage?", "Are cricketers paid too much?", "Is work from home better than going to office?", "Should India have a four-day work week?", "Is moving abroad better than building a career in India?", "Should Hindi be taught in schools in every state?", "Are film stars paid too much?", "Should phones be banned in schools and colleges?", "Should politicians have a retirement age?", "Should MLAs and MPs need a minimum education?", "Should people facing criminal cases be barred from elections?", "Should election spending limits be strictly enforced?", "Is the anti-defection law working?", "Should India move to a presidential system?", "Should Delhi get full statehood?", "Should India have a uniform civil code?", "Should the voting age be lowered to 16?", "Should online voting be allowed in India?", "Are job reservations still needed in their current form?", "Should the creamy layer rule apply to all reservations?", "Is 33% women's reservation in Parliament a good step?", "Should big states be split into smaller ones?", "Should India rename cities and roads?", "Should statues and memorials get big government budgets?", "Is GST simpler than the old tax system?", "Should petrol and diesel come under GST?", "Should the government control medicine prices?", "Should India ban Chinese apps and products?", "Should a year of military service be compulsory?", "Should the death penalty be abolished in India?", "Should the legal drinking age be the same in every state?", "Should firecrackers be banned on Diwali?", "Should the odd-even car rule come back in Delhi?", "Should helmets be compulsory for pillion riders everywhere?", "Should dowry cases get fast-track courts?", "Was the Emergency of 1975 ever justified?", "Was opening up the economy in 1991 India's best decision?", "Was the Partition avoidable?", "Was GST rolled out too quickly in 2017?", "Was the 2020 lockdown handled well?", "Should school history books be rewritten?", "Was keeping English as an official language a good idea?", "Are Bollywood movies losing to South Indian films?", "Is pan-India cinema good for regional films?", "Should movie tickets be cheaper?", "Are film award shows fair?", "Do star kids get unfair chances in Bollywood?", "Are biopics too one-sided?", "Should movies show smoking and drinking at all?", "Do item songs belong in films?", "Are web series better than films now?", "Do film critics still matter?", "Is paying for five streaming apps worth it?", "Should cricket matches be free to watch?", "Are reality shows good for young people?", "Should comedians be arrested for jokes?", "Is dubbing better than subtitles?", "Are old Bollywood songs better than new ones?", "Is remixing old songs disrespectful?", "Should film budgets be made public?", "Is IPL good for Indian cricket?", "Should India focus on sports other than cricket?", "Should players be judged by stats or by impact?", "Does India need more sport in schools?", "Is T20 more fun than ODI cricket?", "Should a captain be changed after one bad series?", "Are e-sports real sports?", "Should athletes get government jobs as rewards?", "Is fantasy cricket ruining the fun of the game?", "Should AI-made art and music count as art?", "Will AI make teachers less important?", "Should making deepfakes be a crime?", "Should kids get smartphones before 13?", "Is online shopping killing local shops?", "Do we really need 10-minute delivery?", "Should screen time for kids be limited?", "Is our data safe with Indian apps?", "Should AI be used to grade exams?", "Will electric scooters replace petrol bikes?", "Is buying a new phone every year worth it?", "Should cash be phased out completely?", "Are dating apps good for finding a partner?", "Should Aadhaar be linked to everything?", "Should India build its own AI like ChatGPT?", "Should children have to look after parents by law?", "Is a joint family better than a nuclear family?", "Should couples live together before marriage?", "Are big fat Indian weddings a waste of money?", "Should men and women share housework equally?", "Should you move out of your parents' house in your twenties?", "Should pets be allowed in every housing society?", "Should fairness creams be banned?", "Is kundli matching still needed for marriage?", "Should public places have free Wi-Fi?", "Is a small town better to live in than a big city?", "Should tipping be expected in India?", "Is a gym better than yoga at home?", "Should junk food ads be banned on TV?", "Should there be a sugar tax on soft drinks?", "Is vegetarian food better for the planet?", "Should street food vendors need licences?", "Is it okay to skip family functions for work?", "Should office hours be flexible for everyone?", "Is hustle culture healthy?", "Is a gap year a good idea?", "Should college attendance be compulsory?", "Is engineering overrated in India?", "Should parents choose their children's careers?", "Is studying abroad worth the loan?", "Should NEET and JEE be scrapped?", "Should students learn coding from class 1?", "Are tuition classes necessary?", "Should homework be banned in primary school?", "Is freelancing better than a 9 to 5 job?", "Should there be a legal limit on working hours?", "Is renting a house smarter than buying one?", "Are credit cards good or bad for young people?", "Should young people invest in stocks or stick to FDs?", "Is gold still a good investment?", "Should tobacco be banned completely?", "Should cities ban cars on some days?", "Is the metro the answer to city traffic?", "Should people who litter be fined heavily?"],
+ chat:["How was your day today?", "What did you do last weekend?", "Tell me about your first crush", "Your favourite childhood memory", "What are you watching these days?", "What did you eat today, and was it good?", "Tell me about your best friend", "Which song is stuck in your head right now?", "How do you get to work, and what happens on the way?", "The best trip you've ever been on", "Your favourite festival and how you celebrate it", "Something that annoyed you this week", "What makes you laugh the most?", "Tell me about your family", "What do you do to relax after work?", "Your dream holiday", "What's your morning routine like?", "A movie you watched recently", "Your favourite food from home", "What would you do if you won a lottery?", "Tell me about your school days", "Who do you talk to the most every day?", "Do you like rain? What do you do when it rains?", "Summer or winter, and why?", "Your favourite place in your city", "Something new you learned recently", "What are your plans for this weekend?", "What do you actually do all day at work?", "A gift you'll never forget", "Your first phone", "What do you do when you can't sleep?", "A celebrity you'd love to meet", "The last time you cooked something", "Your favourite cricket memory", "A show you watch but don't tell people about", "A pet you had, or want to have", "Tea or coffee, and how you like it", "What's on your to-do list this week?", "The app you use the most", "Tell me about your hometown", "Something that made you happy today", "A habit you're trying to build", "Your idea of a perfect Sunday", "What did you want to become as a child?", "A friend you miss", "Your favourite street food", "Something you're looking forward to", "The best compliment you ever got", "What kind of music do you like?", "Describe your room", "The last thing you ordered online", "What do you usually do on Friday nights?", "If you got a day off tomorrow, what would you do?", "The most fun wedding you've been to", "A YouTuber or creator you watch a lot", "Your favourite time of the year", "Who was your favourite teacher?", "What do you do on long train or bus rides?", "The best birthday you've had", "What would your friends say about you?", "What's the first thing you do after waking up?", "Who made you laugh the most this week?", "What's your comfort food on a bad day?", "Tell me about a place you'd love to go back to", "What did you have for breakfast today?", "What's your favourite way to spend a rainy evening?", "Which childhood game do you miss?", "Tell me about your best school friend", "What was your favourite cartoon as a kid?", "What's a small thing that always makes you smile?", "Which smell reminds you of home?", "What's the best thing your mother cooks?", "What's a line your father always says?", "What's your favourite chai or coffee spot?", "What do you do on Sunday mornings?", "Which festival food can't you resist?", "Your best Diwali memory", "Your favourite Holi memory", "What's something you're proud of this month?", "What's a skill you picked up recently?", "What do you usually watch while eating?", "Which shop do you visit the most?", "The funniest thing that happened at work", "Tell me about your work desk", "Who's the funniest person in your family?", "What's your go-to order at a restaurant?", "Home food or eating out?", "What's your favourite sweet?", "Tell me about the last time you got lost", "Train, bus, car or flight: how do you like to travel?", "Your most memorable train journey", "What was your first job like?", "The best advice your grandparents gave you", "Tell me about your grandparents", "Who do you call when you're bored?", "What's your favourite photo on your phone?", "What's in your bag right now?", "The last thing you bought for yourself", "How do you celebrate your birthday?", "Which month do you like the most?", "A song you can listen to on repeat", "An actor you like, and why", "Your favourite movie of all time", "A movie that made you cry", "A show you finished in one go", "Your favourite comedy scene", "Do you like cooking? What can you make?", "A dish you want to learn to make", "Tell me about your neighbours", "Your favourite thing about your house", "One thing you'd change about your room", "How do you spend your lunch break?", "Are you a planner, or do you go with the flow?", "What's your sleep routine like?", "A dream you still remember", "The most beautiful place you've seen", "Mountains, beaches or deserts?", "Your favourite thing about where you live", "The best gift you've given someone", "How do you and your friends usually hang out?", "A weekend plan that got cancelled", "What are you saving money for?", "A game you play on your phone", "Online shopping or going to the shops?", "Tell me about your favourite outfit", "Your favourite colour, and why", "Do you like dancing?", "Which sport did you play as a kid?", "Who's your favourite cricketer?", "The last thing that made you really happy", "Something that scares you a little", "What do you do when you feel lazy?", "What's your morning drink?", "Which seasonal fruit do you wait for?", "Which mango is the best?", "Your favourite evening snack", "Your favourite dhaba or restaurant", "The spiciest thing you've ever eaten", "A food you hated as a kid but like now", "A favourite memory with your siblings or cousins", "Who's your role model?", "What would your perfect job look like?", "If you could learn any language, which one?", "What do you like about your job?", "What's the hardest part of your week?", "How do you deal with a stressful day?", "Your favourite way to exercise", "Where do you like to go for a walk?", "What's the best thing about weekends?", "What do you do on a long holiday?", "Tell me about a wedding in your family", "Your favourite thing to do with your partner", "How did you and your best friend meet?", "A habit you want to stop", "Your favourite time of the day", "What did you read last?", "Which news app or paper do you follow?", "Something you learned from the news this week", "Your favourite memory from college", "Tell me about your hostel or PG days", "What did you do on your last vacation?", "Plan a perfect day out in your city", "A free trip anywhere in India: where would you go?", "Which country would you love to visit?", "The best street in your city for food", "A local market you like", "What do you miss about your childhood?", "Something you've always wanted to try", "If you could have any pet, which one?", "Your favourite festival outfit", "The best thing you cooked recently", "A smell you love", "What's your phone's ringtone?", "Which social media app do you use most?", "Someone you follow online, and why", "Your favourite meme right now", "A joke that always makes you laugh", "A time you laughed till your stomach hurt", "Who would you like to thank today?", "Something kind someone did for you recently", "Your favourite English word", "A word you always find hard to say", "An accent you find interesting", "What do you talk about with your parents?", "The best part of your city in winter", "What do you do when it's very hot?", "How do you spend a power cut?", "Your favourite summer drink", "What did you want for your birthday as a kid?", "The most fun you had this year", "One thing on your bucket list", "Describe your dream house", "The car or bike you want one day", "Your idea of a perfect date", "How do you celebrate good news?", "Something you're really good at", "Something you're bad at but enjoy", "A friend you can talk to about anything", "What would you do with a free afternoon today?"],
+ story:["A trip or a day that didn't go as planned", "Your first day at a new job or college", "A time you changed your mind about something", "A person who taught you something important", "A festival you remember from childhood", "Something you learned the hard way", "The best meal you've ever had", "A goal you worked hard for", "A time someone helped you, or you helped them", "A moment you felt really proud", "A time you got lost", "An embarrassing moment that's funny now", "A decision that changed your life", "The scariest thing you've ever done", "A teacher you'll never forget", "A time you stood up for yourself", "Your best memory with a friend", "A time technology failed you at the worst moment", "The first money you ever earned", "A train or bus journey you still remember", "A time you had to speak in front of people", "A risk that paid off", "A time you failed, and what came next", "A small act of kindness you still remember", "How you met your best friend", "Your first crush", "A fight with a sibling or friend you still remember", "A time you got into trouble at school", "The day you got your first phone", "A time you missed a train or bus", "Your first day in a new city", "A trip with friends you'll never forget", "A time you surprised someone", "A time someone surprised you", "Your most memorable birthday", "A festival that went wrong", "The first time you cooked on your own", "A time you were really nervous", "Your first interview", "A time you got a second chance", "A time you helped a stranger", "A stranger who helped you", "A big mistake you made at work", "A time you laughed at the wrong moment", "The best surprise party you've been to", "A time you lost something important", "A time you found something unexpected", "Your first flight", "A night you couldn't sleep, and why", "A road trip that took longer than planned", "A time the weather ruined your plans", "Something a child taught you", "A family wedding you remember", "A time you had to say sorry", "A time you forgave someone", "Advice you got, and the day you used it", "A time you trusted your gut", "A time you changed a habit", "Your first salary and what you did with it", "A time you were proud of a friend", "A time you got stuck in the rain", "A power cut you still remember", "A time you tried a new food", "A time you got scolded at school", "A lesson from a teacher that stuck", "A match you played or watched that you remember", "A cricket match you'll never forget", "A movie night that turned into a story", "A time you dressed up for something special", "A time you were late, and what happened", "A time you got lost in a market", "A time you bargained hard", "A time a plan worked out perfectly", "A time you faced a fear", "A competition you took part in", "A time you won something", "A time you lost, and how it felt", "A time you made someone laugh", "Your best memory with your grandparents", "A visit to a place that felt peaceful", "A time you met someone famous, or almost did", "The day you moved house", "A time you shared a room with someone", "A time you stood in a very long queue", "A time you saved up for something", "A gift you gave that someone loved", "A time your phone died at the worst moment", "A time you got the wrong order", "A time you looked after someone", "A time you were the new person in a group", "A time you had to decide quickly", "A day that started badly but ended well", "A day that started well but ended badly", "A promise you kept", "A time you stayed up all night", "A time you saw something beautiful", "A celebration in your neighbourhood", "A time you went somewhere alone", "A memory from your first year at college", "A time you got great news"]};
 const INTERESTS=["Indian politics","Economy","Jobs and careers","AI and tech","World affairs","Personal finance","Startups and business","Cricket and sports","Movies and shows","Travel","Gadgets","Food","Health and fitness","Education","Environment","Science"];
 
 /* ---------- Voice goals: the daily routine for each ---------- */
@@ -379,10 +399,10 @@ const GOALS={
 const FIXIC={sound:IC.talk,filler:IC.pause,pace:IC.clock,ending:IC.down,grammar:IC.check};
 
 /* ---------- Saved state ---------- */
-const S=Object.assign({name:"",voice:"female",mood:"chat",talk:10,pause:5,interests:["Indian politics","Economy","AI and tech","Jobs and careers","World affairs"],train:true,goal:"deep",routine:5},store.get("settings",{}));
+const S=Object.assign({theme:"auto",name:"",voice:"female",mood:"chat",talk:10,pause:5,interests:["Indian politics","Economy","AI and tech","Jobs and careers","World affairs"],train:true,goal:"deep",routine:5},store.get("settings",{}));
 const M=Object.assign({words:[],mistakes:[],gtypes:{},focus:"",remember:[],sessions:[],done:[],fixes:[],routineDays:[]},store.get("memory",{}));
 const saveS=()=>store.set("settings",S),saveM=()=>store.set("memory",M);
-const MODELS=()=>{const m=store.get("models",{});return{live:m.live?.length?m.live:PREFER.live,lite:m.lite?.length?m.lite:PREFER.lite,strong:m.strong?.length?m.strong:[...PREFER.strong,...PREFER.lite]}};
+const MODELS=()=>{const m=store.get("models",{});return{live:m.live?.length?m.live:PREFER.live,lite:m.lite?.length?m.lite:PREFER.lite,strong:m.strong?.length?m.strong:[...PREFER.strong,...PREFER.lite],tts:m.tts?.length?m.tts:PREFER.tts}};
 const learning=()=>M.words.filter(w=>!w.known);
 const stemRe=w=>new RegExp("\\b"+String(w).toLowerCase().replace(/e$/,"").replace(/[^a-z]+/g,"[\\s-]?"),"i");
 function addWord(o){if(!o?.w)return;const f=M.words.find(x=>x.w.toLowerCase()===String(o.w).toLowerCase());if(f){for(const k of Object.keys(o))if(o[k]&&!f[k])f[k]=o[k];return f}
@@ -414,7 +434,8 @@ async function findModels(key){
  const lite=order(PREFER.lite,x=>can(x,"generateContent"),n=>/flash-lite/.test(n)&&!/preview|tts|image|audio/.test(n)).slice(0,3);
  const strong=order(PREFER.strong,x=>can(x,"generateContent"),()=>false);
  if(!live.length)throw new Oops("nolive","This key can't use Gemini's live voice. Make a new key at aistudio.google.com/apikey.");
- return{live,lite,strong:[...strong,...lite],at:today()}}
+ const tts=order(PREFER.tts,x=>can(x,"generateContent"),n=>/tts/.test(n)).slice(0,3);
+ return{live,lite,strong:[...strong,...lite],tts,at:today()}}
 const b64=u8=>{let s="";for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(s)};
 const blob64=async b=>b64(new Uint8Array(await b.arrayBuffer()));
 async function askJSON(kind,parts,shape,timeout=60000){let last=new Oops("none","No model available.");
@@ -528,7 +549,30 @@ class Speaker{constructor(){this.at=0;this.live=new Set();this.gain=ctx.createGa
  stop(){for(const s of this.live)try{s.stop()}catch{}this.live.clear();this.at=0}
  quiet(){return ctx.currentTime>this.at+.12}
  level(){this.an.getFloatTimeDomainData(this.buf);let e=0;for(const v of this.buf)e+=v*v;return Math.sqrt(e/512)}}
-const say=t=>{try{const ss=window.speechSynthesis;if(!ss)return;ss.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/\|/g,",").replace(/·/g,",")),v=ss.getVoices();u.voice=v.find(x=>/en[-_]IN/i.test(x.lang))||v.find(x=>/en[-_](GB|US)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;u.lang=u.voice?.lang||"en-IN";u.rate=.82;ss.speak(u)}catch{}};
+const phoneSay=t=>{try{const ss=window.speechSynthesis;if(!ss)return;ss.cancel();const u=new SpeechSynthesisUtterance(t),v=ss.getVoices();u.voice=v.find(x=>/en[-_]IN/i.test(x.lang))||v.find(x=>/en[-_](GB|US)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;u.lang=u.voice?.lang||"en-IN";u.rate=.82;ss.speak(u)}catch{}};
+/* Saved sounds live in the phone's own database, so a word plays from there next time without using Google's limit. */
+let ttsDB=null;
+const tdb=()=>ttsDB||(ttsDB=new Promise(ok=>{try{const r=indexedDB.open("hemlo",1);r.onupgradeneeded=()=>r.result.createObjectStore("tts");r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)}catch{ok(null)}}));
+const tget=async k=>{const db=await tdb();if(!db)return null;return new Promise(ok=>{try{const q=db.transaction("tts").objectStore("tts").get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)}catch{ok(null)}})};
+const tput=async(k,v)=>{const db=await tdb();if(db)try{db.transaction("tts","readwrite").objectStore("tts").put(v,k)}catch{}};
+let ttsSrc=null,ttsN=0;const ttsMem=new Map();
+async function say(t){const text=String(t??"").replace(/\|/g,",").replace(/·/g,",").replace(/\s+/g," ").trim().slice(0,600);if(!text)return;const id=++ttsN;
+ try{window.speechSynthesis?.cancel()}catch{}try{ttsSrc?.stop()}catch{}sound();
+ const voice=VOICES[S.voice]||"Kore",key=voice+"|"+text;
+ try{let got=ttsMem.get(key)||await tget(key);
+  if(!got&&Date.now()>(store.get("ttsWait",0)||0)){const short=text.split(" ").length<=3;
+   for(const model of MODELS().tts){const stop=new AbortController(),tm=setTimeout(()=>stop.abort(),12000);
+    try{const j=await rest(`models/${model}:generateContent`,{method:"POST",signal:stop.signal,body:JSON.stringify({contents:[{role:"user",parts:[{text:(short?"Say this word clearly, at a natural pace: ":"Read this aloud clearly, at a natural pace: ")+text}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}})});
+     const part=(j.candidates?.[0]?.content?.parts||[]).find(x=>x.inlineData?.data);if(part){got={d:part.inlineData.data,r:+(/rate=(\d+)/.exec(part.inlineData.mimeType||"")||[])[1]||24000};break}}
+    catch(e){if(e.kind==="quota")store.set("ttsWait",Date.now()+10*60000);if(e.kind==="key"||e.kind==="net"||e.kind==="quota")break}
+    finally{clearTimeout(tm)}}
+   if(got){ttsMem.set(key,got);tput(key,got)}}
+  if(id!==ttsN)return;
+  if(!got){phoneSay(text);return}
+  const raw=atob(got.d),n=raw.length>>1;if(!n){phoneSay(text);return}
+  const a=ctx.createBuffer(1,n,got.r),ch=a.getChannelData(0);for(let i=0;i<n;i++){let v=raw.charCodeAt(2*i)|raw.charCodeAt(2*i+1)<<8;if(v>32767)v-=65536;ch[i]=v/32768}
+  const src=ctx.createBufferSource();src.buffer=a;src.connect(ctx.destination);await ctx.resume().catch(()=>{});src.start();ttsSrc=src}
+ catch{if(id===ttsN)phoneSay(text)}}
 let lock=null;const wake=async()=>{try{lock=await navigator.wakeLock?.request("screen")}catch{}},sleep=()=>{try{lock?.release()}catch{}lock=null};
 /* Records one short attempt (a word, a sentence or a drill line) as MP3, or null if nothing was heard. */
 async function recordOnce(maxSec,onStart){await Mic.open();const tape=new Tape(),ear=new Ear(),pre=[];let voiced=0,sil=0,n=0,on=false;
@@ -567,10 +611,14 @@ class Line{
 /* ---------- Screens ---------- */
 const SCREENS=["welcome","home","topics","talk","busy","report","train","drill","words","settings"];
 let cur="home";
-function show(id){cur=id;for(const s of SCREENS)$(s).hidden=s!==id;document.body.className=id==="settings"?"white":"";scrollTo(0,0);
+const PLACE={talk:"topics",drill:"train",busy:"home",report:"home",welcome:"home"};
+function show(id){cur=id;for(const s of SCREENS)$(s).hidden=s!==id;document.body.removeAttribute("data-turn");scrollTo(0,0);try{sessionStorage.setItem("sp.where",PLACE[id]||id)}catch{}
  if(id!=="home"&&id!=="welcome"&&history.state!=="in")history.pushState("in","");
  if(id==="home")drawHome();if(id==="settings")drawSettings()}
-function setMood(k){S.mood=k;saveS();document.documentElement.style.setProperty("--accent",MOODS[k].color);document.querySelector('meta[name=theme-color]').content=MOODS[k].color}
+function setMood(k){S.mood=k;saveS();document.documentElement.style.setProperty("--accent",MOODS[k].color)}
+const darkQ=window.matchMedia?.("(prefers-color-scheme: dark)");
+function applyTheme(){const night=S.theme==="night"||(S.theme!=="day"&&!!darkQ?.matches);document.documentElement.classList.toggle("night",night);document.querySelector('meta[name=theme-color]').content=night?"#15101B":"#FAF7F2"}
+darkQ?.addEventListener?.("change",applyTheme);
 function goHome(note){if(T)cleanupTalk();stopDrill();Mic.close();sleep();show("home");$("homeNote").textContent=note||"";if(history.state==="in")history.replaceState("home","")}
 addEventListener("popstate",()=>{if(T){endTalk();return}if(cur==="busy"){history.pushState("in","");return}if(cur==="drill"){history.pushState("in","");closeDrill();return}goHome()});
 document.addEventListener("click",e=>{if(e.target.closest("[data-home]"))goHome();const h=e.target.closest("[data-say]");if(h){e.preventDefault();say(h.dataset.say)}});
@@ -578,7 +626,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(T||cur==
 function segs(id,v){for(const b of $(id).children)b.setAttribute("aria-pressed",String(b.dataset.v===String(v)))}
 
 /* ---------- Welcome ---------- */
-function drawWelcome(){$("wface").innerHTML=face(S.mood,96);$("wname").value=S.name;$("wkey").value=store.get("key","")||"";segs("wvoice",S.voice)}
+function drawWelcome(){$("wname").value=S.name;$("wkey").value=store.get("key","")||"";segs("wvoice",S.voice)}
 $("wvoice").onclick=e=>{const b=e.target.closest("[data-v]");if(b){S.voice=b.dataset.v;segs("wvoice",S.voice)}};
 $("wform").onsubmit=async e=>{e.preventDefault();const n=$("wname").value.trim(),k=$("wkey").value.trim();$("werr").textContent="";
  if(!n){$("werr").textContent="Tell me what to call you.";return}if(!k){$("werr").textContent="Paste your Gemini key.";return}
@@ -591,12 +639,12 @@ $("wform").onsubmit=async e=>{e.preventDefault();const n=$("wname").value.trim()
 function drawHome(){
  if(!store.get("key","")||!S.name){show("welcome");drawWelcome();return}
  setMood(S.mood);$("gear").innerHTML=I(IC.gear);
- $("hi").textContent="Hi "+S.name;
- $("tTalkIc").innerHTML=I(IC.talk);$("tTrainIc").innerHTML=I(IC.wave);$("tWordsIc").innerHTML=I(IC.book);
- $("tTalkSub").textContent=`Chat, debate or tell a story. ${S.talk} minutes.`;
+ $("hiname").textContent=S.name;$("hemlo").setAttribute("aria-label","Hemlo "+S.name+"!");
+ $("tTalkFaces").innerHTML=Object.keys(MOODS).map(k=>face(k,34)).join("");$("tTrainIc").innerHTML=I(IC.wave);$("tWordsIc").innerHTML=I(IC.book);
+ $("tTalkSub").textContent=`Chat, debate or tell a story · ${S.talk} min`;
  $("tTrain").hidden=!S.train;const af=activeFixes().length,doneR=M.routineDays.includes(today());
  $("tTrainSub").textContent=(doneR?"Routine done today":"Daily routine")+(af?` + ${af} fix${af>1?"es":""}`:"");
- const pw=store.get("power");$("tWordsSub").textContent=(pw?.day===today()?`${pw.items.length} power words today`:"Look up a word, power words")+` · ${learning().length} learning`;
+ const pw=store.get("power");$("tWordsSub").textContent=pw?.day===today()?`${pw.items.length} power words today`:"Look up a word, get power words";
  $("focus").hidden=!M.focus;$("focustext").textContent=M.focus}
 $("gear").onclick=()=>show("settings");
 $("tTalk").onclick=()=>openTopics();
@@ -625,15 +673,21 @@ async function indiaNews(){const c=store.get("news2");if(c?.day===today()&&(c.tr
  const out={day:today(),trend:info,events:events.slice(-25)};if(info.length||events.length)store.set("news2",out);return out}
 let TP=null;
 function bankList(mood){const recent=M.done.slice(-20);const pool=BANK[mood].filter(t=>!recent.includes(t));return shuffle(pool.length>=15?pool:BANK[mood]).slice(0,15).map(t=>({title:t,tag:"",news:false}))}
-function openTopics(){show("topics");$("topics").querySelector("[data-home]").innerHTML=I(IC.back,"#2B1530",2.6,20);$("refresh").innerHTML=I(IC.refresh,"#2B1530",2.4,20);
+function openTopics(){show("topics");$("topics").querySelector("[data-home]").innerHTML=I(IC.back,"currentColor",2.6,20);$("refresh").innerHTML=I(IC.refresh,"currentColor",2.4,20);
  $("tmoodseg").innerHTML=Object.keys(MOODS).map(k=>`<button data-v="${k}">${face(k,24)}${MOODS[k].label}</button>`).join("");loadTopics(false)}
 function loadTopics(force){const mood=S.mood;segs("tmoodseg",mood);$("tmoodnote").textContent=MOODS[mood].desc+".";$("topicNote").textContent="";
  const c=store.get("topics3",{})[mood],fresh=!force&&c?.day===today();
- TP={mood,more:fresh?c.more:bankList(mood),fresh:mood!=="debate"?[]:fresh?c.fresh:null,avoid:(c?.fresh||[]).map(x=>x.title)};
+ TP={mood,more:fresh?c.more:bankList(mood),fresh:mood==="story"?[]:fresh?c.fresh:null,avoid:(c?.fresh||[]).map(x=>x.title)};
  drawTopics();if(TP.fresh===null)freshTopics();else saveTopics()}
 function saveTopics(){const cache=store.get("topics3",{});cache[TP.mood]={day:today(),fresh:TP.fresh||[],more:TP.more};store.set("topics3",cache)}
 const NEWS_SHAPE=obj({topics:list({title:str,about:str,tag:str})});
-async function freshTopics(){const me=TP;$("fresh").innerHTML=`<p class="glass bold">Checking what's in the news…</p>`;
+const CHAT_SHAPE=obj({topics:list({title:str})});
+async function chatTopics(me){$("fresh").innerHTML=`<p class="glass bold">Making new ones for today…</p>`;
+ const p=`Write 6 new, light conversation starters for two friends chatting in India. They are about everyday life: the day, food, habits, family, friends, memories, weekends, work life, movies or shows they watched, and small funny situations. Each is short (under 12 words), personal and easy to talk about for a few minutes, written as a question or as "Tell me about…". No news, politics, economy, religion or debate questions. Don't repeat or closely copy these: ${[...me.avoid,...me.more.map(x=>x.title),...M.done.slice(-10)].join(" | ")}.`;
+ try{const r=await askJSON("lite",[{text:p}],CHAT_SHAPE,25000);if(TP!==me)return;
+  TP.fresh=(r.topics||[]).filter(x=>x?.title).slice(0,6).map(x=>({title:String(x.title),tag:"",news:false}));saveTopics();drawTopics()}
+ catch{if(TP!==me)return;TP.fresh=[];drawTopics()}}
+async function freshTopics(){const me=TP;if(me.mood==="chat")return chatTopics(me);$("fresh").innerHTML=`<p class="glass bold">Checking what's in the news…</p>`;
  const n=await indiaNews();if(TP!==me)return;
  if(!n.trend.length&&!n.events.length){TP.fresh=[];drawTopics();$("topicNote").textContent="Couldn't get today's news right now. Here are some good topics.";return}
  const p=`Make up to 10 easy debate topics from the news below, for a young Indian who follows the news casually and argues about it with friends. He is not a professional debater.
@@ -647,10 +701,10 @@ ${n.trend.length?`\nMOST-READ WIKIPEDIA PAGES IN INDIA YESTERDAY, most-read firs
  try{const r=await askJSON("lite",[{text:p}],NEWS_SHAPE,30000);if(TP!==me)return;
   TP.fresh=(r.topics||[]).filter(x=>x?.title).slice(0,12).map(x=>({title:String(x.title),about:String(x.about||""),tag:String(x.tag||""),news:true}));saveTopics();drawTopics()}
  catch(e){if(TP!==me)return;TP.fresh=[];drawTopics();$("topicNote").textContent="Couldn't make news topics right now ("+e.message+"). Here are some good ones."}}
-function row(t,i,src){return `<button class="trow" data-src="${src}" data-i="${i}"><span style="flex:1"><b>${esc(t.title)}</b>${t.about?`<span class="small" style="display:block;margin-top:3px;color:var(--soft);font-weight:600;line-height:1.35">${esc(t.about)}</span>`:""}${t.tag?`<span class="tag">${esc(t.tag)}</span>`:""}</span>${I(IC.arrow,"#2B1530",2.4,20)}</button>`}
+function row(t,i,src){return `<button class="trow" data-src="${src}" data-i="${i}"><span style="flex:1"><b>${esc(t.title)}</b>${t.about?`<span class="small" style="display:block;margin-top:3px;color:var(--soft);font-weight:600;line-height:1.35">${esc(t.about)}</span>`:""}${t.tag?`<span class="tag">${esc(t.tag)}</span>`:""}</span>${I(IC.arrow,"currentColor",2.4,20)}</button>`}
 function drawTopics(){if(!TP)return;
  if(TP.fresh)$("fresh").innerHTML=TP.fresh.map((t,i)=>row(t,i,"fresh")).join("");
- $("freshbox").hidden=!!TP.fresh&&!TP.fresh.length;$("moreh").textContent=TP.mood==="debate"?"More topics":"Pick one";
+ $("freshbox").hidden=!!TP.fresh&&!TP.fresh.length;$("moreh").textContent=TP.mood==="debate"?"Topics":"Pick one";$("freshh").textContent=TP.mood==="debate"?"In the news":"New today";
  $("more").innerHTML=TP.more.map((t,i)=>row(t,i,"more")).join("")}
 $("tmoodseg").onclick=e=>{const b=e.target.closest("[data-v]");if(b&&b.dataset.v!==S.mood){setMood(b.dataset.v);loadTopics(false)}};
 $("refresh").onclick=()=>loadTopics(true);
@@ -667,7 +721,7 @@ async function startTalk(o){if(T)return;sound();
  show("talk");document.body.className="ink";
  $("tgoal").textContent="of "+S.talk+" min";$("tclock").textContent="0:00";$("ttopic").textContent=o.topic;$("tmood").innerHTML=face(S.mood,22)+esc(MOODS[S.mood].label);$("tchips").innerHTML="";
  $("bars").innerHTML=[24,48,80,56,96,64,40,22].map(h=>`<span style="--h:${h}px"></span>`).join("");$("tface").innerHTML=`<svg width="90" height="90" viewBox="0 0 32 32"><circle cx="11.5" cy="13" r="2" fill="#2B1530"/><circle cx="20.5" cy="13" r="2" fill="#2B1530"/><path d="M11 19 Q16 26 21 19 Z" fill="#2B1530"/></svg>`;
- $("lines").innerHTML="";$("tnote").textContent="Getting your power words…";$("wcard").hidden=true;$("wch").innerHTML=I(IC.speaker,"#fff",2.2);setTurn("connecting");wake();
+ $("lines").innerHTML="";$("tnote").textContent="Getting your power words…";$("wcard").hidden=true;$("wch").innerHTML=I(IC.speaker,"currentColor",2.2);setTurn("connecting");wake();
  try{const [pw]=await Promise.all([powerWords(o.topic),Mic.open()]);if(T!==me)return;
   T.pw=pw;T.words=pw.map(w=>w.word);$("tchips").innerHTML=T.words.map(w=>`<span class="chip" data-w="${esc(w)}">${esc(w)}</span>`).join("");$("tnote").textContent="";
   if(pw[0])showCard({l:"Power word: instead of “"+pw[0].replaces+"”",w:pw[0].word,say:pw[0].say,m:pw[0].meaning},12000);
@@ -677,7 +731,7 @@ async function startTalk(o){if(T)return;sound();
  catch(e){if(T===me){cleanupTalk();goHome(e.message)}}}
 async function connect(){const me=T;const line=new Line({prompt:trainerPrompt(T),handle:T.handle,on:c=>{if(T===me&&T.line===line)server(c)},closed:e=>{if(T===me&&T.line===line)dropped(e)}});
  T.line=line;await line.open();if(T!==me){line.close();return}T.model=line.model}
-function setTurn(t){T.turn=t;$("talk").dataset.turn=t;document.body.className=t==="you"||t==="listening"?"":"ink";$("tlabel").textContent=LABEL[t];$("waitbar").classList.remove("on");
+function setTurn(t){T.turn=t;$("talk").dataset.turn=t;document.body.dataset.turn=t==="you"||t==="listening"?"me":"ai";$("tlabel").textContent=LABEL[t];$("waitbar").classList.remove("on");
  $("bars").hidden=!(t==="you"||t==="listening");$("tface").hidden=!$("bars").hidden;
  if(t==="listening"){T.idle=0;T.pre=[];T.ear.clear()}if(t==="thinking")T.since=performance.now()}
 function addLine(who,text){let l=who==="me"?T.myLine:T.aiLine;
@@ -791,7 +845,7 @@ function learn(t,rep,fin,text){const d=today();
  M.sessions=[...M.sessions,{day:d,topic:t.topic,mood:t.mood,min:Math.round(t.sec/60),wpm:rep.wpm,fillers:rep.ftot,grammar:rep.grammar.length}].slice(-200);
  saveM();return added}
 let RI=0;
-const hearBtn=w=>`<button class="round ink" data-say="${esc(w)}" aria-label="Hear ${esc(w)}">${I(IC.speaker,"#fff",2.2)}</button>`;
+const hearBtn=w=>`<button class="round ink" data-say="${esc(w)}" aria-label="Hear ${esc(w)}">${I(IC.speaker,"currentColor",2.2)}</button>`;
 function drawReport(r){const num=(b,s,i)=>`<div><b>${b}</b><span>${s}</span><i>${i}</i></div>`;
  const pace=r.wpm==null?"Talk a bit longer to measure":r.wpm<110?"A bit slow; 120 to 160 is easy to follow":r.wpm>170?"Fast; try to slow down a little":"Easy to follow";
  const fix=(a,b,c,g)=>`<div class="fix"><p class="was">You said: ${esc(a)}</p><p class="now">${esc(b)}</p>${c?`<p class="why${g?" g":""}">${esc(c)}</p>`:""}</div>`;
@@ -800,25 +854,25 @@ function drawReport(r){const num=(b,s,i)=>`<div><b>${b}</b><span>${s}</span><i>$
   <div class="stats">${num(r.wpm??"–","words a minute",pace)+num(r.ftot,"fillers",r.fl.slice(0,2).map(x=>`“${esc(x[0])}” ${x[1]}`).join(", ")||"Nice and clean")+num(r.grammar.length,"grammar mistakes",r.grammar.length?"Swipe to see them all":"Well done")+num(r.pw?.length?`${r.used.length} of ${r.pw.length}`:"–","power words","used in the talk")}</div>
   ${r.good?`<div class="inkbox"><p class="k">What worked</p><p class="big2">${esc(r.good)}</p></div>`:""}
   <div class="whitebox"><p class="k">Work on this next</p><p class="big2">${esc(r.focus)}</p></div>
-  ${r.newfix?`<div class="glass" style="display:flex;gap:12px;align-items:center">${I(IC.plus,"#2B1530",2.6,26)}<p class="bold" style="line-height:1.35">Added to your voice training: ${esc(r.newfix.problem)}</p></div>`:""}
+  ${r.newfix?`<div class="glass" style="display:flex;gap:12px;align-items:center">${I(IC.plus,"currentColor",2.6,26)}<p class="bold" style="line-height:1.35">Added to your voice training: ${esc(r.newfix.problem)}</p></div>`:""}
   ${r.partial?`<p class="small soft">Part of your talk couldn't be checked, so this report may miss a few things.</p>`:""}`;
  const types={};for(const g of r.grammar){const ty=GTYPES.includes(g.type)?g.type:"Other";(types[ty]=types[ty]||[]).push(g)}
  const order=Object.entries(types).sort((a,b)=>b[1].length-a[1].length);
  $("rc2").innerHTML=`<h1 class="title2">Grammar</h1>
-  ${r.grammar.length?`<div class="chips">${order.map(([ty,gs])=>`<span class="chip" style="background:#fff">${esc(ty)}: ${gs.length}</span>`).join("")}</div>
+  ${r.grammar.length?`<div class="chips">${order.map(([ty,gs])=>`<span class="chip solid">${esc(ty)}: ${gs.length}</span>`).join("")}</div>
   <div class="fixes">${order.map(([ty,gs])=>`<p class="gtype">${esc(ty)}</p>`+gs.map(g=>fix(g.said,g.better,g.why)).join("")).join("")}</div>`:`<div class="whitebox"><p class="big2">No grammar mistakes spotted this time.</p></div>`}
-  ${r.rewrite?`<div class="inkbox"><p class="k">Say it like this</p><p style="font-size:15px;opacity:.85">You said: ${esc(r.rewrite.said)}</p><p class="big2">${esc(r.rewrite.better)}</p><button class="btn sm acc" style="align-self:flex-start" data-say="${esc(r.rewrite.better)}">${I(IC.speaker,"#2B1530",2.2,20)}Hear it</button></div>`:""}
+  ${r.rewrite?`<div class="inkbox"><p class="k">Say it like this</p><p style="font-size:15px;opacity:.85">You said: ${esc(r.rewrite.said)}</p><p class="big2">${esc(r.rewrite.better)}</p><button class="btn sm acc" style="align-self:flex-start" data-say="${esc(r.rewrite.better)}">${I(IC.speaker,"currentColor",2.2,20)}Hear it</button></div>`:""}
   ${r.hin.length?`<div class="fixes">${r.hin.map(h=>fix(h.said,h.sentence||h.english,"From Hindi: "+h.english,true)).join("")}</div>`:""}`;
  $("rc3").innerHTML=`<h1 class="title2">Words to keep</h1>
-  ${r.ups.map(u=>kw(u.word,u.say,u.meaning,`<p class="small" style="margin-top:4px;color:var(--soft)">Instead of “${esc(u.said)}”, say: <b style="color:var(--ink)">${esc(u.better)}</b></p>`)).join("")}
+  ${r.ups.map(u=>kw(u.word,u.say,u.meaning,`<p class="small" style="margin-top:4px;color:var(--soft)">Instead of “${esc(u.said)}”, say: <b style="color:var(--text)">${esc(u.better)}</b></p>`)).join("")}
   ${r.pw?.length?`<h2 class="h2" style="margin-top:6px">Today's power words</h2>`+r.pw.map(w=>kw(w.word,w.say,w.meaning,`<p class="small" style="margin-top:4px;color:var(--soft)">Replaces “${esc(w.replaces)}”${r.used.includes(w.word)?` · <b style="color:var(--green)">You used it</b>`:""}</p>`)).join(""):""}
   ${r.unc.length?`<h2 class="h2" style="margin-top:6px">Say these clearly</h2>`+r.unc.map(u=>kw(u.word,u.say,u.tip)).join(""):""}
-  ${!r.ups.length&&!r.unc.length&&!r.pw?.length?`<div class="whitebox"><p class="big2">No new words this time.</p></div>`:`<p class="small bold">All of these are saved in Words.</p>`}`;
+  ${!r.ups.length&&!r.unc.length&&!r.pw?.length?`<div class="whitebox"><p class="big2">No new words this time.</p></div>`:`<p class="small bold">The trainer will bring these up in your next talks.</p>`}`;
  $("raudio").src=URL.createObjectURL(r.blob);RI=0;$("rcards").scrollLeft=0;rButtons()}
 function rButtons(){[...$("rdots").children].forEach((d,i)=>d.className=i===RI?"on":"");
  const playing=!$("raudio").paused;
- $("rleft").innerHTML=RI===0?(playing?I(IC.pause,"#2B1530",3,18)+"Pause":`<svg width="18" height="18" viewBox="0 0 24 24" fill="#2B1530" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Replay`):I(IC.back,"#2B1530",2.6,18)+"Back";
- $("rright").innerHTML=RI===0?"Grammar"+I(IC.arrow,"#fff",2.6,20):RI===1?"Words"+I(IC.arrow,"#fff",2.6,20):"Done"}
+ $("rleft").innerHTML=RI===0?(playing?I(IC.pause,"currentColor",3,18)+"Pause":`<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Replay`):I(IC.back,"currentColor",2.6,18)+"Back";
+ $("rright").innerHTML=RI===0?"Grammar"+I(IC.arrow,"currentColor",2.6,20):RI===1?"Words"+I(IC.arrow,"currentColor",2.6,20):"Done"}
 const toCard=i=>{RI=i;$("rcards").scrollTo({left:i*($("rcards").clientWidth),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});rButtons()};
 $("rcards").addEventListener("scroll",()=>{const i=Math.round($("rcards").scrollLeft/Math.max(1,$("rcards").clientWidth));if(i!==RI){RI=i;rButtons()}},{passive:true});
 $("rleft").onclick=()=>{if(RI===0){const a=$("raudio");if(a.paused)a.play().catch(()=>{});else a.pause()}else toCard(RI-1)};
@@ -829,18 +883,18 @@ document.addEventListener("keydown",e=>{if(cur!=="report")return;if(e.key==="Arr
 /* ---------- Voice training ---------- */
 function openTrain(){for(const f of M.fixes)if(f.status==="done"&&!f.checked&&daysSince(f.doneDay)>=7){f.status="check";f.streak=0}saveM();show("train");drawTrain()}
 function drawTrain(){const g=GOALS[S.goal]||GOALS.deep;
- $("train").querySelector("[data-home]").innerHTML=I(IC.back,"#2B1530",2.6,20);
+ $("train").querySelector("[data-home]").innerHTML=I(IC.back,"currentColor",2.6,20);
  $("tgoalline").innerHTML=`Your goal: ${esc(g.label)} · <button class="link" style="padding:0;min-height:0" id="tgoalchg">Change</button>`;$("tgoalchg").onclick=()=>show("settings");
  $("routineIc").innerHTML=I(IC.wave);$("routineSub").textContent=`${g.ex.length} exercises · ${S.routine} min`;
- $("routineDone").innerHTML=M.routineDays.includes(today())?`<span class="donetag">${I(IC.check,"#176B3A",3,18)}Done today</span>`:I(IC.arrow);
+ $("routineDone").innerHTML=M.routineDays.includes(today())?`<span class="donetag">${I(IC.check,"var(--green)",3,18)}Done today</span>`:I(IC.arrow);
  const fx=activeFixes();
  $("fixnote").textContent=fx.length?"Built from your talks. Each one leaves once your talks show it's fixed.":"After your next talk, I'll add drills here for whatever needs work.";
  $("fixlist").innerHTML=fx.map(f=>`<button class="tcard2" data-fix="${esc(f.id)}"><span class="ic">${I(FIXIC[f.kind]||IC.talk)}</span><span style="flex:1"><b>${esc(f.problem)}${f.added===today()?`<span class="newtag">New</span>`:""}${f.status==="check"?`<span class="newtag">Check-in</span>`:""}</b><span class="small">Say it ${f.reps} times${f.practiced===today()?" · practised today":""}</span><span class="prog3" title="${f.streak||0} of 3 talks without it">${[0,1,2].map(i=>`<i class="${i<(f.streak||0)?"on":""}"></i>`).join("")}</span></span>${I(IC.arrow)}</button>`).join("")
-  +M.fixes.filter(f=>f.status==="done").slice(-3).map(f=>`<div class="glass" style="display:flex;gap:10px;align-items:center">${I(IC.check,"#176B3A",3,20)}<span class="bold">${esc(f.problem)}</span><span class="small soft" style="margin-left:auto">Fixed</span></div>`).join("")}
+  +M.fixes.filter(f=>f.status==="done").slice(-3).map(f=>`<div class="glass" style="display:flex;gap:10px;align-items:center">${I(IC.check,"var(--green)",3,20)}<span class="bold">${esc(f.problem)}</span><span class="small soft" style="margin-left:auto">Fixed</span></div>`).join("")}
 $("routineBtn").onclick=()=>{const g=GOALS[S.goal]||GOALS.deep;startDrill({kind:"routine",list:g.ex,i:0,secs:Math.round(S.routine*60/g.ex.length)})};
 $("fixlist").onclick=e=>{const b=e.target.closest("[data-fix]");if(!b)return;const f=M.fixes.find(x=>x.id===b.dataset.fix);if(f)startDrill({kind:"fix",fix:f,n:0})};
 let DR=null;
-function startDrill(d){DR=d;show("drill");wake();$("dclose").innerHTML=I(IC.close,"#2B1530",2.6,20);$("dxhear").innerHTML=I(IC.speaker,"#fff",2.2);drawDrill()}
+function startDrill(d){DR=d;show("drill");wake();$("dclose").innerHTML=I(IC.close,"currentColor",2.6,20);$("dxhear").innerHTML=I(IC.speaker,"currentColor",2.2);drawDrill()}
 function stopDrill(){if(DR){clearInterval(DR.timer);Mic.cb=null;DR=null}}
 function closeDrill(){stopDrill();Mic.close();sleep();show("train");drawTrain()}
 $("dclose").onclick=closeDrill;
@@ -848,14 +902,14 @@ function drawDrill(){const d=DR;$("dres").textContent="";$("dres").className="re
  const ring=$("dring");ring.querySelector(".breath")?.remove();
  if(d.kind==="routine"){const x=d.list[d.i];
   $("dstep").textContent=`Routine · ${d.i+1} of ${d.list.length}`;$("dname").textContent=x.name;$("dhow").textContent=x.how;
-  $("dicon").innerHTML=x.breath?"":I(x.icon,"#2B1530",2.4,38);if(x.breath)ring.insertAdjacentHTML("afterbegin",`<div class="breath" id="breath"></div>`);
+  $("dicon").innerHTML=x.breath?"":I(x.icon,"currentColor",2.4,38);if(x.breath)ring.insertAdjacentHTML("afterbegin",`<div class="breath" id="breath"></div>`);
   $("dx").hidden=!x.text;$("dxt").textContent=x.text||"";$("dxhear").onclick=()=>say(x.text||"");
   $("dsteps").hidden=false;$("dsteps").innerHTML=d.list.map((e,i)=>`<span class="${i<d.i?"done":i===d.i?"now":""}">${esc(e.name)}</span>`).join("");
   $("dleft").textContent="Skip";$("dright").textContent=d.i===d.list.length-1?"Done":"Next";
   d.t0=performance.now();tickDrill();d.timer=setInterval(tickDrill,250)}
  else{const f=d.fix;
   $("dstep").textContent="Your fix";$("dname").textContent=f.problem;$("dhow").textContent=f.how||"Say it slowly first, then a little faster, keeping every sound clear.";
-  $("dicon").innerHTML=I(FIXIC[f.kind]||IC.talk,"#2B1530",2.4,30);$("dx").hidden=false;$("dxt").textContent=f.drill;$("dxhear").onclick=()=>say(f.drill);$("dsteps").hidden=true;
+  $("dicon").innerHTML=I(FIXIC[f.kind]||IC.talk,"currentColor",2.4,30);$("dx").hidden=false;$("dxt").textContent=f.drill;$("dxhear").onclick=()=>say(f.drill);$("dsteps").hidden=true;
   $("dleft").textContent="Check me";drawReps()}}
 function drawReps(){const d=DR,f=d.fix,done=d.n>=f.reps;
  $("darc").setAttribute("stroke-dashoffset",String(578*(1-Math.min(1,d.n/f.reps))));$("dtime").textContent=`${d.n}/${f.reps}`;$("dphase").textContent=done?"All done":"times said";
@@ -878,19 +932,18 @@ $("dleft").onclick=async()=>{const d=DR;if(!d)return;
  if(DR===d){btn.disabled=false;btn.textContent="Check me"}};
 
 /* ---------- Words ---------- */
-function openWords(){show("words");$("words").querySelector("[data-home]").innerHTML=I(IC.back,"#2B1530",2.6,20);$("pwref").innerHTML=I(IC.refresh,"#2B1530",2.4,20);drawPower();drawMine()}
+function openWords(){show("words");$("words").querySelector("[data-home]").innerHTML=I(IC.back,"currentColor",2.6,20);$("pwref").innerHTML=I(IC.refresh,"currentColor",2.4,20);drawPower()}
 $("lookb").onclick=async()=>{const q=$("lookq").value.trim(),out=$("lookout");if(!q)return;out.innerHTML=`<p class="small bold">Looking it up…</p>`;
  try{const r=await askJSON("lite",[{text:`Explain the English word or phrase "${q}" for an Indian learner who wants a strong vocabulary. Give a simple respelling (like ig-ZAW-stid), a meaning in simple words, the plain phrase it can replace in everyday speech, 2 natural spoken example sentences, 2 or 3 similar words, and one short usage tip (formal or casual, a common mistake, or what it goes with). If it's a Hindi word, explain the best English equivalent instead.`}],EXPLAIN_SHAPE,25000);
-  const w=r.word||q;addWord({w,say:r.say,mean:r.meaning,ex:(r.examples||[])[0]||"",rep:r.replaces});saveM();drawMine();const pc=store.get("power");if(pc?.day===today()&&pc.items?.length)$("pwlist").innerHTML=pc.items.map(pwCard).join("");
+  const w=r.word||q;addWord({w,say:r.say,mean:r.meaning,ex:(r.examples||[])[0]||"",rep:r.replaces});saveM();
   out.innerHTML=`<div class="kw"><div style="flex:1"><p class="w2" style="font-size:32px">${esc(w)} <span>${esc(r.say)}</span></p><p style="font-weight:600">${esc(r.meaning)}</p></div>${hearBtn(w)}</div>
-   ${r.replaces?`<p class="small" style="color:var(--soft)">Instead of saying <b style="color:var(--ink)">“${esc(r.replaces)}”</b>, say <b style="color:var(--ink)">${esc(w)}</b>.</p>`:""}
+   ${r.replaces?`<p class="small" style="color:var(--soft)">Instead of saying <b style="color:var(--text)">“${esc(r.replaces)}”</b>, say <b style="color:var(--text)">${esc(w)}</b>.</p>`:""}
    ${(r.examples||[]).map(x=>`<p class="ex">“${esc(x)}”</p>`).join("")}
    ${r.similar?.length?`<p class="small"><b>Similar:</b> ${esc(r.similar.join(", "))}</p>`:""}${r.tip?`<p class="small bold" style="color:var(--soft)">${esc(r.tip)}</p>`:""}
-   <label class="lbl" for="usein" style="margin-top:4px">Now use it in your own sentence</label><div class="own"><input class="field" id="usein" maxlength="200" placeholder="Type it, or tap the mic" style="height:52px"><button class="round ink" id="usemic" aria-label="Say your sentence">${I(IC.mic,"#fff",2.2)}</button></div><button class="btn sm" id="usego" style="align-self:flex-start">Check my sentence</button><p class="res" id="useres" role="status"></p>
-   <p class="small soft">Saved to My words.</p>`;
+   <label class="lbl" for="usein" style="margin-top:4px">Now use it in your own sentence</label><div class="own"><input class="field" id="usein" maxlength="200" placeholder="Type it, or tap the mic" style="height:52px"><button class="round ink" id="usemic" aria-label="Say your sentence">${I(IC.mic,"currentColor",2.2)}</button></div><button class="btn sm" id="usego" style="align-self:flex-start">Check my sentence</button><p class="res" id="useres" role="status"></p>`;
   const check=async parts=>{$("useres").className="res";$("useres").textContent="Checking…";
    try{const c=await askJSON("lite",[...parts,{text:`The learner is practising the word "${w}" (${r.meaning}). Check whether they used it correctly and naturally in their sentence. Give correct true or false, a better version of their sentence, and one short tip under 15 words.`}],USE_SHAPE,25000);
-    $("useres").className="res "+(c.correct?"ok":"no");$("useres").innerHTML=esc(c.correct?"Nice, that works.":"Not quite.")+(c.better?` <span style="color:var(--ink);font-weight:700">Better: “${esc(c.better)}”</span>`:"")+(c.tip?` <span class="small" style="color:var(--soft)">${esc(c.tip)}</span>`:"")}
+    $("useres").className="res "+(c.correct?"ok":"no");$("useres").innerHTML=esc(c.correct?"Nice, that works.":"Not quite.")+(c.better?` <span style="color:var(--text);font-weight:700">Better: “${esc(c.better)}”</span>`:"")+(c.tip?` <span class="small" style="color:var(--soft)">${esc(c.tip)}</span>`:"")}
    catch(e){$("useres").className="res no";$("useres").textContent=e.message}};
   $("usego").onclick=()=>{const s=$("usein").value.trim();if(!s){$("useres").textContent="Type a sentence first, or tap the mic.";return}check([{text:`Their sentence: "${s}"`}])};
   $("usemic").onclick=async()=>{sound();$("useres").className="res";$("useres").textContent="Say your sentence now…";
@@ -902,27 +955,22 @@ async function drawPower(force){const c=store.get("power");
  if(!force&&c?.day===today()&&c.items?.length){$("pwlist").innerHTML=c.items.map(pwCard).join("");return}
  $("pwlist").innerHTML=`<p class="glass bold">Picking strong words for you…</p>`;
  try{const r=await askJSON("lite",[{text:`Suggest 3 power words for an Indian professional who wants people to notice their vocabulary in everyday conversation and at work.${S.interests.length?` Their interests: ${S.interests.join(", ")}.`:""} Don't repeat any of these: ${M.words.map(w=>w.w).slice(0,60).join(", ")||"none"}. For each give a simple respelling (like ig-ZAW-stid), a meaning under 8 words, the plain phrase it replaces, and a natural spoken example. ${POWER_RULE}`}],POWER_SHAPE,25000);
-  const items=(r.words||[]).filter(x=>x?.word).slice(0,3);store.set("power",{day:today(),items});$("pwlist").innerHTML=items.map(pwCard).join("")}
+  const items=(r.words||[]).filter(x=>x?.word).slice(0,3);store.set("power",{day:today(),items});items.forEach(w=>addWord({w:w.word,say:w.say,mean:w.meaning,ex:w.example,rep:w.replaces}));saveM();$("pwlist").innerHTML=items.map(pwCard).join("")}
  catch(e){$("pwlist").innerHTML=`<p class="glass">${esc(e.message)}</p>`}}
-function pwCard(w,i){const saved=M.words.some(x=>x.w.toLowerCase()===String(w.word).toLowerCase());return `<div class="whitebox"><div class="kw"><div style="flex:1"><p class="w2">${esc(w.word)} <span>${esc(w.say)}</span></p><p style="font-weight:600;font-size:16px">${esc(w.meaning)}</p></div>${hearBtn(w.word)}</div>
- <p class="small" style="color:var(--soft)">Instead of <b style="color:var(--ink)">“${esc(w.replaces)}”</b></p><p class="ex">“${esc(w.example)}”</p>
- <button class="btn sm tint" style="align-self:flex-start" data-save="${i}" ${saved?"disabled":""}>${saved?"Saved":"Save to my words"}</button></div>`}
-$("pwlist").onclick=e=>{const b=e.target.closest("[data-save]");if(!b)return;const w=(store.get("power")?.items||[])[+b.dataset.save];if(w){addWord({w:w.word,say:w.say,mean:w.meaning,ex:w.example,rep:w.replaces});saveM();b.textContent="Saved";b.disabled=true;drawMine()}};
+function pwCard(w){return `<div class="whitebox"><div class="kw"><div style="flex:1"><p class="w2">${esc(w.word)} <span>${esc(w.say)}</span></p><p style="font-weight:600;font-size:16px">${esc(w.meaning)}</p></div>${hearBtn(w.word)}</div>
+ <p class="small" style="color:var(--soft)">Instead of <b style="color:var(--text)">“${esc(w.replaces)}”</b></p><p class="ex">“${esc(w.example)}”</p></div>`}
 $("pwref").onclick=()=>drawPower(true);
-function drawMine(){const l=learning(),k=M.words.filter(w=>w.known);$("mineh").textContent=`My words (${M.words.length})`;
- $("minelist").innerHTML=M.words.length?[...l,...k].slice(0,60).map(w=>`<details class="mine"><summary><b style="flex:1;font-size:18px">${esc(w.w)} <span class="small soft">${esc(w.say)}</span></b>${w.known?`<span class="donetag">Known</span>`:""}${hearBtn(w.w)}</summary><p style="margin-top:6px">${esc(w.mean)}</p>${w.rep?`<p class="small soft">Instead of “${esc(w.rep)}”</p>`:""}${w.ex?`<p class="ex" style="margin-top:6px">“${esc(w.ex)}”</p>`:""}</details>`).join(""):`<p class="glass">Words you look up, save, or pick up in talks will appear here.</p>`}
-
 /* ---------- Settings ---------- */
 let keyEdit=false;
-function drawSettings(){document.body.className="white";$("settings").querySelector("[data-home]").innerHTML=I(IC.back,"#2B1530",2.6,20);
- $("sname").value=S.name;segs("svoice",S.voice);segs("stalk",S.talk);segs("spause",S.pause);segs("sgoal",S.goal);segs("srout",S.routine);$("strain").checked=!!S.train;
+function drawSettings(){$("settings").querySelector("[data-home]").innerHTML=I(IC.back,"currentColor",2.6,20);
+ $("sname").value=S.name;segs("svoice",S.voice);segs("stheme",S.theme);segs("stalk",S.talk);segs("spause",S.pause);segs("sgoal",S.goal);segs("srout",S.routine);$("strain").checked=!!S.train;
  $("sgoalbox").hidden=$("sroutbox").hidden=!S.train;
  $("sints").innerHTML=INTERESTS.map(i=>`<button data-i="${esc(i)}" aria-pressed="${S.interests.includes(i)}">${esc(i)}</button>`).join("");
  keyEdit=false;$("skey").readOnly=true;$("skey").value=store.get("key","")?"••••••••••••":"";$("skeyb").textContent="Change";$("skeyn").textContent="";$("skeyn").style.color="";
  const known=M.words.filter(w=>w.known).length;$("sstats").textContent=`${M.sessions.length} talk${M.sessions.length===1?"":"s"} · ${learning().length} words learning · ${known} known · ${M.fixes.filter(f=>f.status==="done").length} fixes done`;
  $("sclear").textContent="Clear my progress";$("sclear").dataset.armed=""}
 $("sname").oninput=()=>{S.name=$("sname").value.trim();saveS()};
-for(const [id,k,num] of[["svoice","voice",false],["stalk","talk",true],["spause","pause",true],["sgoal","goal",false],["srout","routine",true]])$(id).onclick=e=>{const b=e.target.closest("[data-v]");if(b){S[k]=num?+b.dataset.v:b.dataset.v;saveS();segs(id,S[k])}};
+for(const [id,k,num] of[["stheme","theme",false],["svoice","voice",false],["stalk","talk",true],["spause","pause",true],["sgoal","goal",false],["srout","routine",true]])$(id).onclick=e=>{const b=e.target.closest("[data-v]");if(b){S[k]=num?+b.dataset.v:b.dataset.v;saveS();applyTheme();segs(id,S[k])}};
 $("sints").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;const i=b.dataset.i;S.interests=S.interests.includes(i)?S.interests.filter(x=>x!==i):[...S.interests,i];saveS();b.setAttribute("aria-pressed",String(S.interests.includes(i)));store.del("topics3")};
 $("strain").onchange=()=>{S.train=$("strain").checked;saveS();$("sgoalbox").hidden=$("sroutbox").hidden=!S.train};
 $("skeyb").onclick=async()=>{if(!keyEdit){keyEdit=true;$("skey").readOnly=false;$("skey").value="";$("skey").placeholder="Paste your new key";$("skey").focus();$("skeyb").textContent="Save";return}
@@ -937,12 +985,14 @@ $("sclear").onclick=()=>{const b=$("sclear");if(!b.dataset.armed){b.dataset.arme
 /* ---------- Start ---------- */
 /* Version 1 kept fewer fields: fill in what's missing so saved progress still loads. */
 if(!M.gtypes||typeof M.gtypes!=="object"||Array.isArray(M.gtypes))M.gtypes={};for(const k of["fixes","routineDays","words","mistakes","remember","sessions","done"])if(!Array.isArray(M[k]))M[k]=[];
-for(const b of document.querySelectorAll("[data-home]"))b.innerHTML=I(IC.close,"#2B1530",2.6,20);
+for(const b of document.querySelectorAll("[data-home]"))b.innerHTML=I(IC.close,"currentColor",2.6,20);
 history.replaceState("home","");
 try{window.speechSynthesis?.getVoices()}catch{}
 if(!GOALS[S.goal])S.goal="deep";if(![5,10,15,20].includes(S.talk))S.talk=10;if(![3,5,10].includes(S.routine))S.routine=5;if(!Array.isArray(S.interests))S.interests=[];
-setMood(MOODS[S.mood]?S.mood:"chat");
-show("home");
+setMood(MOODS[S.mood]?S.mood:"chat");applyTheme();
+{let w="home";try{w=sessionStorage.getItem("sp.where")||"home"}catch{}
+ const ready=store.get("key","")&&S.name;
+ if(ready&&w==="topics")openTopics();else if(ready&&w==="words")openWords();else if(ready&&w==="train"&&S.train)openTrain();else if(ready&&w==="settings")show("settings");else show("home")}
 const m=store.get("models");if(store.get("key","")&&(!m||m.at!==today()))findModels(store.get("key","")).then(x=>store.set("models",x)).catch(()=>{});
 }
 </script>
